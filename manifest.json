@@ -1,66 +1,66 @@
 {
   "name": "17Vela",
-  "version": "1.4.7",
-  "version_code": 65,
-  "release_title": "17Vela v1.4.7",
-  "release_notes": "v1.4.7：\n1. 正式合并 `17vela-windows` 分支，上线 **17Vela Desktop Windows x64 正式版**：内置 Tauri v2 + React 19 + `@xterm/xterm` 6 桌面端、`herdr-core.exe`（含 ConPTY）与 Companion CLI，采用 HKCU 免管理员用户态安装、NTFS 锁定热替换与两阶段远程 Authenticode 签名（DigiCert 时间戳校验），并对齐新版 `17Vela` 电光薄荷品牌 Logo 与默认强调色（`#10CE9E`）。\n2. macOS 桌面端接入 Apple 公证与票据装订闭环（`desktop-mac/scripts/notarize-macos.sh`）：`17Vela.app` 与 `17Vela-Desktop.dmg` 经 Apple Notary 审核、`stapler staple/validate` 装订与 `spctl --assess` 校验（Notarized Developer ID），开箱免 Gatekeeper 拦截。\n3. 官网（`https://xzqttt.github.io/17vela/`）全面支持 Windows：首屏、双端桌面预览、快速开始下载卡片（含 SHA-256 与 Windows PowerShell Companion CLI 一键命令块）及 FAQ 全量覆盖 macOS + Windows；发布脚本与 TOS 白名单清理（`prune_tos.py`）同步支持 `17vela-windows-amd64.exe`、`17Vela-Windows-Setup.exe` 及 8 MiB 分片（保留旧址兼容别名）。\n4. Companion 与共享 SDK 补齐 Windows 运行时对等能力：无闪烁子进程隐藏、系统指标与磁盘探测、自启动注册、原地更新替换、盘符/反斜杠路径解析、多 Shell 兼容与四表情配对确认；同时为 Tauri 更新检测补充 CDN 防缓存参数。\n5. `app/scripts/gen-icon.sh` 新增 7 尺寸 Windows `icon.ico`（16~256px）自动生成，统一跨端波普风品牌词标图标。\n\nv1.4.6：\n1. 修复 Android / 华为 HarmonyOS 应用内更新后顶部通知横幅仍显示旧版图标的问题：切换至全新版本化自适应图标资源 `@mipmap/ic_launcher_17vela` 与 `roundIcon`（破除系统与主题管理器按旧资源 ID 的缓存），补齐 mdpi~xxxhdpi 全密度全出血 PNG 回退与 `<monochrome>` 单色层；更新广播 `Updated` 延迟 1.2s 通过 `goAsync()` 投递，确保系统完成包替换索引刷新；全部通知渠道统一注入 17Vela 品牌翡翠薄荷色调（`#058062`）。\n2. 全新带 `17Vela` 品牌词标波普风应用 Logo：以 CoreText 将 `Avenir Next Heavy` 词标转曲为纯矢量路径，与双白光帆、地平尾迹及四角耀斑星芒组成上下锁定标识（保留电光薄荷斜向渐变、酸柠 Ben-Day 网点与粗墨硬阴影），同步更新 macOS / iOS / Android 自适应与全密度图标及官网 Favicon。\n3. 全端主题焦点色对齐 17Vela 电光薄荷品牌 Logo（详见 `DESIGN.md`）：主色由钴蓝升级为经 WCAG AA/AAA 对比度校准的「电光薄荷翡翠」（深色 `#10CE9E` 配 `#051712` 深墨前景，对比度 9.1:1；浅色 `#058062` 配 `#FFFFFF` 前景，对比度 4.95:1），同步覆盖 macOS 桌面端、移动端、Android 原生弹窗/选中手柄、终端选区与官网，同时保持 Working（琥珀）/ Blocked（珊瑚）/ Done（叶绿）语义色清晰区分。\n4. 全链路自动更新可靠性修复：发布脚本精简 `manifest.json`（保留近 3 版说明，从 183 KB 降至 ~5 KB，消除移动端 SharedPreferences 膨胀并远离 512 KB 上限）；Android 端新增 CDN/Fastly 防缓存参数、`Pragma: no-cache`、`Opened.query` 列投影兼容、拉起安装失败回滚 `auto_prompted`、前台 350ms 延迟拉起，并在对话页顶部浮条同步展示「已就绪 · 立即安装」；macOS 原生桌面端新增启动 4s 后与每 15 分钟自动检测更新、顶栏薄荷绿更新徽标与彻底脱离主进程的 `nohup` 换包脚本；Companion 后台检查周期由 24 小时缩短至 30 分钟。\n5. 暂时下线移动端当前不可用的语音输入与对讲机 UI 入口（移除首页/空间菜单对讲机按钮与输入框麦克风键，空闲态保留干净禁用发送键；保留底层原生模块与单测便于后续恢复）。\n\nv1.4.5：\n1. 在 v1.4.4 纯中性五层灰阶与精致结构基础上，新增「中性舞台 + 克制焦点色」视觉增强（详见 `DESIGN.md`）：保留 90% 沉稳中性画布与 `0.5pt` 细线，将 10% 校准钴蓝主色（深色 `#5B7CFA` / `#4F70F7`、浅色 `#2F5AF5`）、引擎柔彩徽章、宝石色空间徽标及语义状态色精准落于关键焦点，一眼分辨主操作、当前选中项、空间归属与运行状态。\n2. 桌面端焦点升级：顶栏配额胶囊补充三家 Provider 语义色点（AGY 靛蓝 / CDX 青绿 / CLD 陶橙）与 C…",
-  "commit": "73e2a5e",
-  "updated_at": "2026-12-22 22:42:23 +0800",
+  "version": "1.4.8",
+  "version_code": 66,
+  "release_title": "17Vela v1.4.8",
+  "release_notes": "v1.4.8：\n1. 移动端新建 Agent 与 macOS 桌面端支持直接选择尚未检出的主分支（如 `main`）及本地分支，启动时自动创建/复用独立 Worktree，不改动当前工作区文件；Companion `/api/git/status` 同步返回 `defaultBranch` 与 `branches` 并支持 `worktree_create` 幂等复用。\n2. 修复移动端输入 `@` 引用文件/路径后光标未停留在引用内容末尾的问题（新增选区保护状态机与重申机制）。\n3. 优化移动端「新建 Agent」界面为三段分层布局：工作区（含内嵌 Worktree 栏）与双列 Agent 网格清晰分层，底部启动台与 `Start` 按钮固定常驻可见。\n4. 接入全端零明文匿名埋点与 7 标签页加密内部统计看板（覆盖移动端、macOS 原生桌面端、Windows 桌面端与 Go Companion，移动端设置提供开关）。\n\nv1.4.7：\n1. 正式合并 `17vela-windows` 分支，上线 **17Vela Desktop Windows x64 正式版**：内置 Tauri v2 + React 19 + `@xterm/xterm` 6 桌面端、`herdr-core.exe`（含 ConPTY）与 Companion CLI，采用 HKCU 免管理员用户态安装、NTFS 锁定热替换与两阶段远程 Authenticode 签名（DigiCert 时间戳校验），并对齐新版 `17Vela` 电光薄荷品牌 Logo 与默认强调色（`#10CE9E`）。\n2. macOS 桌面端接入 Apple 公证与票据装订闭环（`desktop-mac/scripts/notarize-macos.sh`）：`17Vela.app` 与 `17Vela-Desktop.dmg` 经 Apple Notary 审核、`stapler staple/validate` 装订与 `spctl --assess` 校验（Notarized Developer ID），开箱免 Gatekeeper 拦截。\n3. 官网（`https://xzqttt.github.io/17vela/`）全面支持 Windows：首屏、双端桌面预览、快速开始下载卡片（含 SHA-256 与 Windows PowerShell Companion CLI 一键命令块）及 FAQ 全量覆盖 macOS + Windows；发布脚本与 TOS 白名单清理（`prune_tos.py`）同步支持 `17vela-windows-amd64.exe`、`17Vela-Windows-Setup.exe` 及 8 MiB 分片（保留旧址兼容别名）。\n4. Companion 与共享 SDK 补齐 Windows 运行时对等能力：无闪烁子进程隐藏、系统指标与磁盘探测、自启动注册、原地更新替换、盘符/反斜杠路径解析、多 Shell 兼容与四表情配对确认；同时为 Tauri 更新检测补充 CDN 防缓存参数。\n5. `app/scripts/gen-icon.sh` 新增 7 尺寸 Windows `icon.ico`（16~256px）自动生成，统一跨端波普风品牌词标图标。\n\nv1.4.6：\n1. 修复 Android / 华为 HarmonyOS 应用内更新后顶部通知横幅仍显示旧版图标的问题：切换至全新版本化自适应图标资源 `@mipmap/ic_launcher_17vela` 与 `roundIcon`（破除系统与主题管理器按旧资源 ID 的缓存），补齐 mdpi~xxxhdpi 全密度全出血 PNG 回退与 `<monochrome>` 单色层；更新广播 `Updated` 延迟 1.2s 通过 `goAsync()` 投递，确保系统完成包替换索引刷新；全部通知渠道统一注入 17Vela 品牌翡翠薄荷色调（`#058062`）。\n2. 全新带 `17Vela` 品牌词标波普风应用 Logo：以 CoreText 将 `Avenir Next Heavy` 词标转曲为纯矢量路径，与双白光帆、地平尾迹及四角耀斑星芒组成上下锁定标识（保留电光薄荷斜向渐变、酸柠 Ben-Day 网点与粗墨硬阴影），同步更新 macOS / iOS / Android 自适应与全密度图标及官网 Favicon。\n3. 全端主题焦点色对齐 17Vela 电光薄荷品牌 Logo（详见 `DESIGN.md`）：主色由钴蓝升级为经 WCAG AA/AAA 对比度校准的「电光薄荷翡翠」（深色 `#10CE9E` 配 `#051712` 深墨前景，对比度 9.1:1；浅色 `#058062` 配 `#FFFFFF` 前景，对比度 4.95:1），同步覆盖 macOS 桌面端、移动端、Android 原生弹窗/选中手柄、终端选区与官网，同时保持 Working（琥珀）/ Blocked（珊瑚）/ Done（叶绿）语义色清晰区分。\n4. 全链路自动更新可靠性修复：发布脚本精简 `manifest.json`（保留近 3 版说明，从 183 KB 降至 ~5 KB，消除移动端 SharedPreferences 膨胀并远离 512 KB 上限）；Android 端新增 CDN/Fastly 防缓存参数、`Pragma: no-cache`、`Opened.query` 列投影兼容、拉起安装失败回滚 `auto_prompted`、前台 350ms 延迟拉起，并在对话页顶部浮条同步展示「已就绪 · 立即安装」；macOS 原生桌面端新增启动 4s 后与每 15 分钟自动检测更新、顶栏薄荷…",
+  "commit": "5cc1574",
+  "updated_at": "2026-12-23 06:33:06 +0800",
   "apk": {
-    "filename": "17Vela-1.4.7-b65.apk",
+    "filename": "17Vela-1.4.8-b66.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 29547522,
-    "mib": 28.18,
-    "sha256": "90a8e8cc5068cc5934fa25d625ae948437f4a5e97c805da2f54f6844d8c4601f",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/17Vela.apk.bin",
+    "bytes": 29558974,
+    "mib": 28.19,
+    "sha256": "914c96ea3510a5d4750badcfb3badfa66de477fd5e6183277a8201dc3bfb86b0",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.4.7",
-    "release_notes": "v1.4.7：\n1. 正式合并 `17vela-windows` 分支，上线 **17Vela Desktop Windows x64 正式版**：内置 Tauri v2 + React 19 + `@xterm/xterm` 6 桌面端、`herdr-core.exe`（含 ConPTY）与 Companion CLI，采用 HKCU 免管理员用户态安装、NTFS 锁定热替换与两阶段远程 Authenticode 签名（DigiCert 时间戳校验），并对齐新版 `17Vela` 电光薄荷品牌 Logo 与默认强调色（`#10CE9E`）。\n2. macOS 桌面端接入 Apple 公证与票据装订闭环（`desktop-mac/scripts/notarize-macos.sh`）：`17Vela.app` 与 `17Vela-Desktop.dmg` 经 Apple Notary 审核、`stapler staple/validate` 装订与 `spctl --assess` 校验（Notarized Developer ID），开箱免 Gatekeeper 拦截。\n3. 官网（`https://xzqttt.github.io/17vela/`）全面支持 Windows：首屏、双端桌面预览、快速开始下载卡片（含 SHA-256 与 Windows PowerShell Companion CLI 一键命令块）及 FAQ 全量覆盖 macOS + Windows；发布脚本与 TOS 白名单清理（`prune_tos.py`）同步支持 `17vela-windows-amd64.exe`、`17Vela-Windows-Setup.exe` 及 8 MiB 分片（保留旧址兼容别名）。\n4. Companion 与共享 SDK 补齐 Windows 运行时对等能力：无闪烁子进程隐藏、系统指标与磁盘探测、自启动注册、原地更新替换、盘符/反斜杠路径解析、多 Shell 兼容与四表情配对确认；同时为 Tauri 更新检测补充 CDN 防缓存参数。\n5. `app/scripts/gen-icon.sh` 新增 7 尺寸 Windows `icon.ico`（16~256px）自动生成，统一跨端波普风品牌词标图标。\n\nv1.4.6：\n1. 修复 Android / 华为 HarmonyOS 应用内更新后顶部通知横幅仍显示旧版图标的问题：切换至全新版本化自适应图标资源 `@mipmap/ic_launcher_17vela` 与 `roundIcon`（破除系统与主题管理器按旧资源 ID 的缓存），补齐 mdpi~xxxhdpi 全密度全出血 PNG 回退与 `<monochrome>` 单色层；更新广播 `Updated` 延迟 1.2s 通过 `goAsync()` 投递，确保系统完成包替换索引刷新；全部通知渠道统一注入 17Vela 品牌翡翠薄荷色调（`#058062`）。\n2. 全新带 `17Vela` 品牌词标波普风应用 Logo：以 CoreText 将 `Avenir Next Heavy` 词标转曲为纯矢量路径，与双白光帆、地平尾迹及四角耀斑星芒组成上下锁定标识（保留电光薄荷斜向渐变、酸柠 Ben-Day 网点与粗墨硬阴影），同步更新 macOS / iOS / Android 自适应与全密度图标及官网 Favicon。\n3. 全端主题焦点色对齐 17Vela 电光薄荷品牌 Logo（详见 `DESIGN.md`）：主色由钴蓝升级为经 WCAG AA/AAA 对比度校准的「电光薄荷翡翠」（深色 `#10CE9E` 配 `#051712` 深墨前景，对比度 9.1:1；浅色 `#058062` 配 `#FFFFFF` 前景，对比度 4.95:1），同步覆盖 macOS 桌面端、移动端、Android 原生弹窗/选中手柄、终端选区与官网，同时保持 Working（琥珀）/ Blocked（珊瑚）/ Done（叶绿）语义色清晰区分。\n4. 全链路自动更新可靠性修复：发布脚本精简 `manifest.json`（保留近 3 版说明，从 183 KB 降至 ~5 KB，消除移动端 SharedPreferences 膨胀并远离 512 KB 上限）；Android 端新增 CDN/Fastly 防缓存参数、`Pragma: no-cache`、`Opened.query` 列投影兼容、拉起安装失败回滚 `auto_prompted`、前台 350ms 延迟拉起，并在对话页顶部浮条同步展示「已就绪 · 立即安装」；macOS 原生桌面端新增启动 4s 后与每 15 分钟自动检测更新、顶栏薄荷绿更新徽标与彻底脱离主进程的 `nohup` 换包脚本；Companion 后台检查周期由 24 小时缩短至 30 分钟。\n5. 暂时下线移动端当前不可用的语音输入与对讲机 UI 入口（移除首页/空间菜单对讲机按钮与输入框麦克风键，空闲态保留干净禁用发送键；保留底层原生模块与单测便于后续恢复）。\n\nv1.4.5：\n1. 在 v1.4.4 纯中性五层灰阶与精致结构基础上，新增「中性舞台 + 克制焦点色」视觉增强（详见 `DESIGN.md`）：保留 90% 沉稳中性画布与 `0.5pt` 细线，将 10% 校准钴蓝主色（深色 `#5B7CFA` / `#4F70F7`、浅色 `#2F5AF5`）、引擎柔彩徽章、宝石色空间徽标及语义状态色精准落于关键焦点，一眼分辨主操作、当前选中项、空间归属与运行状态。\n2. 桌面端焦点升级：顶栏配额胶囊补充三家 Provider 语义色点（AGY 靛蓝 / CDX 青绿 / CLD 陶橙）与 C…",
-    "notes": "v1.4.7：\n1. 正式合并 `17vela-windows` 分支，上线 **17Vela Desktop Windows x64 正式版**：内置 Tauri v2 + React 19 + `@xterm/xterm` 6 桌面端、`herdr-core.exe`（含 ConPTY）与 Companion CLI，采用 HKCU 免管理员用户态安装、NTFS 锁定热替换与两阶段远程 Authenticode 签名（DigiCert 时间戳校验），并对齐新版 `17Vela` 电光薄荷品牌 Logo 与默认强调色（`#10CE9E`）。\n2. macOS 桌面端接入 Apple 公证与票据装订闭环（`desktop-mac/scripts/notarize-macos.sh`）：`17Vela.app` 与 `17Vela-Desktop.dmg` 经 Apple Notary 审核、`stapler staple/validate` 装订与 `spctl --assess` 校验（Notarized Developer ID），开箱免 Gatekeeper 拦截。\n3. 官网（`https://xzqttt.github.io/17vela/`）全面支持 Windows：首屏、双端桌面预览、快速开始下载卡片（含 SHA-256 与 Windows PowerShell C…",
+    "release_title": "17Vela v1.4.8",
+    "release_notes": "v1.4.8：\n1. 移动端新建 Agent 与 macOS 桌面端支持直接选择尚未检出的主分支（如 `main`）及本地分支，启动时自动创建/复用独立 Worktree，不改动当前工作区文件；Companion `/api/git/status` 同步返回 `defaultBranch` 与 `branches` 并支持 `worktree_create` 幂等复用。\n2. 修复移动端输入 `@` 引用文件/路径后光标未停留在引用内容末尾的问题（新增选区保护状态机与重申机制）。\n3. 优化移动端「新建 Agent」界面为三段分层布局：工作区（含内嵌 Worktree 栏）与双列 Agent 网格清晰分层，底部启动台与 `Start` 按钮固定常驻可见。\n4. 接入全端零明文匿名埋点与 7 标签页加密内部统计看板（覆盖移动端、macOS 原生桌面端、Windows 桌面端与 Go Companion，移动端设置提供开关）。\n\nv1.4.7：\n1. 正式合并 `17vela-windows` 分支，上线 **17Vela Desktop Windows x64 正式版**：内置 Tauri v2 + React 19 + `@xterm/xterm` 6 桌面端、`herdr-core.exe`（含 ConPTY）与 Companion CLI，采用 HKCU 免管理员用户态安装、NTFS 锁定热替换与两阶段远程 Authenticode 签名（DigiCert 时间戳校验），并对齐新版 `17Vela` 电光薄荷品牌 Logo 与默认强调色（`#10CE9E`）。\n2. macOS 桌面端接入 Apple 公证与票据装订闭环（`desktop-mac/scripts/notarize-macos.sh`）：`17Vela.app` 与 `17Vela-Desktop.dmg` 经 Apple Notary 审核、`stapler staple/validate` 装订与 `spctl --assess` 校验（Notarized Developer ID），开箱免 Gatekeeper 拦截。\n3. 官网（`https://xzqttt.github.io/17vela/`）全面支持 Windows：首屏、双端桌面预览、快速开始下载卡片（含 SHA-256 与 Windows PowerShell Companion CLI 一键命令块）及 FAQ 全量覆盖 macOS + Windows；发布脚本与 TOS 白名单清理（`prune_tos.py`）同步支持 `17vela-windows-amd64.exe`、`17Vela-Windows-Setup.exe` 及 8 MiB 分片（保留旧址兼容别名）。\n4. Companion 与共享 SDK 补齐 Windows 运行时对等能力：无闪烁子进程隐藏、系统指标与磁盘探测、自启动注册、原地更新替换、盘符/反斜杠路径解析、多 Shell 兼容与四表情配对确认；同时为 Tauri 更新检测补充 CDN 防缓存参数。\n5. `app/scripts/gen-icon.sh` 新增 7 尺寸 Windows `icon.ico`（16~256px）自动生成，统一跨端波普风品牌词标图标。\n\nv1.4.6：\n1. 修复 Android / 华为 HarmonyOS 应用内更新后顶部通知横幅仍显示旧版图标的问题：切换至全新版本化自适应图标资源 `@mipmap/ic_launcher_17vela` 与 `roundIcon`（破除系统与主题管理器按旧资源 ID 的缓存），补齐 mdpi~xxxhdpi 全密度全出血 PNG 回退与 `<monochrome>` 单色层；更新广播 `Updated` 延迟 1.2s 通过 `goAsync()` 投递，确保系统完成包替换索引刷新；全部通知渠道统一注入 17Vela 品牌翡翠薄荷色调（`#058062`）。\n2. 全新带 `17Vela` 品牌词标波普风应用 Logo：以 CoreText 将 `Avenir Next Heavy` 词标转曲为纯矢量路径，与双白光帆、地平尾迹及四角耀斑星芒组成上下锁定标识（保留电光薄荷斜向渐变、酸柠 Ben-Day 网点与粗墨硬阴影），同步更新 macOS / iOS / Android 自适应与全密度图标及官网 Favicon。\n3. 全端主题焦点色对齐 17Vela 电光薄荷品牌 Logo（详见 `DESIGN.md`）：主色由钴蓝升级为经 WCAG AA/AAA 对比度校准的「电光薄荷翡翠」（深色 `#10CE9E` 配 `#051712` 深墨前景，对比度 9.1:1；浅色 `#058062` 配 `#FFFFFF` 前景，对比度 4.95:1），同步覆盖 macOS 桌面端、移动端、Android 原生弹窗/选中手柄、终端选区与官网，同时保持 Working（琥珀）/ Blocked（珊瑚）/ Done（叶绿）语义色清晰区分。\n4. 全链路自动更新可靠性修复：发布脚本精简 `manifest.json`（保留近 3 版说明，从 183 KB 降至 ~5 KB，消除移动端 SharedPreferences 膨胀并远离 512 KB 上限）；Android 端新增 CDN/Fastly 防缓存参数、`Pragma: no-cache`、`Opened.query` 列投影兼容、拉起安装失败回滚 `auto_prompted`、前台 350ms 延迟拉起，并在对话页顶部浮条同步展示「已就绪 · 立即安装」；macOS 原生桌面端新增启动 4s 后与每 15 分钟自动检测更新、顶栏薄荷…",
+    "notes": "v1.4.8：\n1. 移动端新建 Agent 与 macOS 桌面端支持直接选择尚未检出的主分支（如 `main`）及本地分支，启动时自动创建/复用独立 Worktree，不改动当前工作区文件；Companion `/api/git/status` 同步返回 `defaultBranch` 与 `branches` 并支持 `worktree_create` 幂等复用。\n2. 修复移动端输入 `@` 引用文件/路径后光标未停留在引用内容末尾的问题（新增选区保护状态机与重申机制）。\n3. 优化移动端「新建 Agent」界面为三段分层布局：工作区（含内嵌 Worktree 栏）与双列 Agent 网格清晰分层，底部启动台与 `Start` 按钮固定常驻可见。\n4. 接入全端零明文匿名埋点与 7 标签页加密内部统计看板（覆盖移动端、macOS 原生桌面端、Windows 桌面端与 Go Companion，移动端设置提供开关）。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.7/b65/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.8/b66/part-00.bin",
         "bytes": 8388608,
         "sha256": "a06fed230bae3bede162cc27cd842834d77348ec42e9bdb75a7ab5efa17b0cdd"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.7/b65/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.8/b66/part-01.bin",
         "bytes": 8388608,
         "sha256": "c89aa6771d28f9395b273ad0677ff679eafb853a962d8ad0e527a9c7cf527456"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.7/b65/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.8/b66/part-02.bin",
         "bytes": 8388608,
-        "sha256": "4077859363b3334f6db2c311aa5cdfb666e6265889c9368152163fb97ba52d4b"
+        "sha256": "905cd0747bd2bd7164e9ab673ef9d6acf739532a6a88c6fe55c34ada1ea9f53a"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.7/b65/part-03.bin",
-        "bytes": 4381698,
-        "sha256": "8a1a19ac1e8b9ddd5746672b74467cbce76efcfdf7250da1952894157ced9616"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.8/b66/part-03.bin",
+        "bytes": 4393150,
+        "sha256": "fab9a44ebbbce353150b150f634b3b4da26e3df08cd921f5e432d83c4658f94c"
       }
     ]
   },
   "companion": {
-    "version": "1.4.7",
+    "version": "1.4.8",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-windows-amd64.exe"
     ],
     "legacy_assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/Herdr-Mobile.apk.bin",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/Herdr-Mobile.apk.bin",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/Herdr-Mobile.apk.bin",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/herdr-mobile-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/herdr-mobile-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/herdr-mobile-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/herdr-mobile-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/herdr-mobile-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/herdr-mobile-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-windows-amd64.exe"
@@ -68,43 +68,43 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.4.7-b65.apk",
-      "version": "1.4.7",
-      "version_code": 65,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/17Vela.apk.bin",
-      "bytes": 29547522,
-      "sha256": "90a8e8cc5068cc5934fa25d625ae948437f4a5e97c805da2f54f6844d8c4601f"
+      "filename": "17Vela-1.4.8-b66.apk",
+      "version": "1.4.8",
+      "version_code": 66,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/17Vela.apk.bin",
+      "bytes": 29558974,
+      "sha256": "914c96ea3510a5d4750badcfb3badfa66de477fd5e6183277a8201dc3bfb86b0"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.4.7",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/17Vela-Desktop.dmg",
+      "version": "1.4.8",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 27429952,
-      "sha256": "6069bf5cb5689e9b71ab5f8a573315c896b7e5a86472e759b321df5a5c29714f",
+      "bytes": 27478629,
+      "sha256": "7c66a1405ec1a9d18c658e8a1bab93a3ccba908165d737a1f7a7ad4f86609fcb",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.4.7",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.7/17Vela-Windows-Setup.exe",
+      "version": "1.4.8",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.4.8/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 16260224,
-      "sha256": "100709b60855500d6f0d1f926f14d51cdb2be89132e4005340ba65852b9b3a0f",
+      "bytes": 16275208,
+      "sha256": "cdb968b0ba3bb32362c5169b5bcd3d9149e7274a05bac746a2a492ed06d80692",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.7/b65/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.8/b66/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "0f2a98553de575380ff0acfd02cc5461c4ca789c07013a9d852d5390a8699d29"
+          "sha256": "d45e1ac00b4e4afd78583bc81f4c0b0174521a7af3c4836084db9488015e2fa1"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.7/b65/win-part-01.bin",
-          "bytes": 7871616,
-          "sha256": "58038326de5340084223993096993b42d865b675be4ea94bd77fc2c47a1a2a9e"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.4.8/b66/win-part-01.bin",
+          "bytes": 7886600,
+          "sha256": "407976f2c2c9d3440bbbd606b54ba65cc1a326fcc1e31d57a6e8e66b481b158e"
         }
       ]
     }

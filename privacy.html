@@ -42,6 +42,10 @@
       <p><span lang="en">17Vela requires no account sign-up. Pairing keys and terminal snapshots stay on your own devices. Both direct LAN links and optional self-hosted relays use Noise end-to-end encryption; a relay only observes encrypted transport metadata. Any paired phone can run commands and browse workspace files on your Mac.</span><span lang="zh">17Vela 无需注册账号。配对密钥与终端快照仅保存在你的设备本地。局域网直连和可选自建中继均采用 Noise 端到端加密，中继仅能看到加密传输元数据。已配对的手机可在 Mac 上执行命令并读写工作区文件。</span></p>
     </article>
     <article class="card">
+      <h3><span lang="en">Anonymous diagnostics &amp; telemetry</span><span lang="zh">匿名运行统计</span></h3>
+      <p><span lang="en">To improve reliability across mobile, desktop, and companion hosts, 17Vela sends anonymous, zero-plaintext usage counters (platform, app version, connection channel, latency buckets, agent engine keys, and feature click counts). Prompts, code, terminal text, file paths, repository names, and credentials are never collected. You can opt out anytime in Settings › Diagnostics &amp; privacy, or by setting <code>VELA_TELEMETRY=0</code> on the companion daemon.</span><span lang="zh">为持续改进移动端、桌面端与宿主守护进程的稳定性，17Vela 会发送零明文匿名聚合统计（端类型、版本号、连接通道、耗时分桶、Agent 引擎标识与功能触发计数）。绝不采集提示词、代码正文、终端输出、文件路径、仓库名称或任何密钥。你可随时在「设置 › 诊断与隐私」关闭，或在宿主守护进程设置 <code>VELA_TELEMETRY=0</code> 退出。</span></p>
+    </article>
+    <article class="card">
       <h3><span lang="en">Updates and external model providers</span><span lang="zh">更新与外部模型服务</span></h3>
       <p><span lang="en">Self-updates fetch signed manifests and APK chunks from our release mirrors. Coding agents, model APIs, and local tools you launch follow their own privacy policies—review those terms before sending sensitive code, files, or audio to external endpoints.</span><span lang="zh">应用内更新会从发布镜像拉取 Ed25519 签名清单与安装包分片。你所启动的编程 Agent、模型供应商及外部工具适用各自的数据政策，向外部接口发送代码、文件或语音前请先确认相关条款。</span></p>
     </article>

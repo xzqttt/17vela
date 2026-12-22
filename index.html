@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en" data-title-zh="17Vela — 原生 macOS + Android + iOS 编程智能体指挥舱">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>17Vela — Command your coding agents, anywhere</title>
+  <meta name="description" data-zh="17Vela（by 17Flare）：原生 SwiftUI + libghostty macOS 桌面端，搭配 Android / iOS / Web 移动端，查看实况终端、审批代码变更、管理 Worktree 家族、追踪单会话 Token 费用，免账号端到端加密。" content="17Vela by 17Flare: native SwiftUI + libghostty macOS desktop paired with Android, iOS, and Web. Follow Claude Code, Codex, Antigravity, OpenCode, Pi, and OMP, approve diffs, manage worktrees, and track token spend over Noise E2EE.">
+  <meta property="og:title" content="17Vela — Command your coding agents, anywhere">
+  <meta property="og:description" content="Native macOS Desktop (SwiftUI + libghostty) paired with Android, iOS, and Web/PWA over Noise end-to-end encryption.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://xzqttt.github.io/17vela/">
+  <meta property="og:image" content="https://xzqttt.github.io/17vela/assets/share.jpg">
+  <meta property="og:image:alt" content="17Vela native macOS desktop and mobile apps running coding agents">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/geist.woff2">
+  <link rel="stylesheet" href="site.css">
+  <script src="language.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5 11 14l5-5"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand"><img src="assets/icon.svg" alt="" width="28" height="28">17Vela</a>
+    <nav id="links" aria-label="Main">
+      <a href="#highlights"><span lang="en">Highlights</span><span lang="zh">核心亮点</span></a>
+      <a href="#features"><span lang="en">Features</span><span lang="zh">功能指南</span></a>
+      <a href="#demo"><span lang="en">Demo</span><span lang="zh">演示</span></a>
+      <a href="#setup"><span lang="en">Setup</span><span lang="zh">安装指南</span></a>
+      <a href="#faq"><span lang="en">FAQ</span><span lang="zh">常见问题</span></a>
+    </nav>
+    <div class="bar-actions">
+      <button id="theme" type="button" aria-label="Toggle theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="language" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+        <span lang="en">中文</span><span lang="zh">English</span>
+      </button>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap split">
+      <div class="intro">
+        <div class="badge"><i></i><span id="version">17Vela</span><b></b>macOS Native · Android · iOS · Web</div>
+        <h1><span lang="en">Command your coding agents,<br><em>anywhere.</em></span><span lang="zh">随时随地掌控<br><em>你的编程智能体。</em></span></h1>
+        <p><span lang="en">Run a native SwiftUI + libghostty workspace on macOS and pair Android, iOS, or Web in seconds. Inspect live terminals, approve diffs, manage Git worktrees, track token spend, and preview localhost—end-to-end encrypted with zero cloud accounts.</span><span lang="zh">在 Mac 运行原生 SwiftUI + libghostty 桌面指挥舱，随时搭配 Android、iOS 与 Web 实时看终端、审差异、切 Worktree、核算单会话 Token 花费并预览本地服务，全链路端到端加密、无需云端账号。</span></p>
+        <div class="actions">
+          <a href="#setup" class="button primary"><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Get 17Vela</span><span lang="zh">获取 17Vela</span><small id="hero-version"></small></a>
+          <a href="#demo" class="button outline" id="watch"><svg aria-hidden="true"><use href="#play"/></svg><span lang="en">Watch demo</span><span lang="zh">观看演示</span><small>0:24</small></a>
+        </div>
+        <div class="telemetry-strip" aria-label="Live session telemetry sample">
+          <span class="tel-item"><span class="tel-dot"></span><span class="tel-val">LAN</span><span>Noise E2EE</span></span>
+          <span class="tel-sep" aria-hidden="true"></span>
+          <span class="tel-item"><span class="tel-val">26.5K tok</span><span class="tel-cost">$0.04</span></span>
+          <span class="tel-sep" aria-hidden="true"></span>
+          <span class="tel-item"><span>Cache Hit</span><span class="tel-val">94%</span></span>
+        </div>
+        <div class="trust"><svg aria-hidden="true"><use href="#shield"/></svg><span lang="en">Zero cloud accounts · Noise encrypted LAN &amp; self-hosted relay</span><span lang="zh">零云端账号 · 局域网与自建中继双通道 Noise 端到端加密</span></div>
+      </div>
+      <div class="scene">
+        <div class="phone">
+          <div class="phone-chrome"><span class="phone-speaker"></span></div>
+          <img src="assets/screen.webp" width="1080" height="2280" alt="17Vela showing a Claude Code permission request and a running Codex task" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block band" id="desktop-preview">
+    <div class="desktop-showcase">
+      <div class="desktop-copy">
+        <div class="label"><span lang="en">17Vela Desktop · macOS Native</span><span lang="zh">17Vela Desktop · macOS 原生版</span></div>
+        <h2><span lang="en">GPU-rendered clarity with SwiftUI + libghostty.</span><span lang="zh">原生 SwiftUI + libghostty，冷静克制的高清桌面工作台。</span></h2>
+        <p class="lead"><span lang="en">Zero WebView bloat (~167 MB RSS). Bundles <code>herdr-core</code>, Companion, and <code>JetBrains Mono</code> / <code>Geist</code> fonts for instant zero-setup onboarding, 10 calibrated themes, IME-safe composer input, split panes, and QR mobile pairing.</span><span lang="zh">告别 WebView 常驻开销（实测 RSS 约 167 MB）。安装包直接内置 <code>herdr-core</code>、Companion 与 <code>JetBrains Mono</code> / <code>Geist</code> 字体，开箱自带 4 步新手引导、10 套调校主题、原生中文输入坞、多分屏与扫码连手机。</span></p>
+      </div>
+      <div class="desktop-frame">
+        <img src="assets/desktop.webp" width="1600" height="1000" alt="17Vela native macOS desktop app powered by SwiftUI and libghostty" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block band" id="highlights">
+    <div class="label"><span lang="en">Engineering Architecture</span><span lang="zh">核心架构亮点</span></div>
+    <h2><span lang="en">Built for real terminal work on mobile.</span><span lang="zh">为手机真实掌控本机终端而生。</span></h2>
+    <p class="lead"><span lang="en">Every interaction aligns visual clarity with fast keyboard ergonomics, live telemetry, and verifiable cryptographic security.</span><span lang="zh">把高密度研发信息拆解成手机一眼可读、单手可操、每条数据都可验证的交互体验。</span></p>
+    <div class="highlights-grid">
+      <article class="card">
+        <span class="card-tag">01 · NOISE E2EE</span>
+        <h3><span lang="en">Dual-Path Roaming</span><span lang="zh">竞速直连与切网自愈</span></h3>
+        <p><span lang="en">Happy Eyeballs races LAN and your own relay concurrently with Noise end-to-end encryption, auto-switching Wi-Fi and cellular links in milliseconds.</span><span lang="zh">局域网与自建中继并发竞速拨号，Wi-Fi 与蜂窝切网瞬时接管连接，支持幂等防重发。</span></p>
+      </article>
+      <article class="card">
+        <span class="card-tag">02 · TELEMETRY</span>
+        <h3><span lang="en">Live Token &amp; Cost Bar</span><span lang="zh">对话实时美元计费</span></h3>
+        <p><span lang="en">See single-line session tokens, cache hit ratios, and estimated USD spend using built-in API pricing tables across projects, models, and agents.</span><span lang="zh">对话顶部实时呈现单会话消耗、缓存命中率与官方标价估算美元花费，并联动多维排行看板。</span></p>
+      </article>
+      <article class="card">
+        <span class="card-tag">03 · WORKTREE TREES</span>
+        <h3><span lang="en">Git Worktree Families</span><span lang="zh">主仓与 Worktree 树形谱系</span></h3>
+        <p><span lang="en">Group main repos with child worktree spaces automatically, inspect clean file diffs, and switch sibling branches from the header pill.</span><span lang="zh">自动聚合主仓库与同名分支 Worktree 树形列表，顶栏胶囊一键切分支，清理前校验未提交改动。</span></p>
+      </article>
+      <article class="card">
+        <span class="card-tag">04 · PRECISION TUI</span>
+        <h3><span lang="en">Clean Selection &amp; Copy</span><span lang="zh">精准游标选词与自动脱敏</span></h3>
+        <p><span lang="en">Long-press with a live magnifier or strip box-drawing borders in the free-text picker, with smart timestamp placement and key masking.</span><span lang="zh">双手柄放大镜与「自由选词复制」剥离终端框线，时间戳智能避让正文，默认脱敏密钥复制。</span></p>
+      </article>
+      <article class="card">
+        <span class="card-tag">05 · AGENTS &amp; RULES</span>
+        <h3><span lang="en">Session Dossier &amp; AGENTS.md</span><span lang="zh">会话档案卡与规则直建</span></h3>
+        <p><span lang="en">Tap the title for full paths and diagnostics, resume saved CLI sessions across 6 engines, or create a missing AGENTS.md in one tap.</span><span lang="zh">点标题开当前会话档案卡，一键续接 6 大引擎历史对话；缺 AGENTS.md 时上下文栏一键套模板或让 Agent 生成。</span></p>
+      </article>
+      <article class="card">
+        <span class="card-tag">06 · MAC BRIDGE</span>
+        <h3><span lang="en">Screen Annotate &amp; Preview</span><span lang="zh">屏幕涂鸦与本地服务预览</span></h3>
+        <p><span lang="en">Capture and mark up Mac windows with numbered pins, push localhost ports securely to your phone, and read HTML reports inline.</span><span lang="zh">抓拍 Mac 窗口画框编号直发智能体，加密转发本机端口与 HMR 页面，HTML 产物流支持渲染与源码切换。</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="integrations" id="agents">
+    <div class="wrap agents-section">
+      <div class="label"><span lang="en">Supported Engines</span><span lang="zh">原生支持的智能体</span></div>
+      <h2><span lang="en">Six CLIs, unified in one mobile workspace.</span><span lang="zh">一套移动端控制面，统一调度六大主流引擎。</span></h2>
+      <div class="agents-grid">
+        <div class="agent-card">
+          <div class="agent-badge"><img alt="" src="assets/claude.svg" width="24" height="24"></div>
+          <div class="agent-meta"><strong>Claude Code</strong><span><span lang="en">Approvals, hooks &amp; session resume</span><span lang="zh">权限审批、历史会话精确恢复与费率统计</span></span></div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-badge"><img alt="" src="assets/codex.svg" width="24" height="24"></div>
+          <div class="agent-meta"><strong>Codex CLI</strong><span><span lang="en">Worktree forking &amp; live terminal control</span><span lang="zh">Worktree 分叉续接与交互式终端控制</span></span></div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-badge"><img class="logo-invert" alt="" src="assets/opencode.svg" width="24" height="24"></div>
+          <div class="agent-meta"><strong>OpenCode</strong><span><span lang="en">Custom commands, diff review &amp; config</span><span lang="zh">自定义斜杠命令、Diff 审查与配置同步</span></span></div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-badge"><img alt="" src="assets/antigravity.svg" width="24" height="24"></div>
+          <div class="agent-meta"><strong>Antigravity</strong><span><span lang="en">Workflows, skills sync &amp; deep telemetry</span><span lang="zh">Workflow 命令发现、技能同步与实时统计</span></span></div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-badge"><img alt="" src="assets/pi.svg" width="24" height="24"></div>
+          <div class="agent-meta"><strong>Pi</strong><span><span lang="en">Session discovery &amp; forkable threads</span><span lang="zh">历史会话检索、分叉进入与上下文引用</span></span></div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-badge"><img alt="" src="assets/omp.svg" width="24" height="24"></div>
+          <div class="agent-meta"><strong>OMP</strong><span><span lang="en">Multi-pane logs &amp; local usage indexing</span><span lang="zh">多窗格并发日志与本地用量汇总索引</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block two band" id="features">
+    <div class="finder">
+      <div class="label"><span lang="en">Feature guide</span><span lang="zh">功能指南</span></div>
+      <h2><span lang="en">What can you do from your phone?</span><span lang="zh">手机上能做什么？</span></h2>
+      <p><span lang="en">Your tools stay on your Mac. Filter by tab or keyword to locate every capability in the Android app.</span><span lang="zh">工具链运行在本机 Mac 上。按页面分组或关键词筛选，快速定位 Android 端对应入口。</span></p>
+      <div id="feature-tools" hidden>
+        <label class="find-field">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="find-feature" type="search" autocomplete="off">
+        </label>
+        <div class="topics">
+          <button data-topic="all" aria-pressed="true"><span lang="en">All</span><span lang="zh">全部</span></button>
+          <button data-topic="agents" aria-pressed="false"><span lang="en">Agents</span><span lang="zh">Agent 管理</span></button>
+          <button data-topic="mac" aria-pressed="false"><span lang="en">Mac</span><span lang="zh">Mac 管理</span></button>
+          <button data-topic="stats" aria-pressed="false"><span lang="en">Stats</span><span lang="zh">使用统计</span></button>
+          <button data-topic="discover" aria-pressed="false"><span lang="en">Discover</span><span lang="zh">专家发现</span></button>
+          <button data-topic="settings" aria-pressed="false"><span lang="en">Settings</span><span lang="zh">设置</span></button>
+        </div>
+        <div id="feature-count" role="status"></div>
+      </div>
+    </div>
+    <div class="catalog">
+      <details id="feature-sessions" data-group="agents">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v12H9l-5 4v-4H3z M7 8h10M7 12h6"/></svg>
+          <span><span lang="en">Agent sessions &amp; approvals</span><span lang="zh">会话管理与审批</span><small><span lang="en">Agents → + / Needs you</span><span lang="zh">Agent 管理 → 新建 / 待确认</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Start a task</span><span lang="zh">启动任务</span></dt>
+            <dd><span lang="en">Pick a folder, then launch an installed coding agent, a shell, or an hc template. Reuse a recent prompt or assign a domain expert.</span><span lang="zh">选择项目目录，启动已安装的智能体、Shell 或 hc 角色模板。可以复用最近任务，或指定一位专家来执行。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Find the blocker</span><span lang="zh">找到卡点</span></dt>
+            <dd><span lang="en">Search by agent, project, or branch. Filter waiting, working, done, and idle tasks across machines, pin key sessions, and batch-close idle ones safely.</span><span lang="zh">按智能体、项目或分支搜索，按节点筛选待确认、运行中、完成和空闲任务。常用会话可以置顶，批量清理空闲任务时会保留置顶项。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Review a request</span><span lang="zh">审批权限</span></dt>
+            <dd><span lang="en">Check the branch and requested action. Approve once, decline, or inspect the terminal for context; batch approval confirms eligible one-time requests only.</span><span lang="zh">核对分支和请求内容，允许一次、拒绝或打开终端查看上下文。批量审批只选择符合条件的单次授权，确认前可核对列表。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Inspect session details &amp; act</span><span lang="zh">会话档案与快捷指令</span></dt>
+            <dd><span lang="en">Tap the header title for the full session dossier, copyable workspace path, and live token/cost stats, or tap “+N waiting” to return to the space list. Use the More menu to pin, interrupt with Ctrl+C, or run preset follow-ups.</span><span lang="zh">点按顶栏标题展开当前会话档案卡，可重命名、查看实时 Token 费用与完整项目路径，或点「+N 等你处理」返回空间列表。在「…」菜单中可置顶、发 Ctrl+C 中断或一键发送追问。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-voice" data-group="agents">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/></svg>
+          <span><span lang="en">Screenshot feedback, voice &amp; alerts</span><span lang="zh">截图批注、语音与通知</span><small><span lang="en">Agents → Microphone / Space → +</span><span lang="zh">Agent 管理 → 麦克风 / 空间 → 附件</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Annotate a screenshot</span><span lang="zh">截图批注与派单</span></dt>
+            <dd><span lang="en">Capture the Mac desktop or a specific window with screen recording permission. Draw boxes, circles, arrows, and numbered pins, then send the marked-up image with clear instructions.</span><span lang="zh">授权 Mac 屏幕录制后，抓取桌面或指定窗口。框选、画圈、加箭头和编号，再把批注图和「把①移到②下面」一起发给智能体。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Use push-to-talk and voice commands</span><span lang="zh">口袋对讲机</span></dt>
+            <dd><span lang="en">Choose an agent, dictate a prompt via Walkie-Talkie, or answer supported choices by voice or large confirm buttons, with spoken completion summaries where Android speech services allow.</span><span lang="zh">选中智能体，按键对讲派单，或用语音口令和大按钮回复选项。可以听当前状态，也可自动播报等待确认和完工摘要。语音能力取决于 Android 服务和语言。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Respond outside the app</span><span lang="zh">通知栏与锁屏操作</span></dt>
+            <dd><span lang="en">Configure alerts for questions and completions separately. Supported permission prompts include direct approve/reject actions right from notifications and lock-screen cards.</span><span lang="zh">分别设置待确认和完工提醒。部分通知可直接批准或驳回，锁屏可见性取决于 Android 权限和系统设置。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Check the Android widget</span><span lang="zh">桌面小组件</span></dt>
+            <dd><span lang="en">Pin the 4×2 Android widget for live counts of working, waiting, and finished agents alongside Mac CPU and memory load, and run the Settings screen-off check if alerts are throttled.</span><span lang="zh">添加 Android 桌面小组件，查看运行、待确认、已完成数量以及 Mac CPU 和内存。在设置里做息屏自测，排查漏提醒。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-git" data-group="agents">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6M7 8v8m0 6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M17 10a3 3 0 1 0 0-6 3 3 0 1 0 0 6M17 10q0 7-7 8"/></svg>
+          <span><span lang="en">Git, worktrees &amp; session history</span><span lang="zh">Git、Worktree 与历史续接</span><small><span lang="en">Agents → History / Space → Git</span><span lang="zh">Agent 管理 → 历史会话 / 空间 → Git 速览</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Resume a conversation</span><span lang="zh">接续历史对话</span></dt>
+            <dd><span lang="en">Filter local history by agent, keyword, current folder, sibling worktrees, or all projects. Jump straight into live sessions or resume saved ones using their exact original CLI ID.</span><span lang="zh">按智能体、关键词、当前目录、同仓 Worktree 或全部项目筛选历史。运行中的会话可直接跳转，已结束的会话由原命令行工具恢复。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Group and switch Worktree families</span><span lang="zh">Worktree 树形分组与分叉</span></dt>
+            <dd><span lang="en">Group each repository with its child Git Worktree spaces in a collapsible tree. Switch sibling Worktree branches from the header pill, fork history into a fresh branch directory, or clean up idle Worktrees safely.</span><span lang="zh">在空间列表以「主项目 → Worktree 子空间」树形分组展示多分支任务。通过顶栏胶囊一键在主仓与兄弟 Worktree 间切换，将历史会话分叉进独立 Worktree，或在清理前自动校验未提交改动。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Review the patch</span><span lang="zh">审查代码改动</span></dt>
+            <dd><span lang="en">Inspect upstream status, ahead/behind counts, changed files, line diffs, and commit history. Copy hashes, branches, or paths directly into your prompt or ask the agent to review.</span><span lang="zh">核对上游分支和领先、落后数量，逐文件看差异与提交历史。复制提交哈希或路径，或一键填回输入框交给智能体审查。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Publish changes deliberately</span><span lang="zh">提交与清理</span></dt>
+            <dd><span lang="en">Pull fast-forward only, push existing commits, or stage, commit, and push together after inspecting every change. Removing a Worktree stops automatically if uncommitted files remain.</span><span lang="zh">支持仅快进拉取、推送已有提交，或暂存全部改动后提交并推送。执行前先检查完整变更列表。移除 Worktree 时遇到未提交改动会中止。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-preview" data-group="mac">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h8l2 2h10v13H2zM2 10h20"/></svg>
+          <span><span lang="en">Files, HTML reports &amp; localhost</span><span lang="zh">文件、HTML 报告与本地预览</span><small><span lang="en">Mac → Files / Procs → Ports</span><span lang="zh">Mac 管理 → 文件 / 进程 → 端口</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Edit from the phone</span><span lang="zh">管理文件</span></dt>
+            <dd><span lang="en">Browse folders and hidden dotfiles, create directories, edit text, rename, delete, or reveal on the Mac while respecting macOS privacy permissions.</span><span lang="zh">浏览目录和隐藏文件，新建文件夹、编辑文本、重命名、删除，或让 Mac 打开文件。系统受保护目录仍需 macOS 授权。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Inspect an attachment</span><span lang="zh">查看与分享产物</span></dt>
+            <dd><span lang="en">Open supported file links straight from terminal output. Pinch to zoom images, copy paths, download artifacts to Android, or share with another app.</span><span lang="zh">点击终端输出中支持的文件链接，放大查看图片、复制路径、下载到 Android，或交给其他应用分享。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Find the latest report</span><span lang="zh">查找 HTML 报告</span></dt>
+            <dd><span lang="en">Search HTML pages from workspaces and ~/herdr-files by title or origin. Toggle between rendered WebView preview and raw source, or paste the path back to the agent.</span><span lang="zh">在工作区与 ~/herdr-files 聚合的 HTML 列表中按标题或来源筛选。切换预览和源码，或把报告路径填入下一条指令。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Test a running site</span><span lang="zh">预览本地服务</span></dt>
+            <dd><span lang="en">Open any localhost URL in terminal output or the listening port table. The paired Mac proxies HTTP and WebSocket frames end-to-end so local dev servers stay private.</span><span lang="zh">点击终端里的 localhost 链接，或从端口列表打开服务。通过已配对 Mac 转发 HTTP 和 WebSocket，开发服务可留在本机。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Send a result from a script</span><span lang="zh">让脚本主动推送结果</span></dt>
+            <dd><span lang="en">Call 17vela open on the Mac to send a URL, port, or file straight to an online phone, and use 17vela notify for build or evaluation alerts.</span><span lang="zh">在 Mac 上用 17vela open 向在线手机发送网址、端口或文件。构建或测试结束时，用 17vela notify 推送通知。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-mac" data-group="mac">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM8 21h8M12 17v4"/></svg>
+          <span><span lang="en">Mac controls, processes &amp; servers</span><span lang="zh">Mac 控制、进程与服务器</span><small><span lang="en">Mac → Sys / Run / Procs / Servers</span><span lang="zh">Mac 管理 → 系统 / 命令 / 进程 / 服务器</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Keep a build running</span><span lang="zh">远程管理 Mac</span></dt>
+            <dd><span lang="en">Prevent sleep during long builds, capture screenshots, sync clipboard text, adjust volume, or launch apps—and lock or sleep the Mac once finished.</span><span lang="zh">长任务期间阻止休眠，按需截图、双向传递剪贴板文本、调节音量或启动应用。结束后可锁屏或让 Mac 睡眠，睡眠可能中断连接。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Run repeatable checks</span><span lang="zh">运行 Shell 和宏</span></dt>
+            <dd><span lang="en">Execute shell commands in any chosen working directory, inspect live output, exit codes, and duration, and save frequent checks as reusable macros.</span><span lang="zh">指定目录执行 Shell 命令，核对输出、退出码和耗时。常用命令可连同工作目录保存为宏。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Find a resource spike</span><span lang="zh">定位资源占用</span></dt>
+            <dd><span lang="en">Monitor CPU, memory, and disk usage, inspect large directories, sort running processes, check listening ports, and stop misbehaving tasks or restart services.</span><span lang="zh">查看 CPU、内存和磁盘，逐层查看目录大小，按占用排序进程、检查监听端口。确认归属后可停止进程或重启服务。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Check connected servers</span><span lang="zh">检查服务器状态</span></dt>
+            <dd><span lang="en">Refresh local and configured remote server probes, review health metrics, and trigger supported service restarts or host actions within allowed permissions.</span><span lang="zh">刷新本机和已配置远端服务器的状态。可按目标支持的操作及权限重启服务，部分主机还支持重启系统。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-stats" data-group="stats">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18h17M9 16v-5M14 16V5M19 16V8"/></svg>
+          <span><span lang="en">Token usage, pricing &amp; activity</span><span lang="zh">Token 消耗、费用与工时统计</span><small><span lang="en">Stats → Period → Project / Model / Agent</span><span lang="zh">使用统计 → 周期 → 项目 / 模型 / Agent</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Track token usage &amp; USD cost</span><span lang="zh">追踪 Token 与美元费用</span></dt>
+            <dd><span lang="en">See real-time session tokens, cache hit rates, and estimated USD spend using built-in API pricing right inside the conversation bar, and break down totals by project, model, or agent across day to all-time windows.</span><span lang="zh">在对话顶栏实时查看当前会话 Token、缓存命中率及按官方 API 标价估算的美元花费（$X.XX），并在「使用统计」按项目、模型或智能体从一天至全部周期追踪消耗明细。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Separate parallel work from elapsed time</span><span lang="zh">区分并行工时和实际时长</span></dt>
+            <dd><span lang="en">Compare combined cumulative time across concurrent terminals with deduplicated elapsed active hours, hourly intensity charts, and first/last daily work timestamps.</span><span lang="zh">对比多个会话累积工时与扣除重叠后的活跃时长，查看每日首末工作时间和 24 小时活跃分布。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Review the day</span><span lang="zh">回顾一天的操作</span></dt>
+            <dd><span lang="en">Drill into any day on the chart to inspect prompts, approvals, Git actions, Mac operations, phone opens, foreground duration, and reconnect stats—all stored locally.</span><span lang="zh">从趋势图下钻到单日，回看派单、审批、完成、Git 操作、远程管控和预览记录。查看手机打开次数、前台时长与重连情况，按需清空本地活动记录。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Share a recap</span><span lang="zh">生成开发战报</span></dt>
+            <dd><span lang="en">Unlock local workflow milestones and render a compact engineering recap poster card to inspect before sharing from Android.</span><span lang="zh">查看成就勋章，生成每日研发战报海报。分享前可以先核对画面内容。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-experts" data-group="discover">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M16 8l-2 6-6 2 2-6z"/></svg>
+          <span><span lang="en">Experts, skills &amp; open-source radar</span><span lang="zh">专家、技能与开源雷达</span><small><span lang="en">Discover → Experts &amp; Skills / OSS Radar</span><span lang="zh">专家发现 → 专家与技能 / 开源雷达</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Choose a specialist</span><span lang="zh">挑选专家派单</span></dt>
+            <dd><span lang="en">Start from six built-in roles spanning system architecture, full-stack, UI/UX, performance and security, research, and product writing—or author custom roles with preferred engines.</span><span lang="zh">从架构、全栈、UI/UX、性能与安全、技术调研、产品策略与文案六类内置专家中选择。调整提示词和首选智能体，也可新建自己的专家。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Attach your own skills</span><span lang="zh">挂载自己的技能</span></dt>
+            <dd><span lang="en">Search Mac skill libraries, create or edit SKILL.md directly on phone, sync across supported tools, and attach chosen skills per expert.</span><span lang="zh">搜索 Mac 上的技能，新建或编辑 SKILL.md，同步给支持的工具，再为专家勾选要挂载的技能。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Discover related code</span><span lang="zh">寻找同技术栈项目</span></dt>
+            <dd><span lang="en">Pick any workspace for stack-matched open-source suggestions, filter GitHub Trending by language and period, and inspect discussions from X and Hacker News when reachable.</span><span lang="zh">选择工作区，根据项目技术栈找相关开源项目。按语言和周期筛选 GitHub Trending，在数据源可用时查看 X 与 Hacker News 上的热议项目。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Turn a find into a task</span><span lang="zh">把发现变成调研任务</span></dt>
+            <dd><span lang="en">Open an upstream repository or delegate it directly to a research expert to compare approaches against your codebase, with unread badges tracking fresh items.</span><span lang="zh">打开项目原文，或交给调研专家，对比它的实现和当前代码。通过未读角标找到上次浏览之后的新推荐。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-context" data-group="agents">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
+          <span><span lang="en">Files, prompts &amp; slash commands</span><span lang="zh">文件引用、提示词与快捷命令</span><small><span lang="en">Agents → Space → Message box</span><span lang="zh">Agent 管理 → 空间 → 输入框</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Bring in context with @</span><span lang="zh">用 @ 引入上下文</span></dt>
+            <dd><span lang="en">Type @ to search project files, folders, Git changes, recent commits, sibling worktrees, and installed skills—and drill into subdirectories on the fly.</span><span lang="zh">输入 @ 检索文件、目录、Git 变更、最近提交、关联 Worktree 和已安装技能。可进入子目录继续筛选。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Run a slash command</span><span lang="zh">用 / 调用命令</span></dt>
+            <dd><span lang="en">Start a line with / to filter the active agent’s built-in commands, custom workflows, and skills—inserting into a draft or firing argument-free commands immediately.</span><span lang="zh">行首输入 /，按当前智能体搜索内置命令、自定义工作流和技能。可以填入草稿，无参数命令也能直接发送。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Attach evidence</span><span lang="zh">发送附件与剪贴板内容</span></dt>
+            <dd><span lang="en">Attach images or files, paste multiple clipboard snippets, dictate via Android speech-to-text, or send paths, hashes, ports, and PIDs straight from other panels.</span><span lang="zh">添加照片、文件，连续粘贴剪贴板片段，或用 Android 语音输入。还能从其他面板把路径、分支、端口或进程 ID 直接填给当前智能体。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Keep drafts separate</span><span lang="zh">保留各会话草稿</span></dt>
+            <dd><span lang="en">Preserve independent drafts per session cleanly, inspect pending queued sends after any drop, and verify terminal state before retrying if unsure.</span><span lang="zh">切换会话时分别保留未写完的指令。断线后可查看待发送状态，如未确认送达，先核对终端再重发。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-terminal" data-group="agents">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3M12 15h5"/></svg>
+          <span><span lang="en">Live terminal &amp; split panes</span><span lang="zh">实时终端与分屏</span><small><span lang="en">Agents → Space → More</span><span lang="zh">Agent 管理 → 空间 → 更多</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Take the keyboard</span><span lang="zh">直接控制终端</span></dt>
+            <dd><span lang="en">Switch from the composer to direct terminal input for interactive CLI prompts, with a clean shortcut bar for modifiers, arrows, Esc, and control keys.</span><span lang="zh">从指令输入框切到终端直输，操作交互式程序。通过快捷栏输入组合键、方向键、Esc 和控制序列。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Read earlier output</span><span lang="zh">检索历史输出</span></dt>
+            <dd><span lang="en">Load earlier scrollback history without jumping, search errors across matches, jump to latest output, and locate runs with unobtrusive edge timestamps.</span><span lang="zh">向前加载历史输出，搜索报错，在命中行间跳转，再回到最新输出。时间戳方便定位对应的执行记录。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Copy clean code</span><span lang="zh">精确复制代码</span></dt>
+            <dd><span lang="en">Long-press with precision handles and a finger magnifier, or open the free-text picker to strip TUI borders and copy exact commands or code blocks cleanly.</span><span lang="zh">长按后用放大镜和拖拽手柄调整选区。打开「自由选词复制」去掉终端框线，按行、命令或代码块复制。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Watch two panes</span><span lang="zh">并排看日志和任务</span></dt>
+            <dd><span lang="en">Open extra tabs or split a workspace horizontally or vertically on supported screen widths, and zoom a single pane temporarily when reading dense logs.</span><span lang="zh">在支持的布局中新增标签、左右或上下分屏。单独放大一个面板看长日志，再恢复多面板布局。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Handle an exit</span><span lang="zh">排查异常退出</span></dt>
+            <dd><span lang="en">Inspect non-zero exit badges and toggle hc keep auto-respawn per session—using Session History whenever you need to resume the full agent conversation thread.</span><span lang="zh">查看异常退出码，按终端启用 hc keep。进程重新拉起后，对话上下文未必恢复，续接原对话请从历史会话进入。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-gateway" data-group="mac">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h6v5H3zM15 4h6v5h-6zM9 16h6v5H9zM6 9v3h12V9M12 12v4"/></svg>
+          <span><span lang="en">Magpie gateway &amp; model routing</span><span lang="zh">Magpie 网关与模型路由</span><small><span lang="en">Mac → Magpie · Requires a local gateway</span><span lang="zh">Mac 管理 → 网关 · 需本机安装 Magpie</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Check the gateway</span><span lang="zh">检查网关</span></dt>
+            <dd><span lang="en">Inspect gateway availability, request latency, routing groups, and per-agent model bindings when running a local Magpie gateway on your Mac.</span><span lang="zh">检查可用性、延迟、路由组和智能体的模型绑定。使用这些功能需要先在 Mac 上配置 Magpie。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Control tool overhead</span><span lang="zh">管理工具开销</span></dt>
+            <dd><span lang="en">Track cumulative RTK savings and toggle per agent, control MCP and skill lazy-routing switches, and reclaim memory from standalone MCP processes.</span><span lang="zh">查看 RTK 节省统计，按智能体启停。管理 MCP 和技能路由，查看内存占用，按需结束独立 MCP 进程。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Switch profiles and accounts</span><span lang="zh">切换模型与账号</span></dt>
+            <dd><span lang="en">Save, switch, or clean up model profiles, inspect masked account quotas, and rotate accounts when multiple configured credentials exist.</span><span lang="zh">保存、切换或删除模型配置快照。查看已脱敏账号的额度，支持轮换时可切到下一个已配置账号。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-resources" data-group="agents">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+          <span><span lang="en">AI quotas &amp; cloud GPU status</span><span lang="zh">AI 额度与云端 GPU</span><small><span lang="en">Agents → Resource bar · Optional integrations</span><span lang="zh">Agent 管理 → 资源栏 · 按需接入</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Check remaining quota</span><span lang="zh">查看订阅余量</span></dt>
+            <dd><span lang="en">Monitor remaining subscription quotas and reset windows reported by supported CLIs once status-line telemetry is enabled on your Mac.</span><span lang="zh">在供应商提供数据时查看额度余量和重置时间。部分命令行工具需先配置状态行，再完成一次交互才会显示读数。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Check compute capacity</span><span lang="zh">查看云端算力</span></dt>
+            <dd><span lang="en">With remote GPU tooling configured on your Mac, track active instances, queued jobs, remaining compute units, and stall warnings without switching devices.</span><span lang="zh">Mac 配好云端 GPU 工具后，可看运行实例、排队任务、剩余计算单元及预计可用时长。操作前留意缓存时间和未登记实例提醒。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-config" data-group="agents">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M6 5h4v4H6zM14 15h4v4h-4z"/></svg>
+          <span><span lang="en">Agent configuration &amp; backups</span><span lang="zh">智能体配置、规则与备份</span><small><span lang="en">Agents → Space → Context / More → Config</span><span lang="zh">Agent 管理 → 空间 → 上下文栏 / 更多 → Agent 配置</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Tune an agent</span><span lang="zh">调整全局与项目配置</span></dt>
+            <dd><span lang="en">Pick an agent and scope, filter model, permission, and behavior settings, view modified fields only, or reset any option back to default cleanly.</span><span lang="zh">选择智能体和配置范围，搜索模型、权限、界面和行为设置。可以只看已修改字段，也可逐项恢复默认值。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Compare documentation</span><span lang="zh">对照工具文档</span></dt>
+            <dd><span lang="en">Sync upstream reference schemas to inspect newly added keys, changed defaults, and unrecognized local fields before saving changes.</span><span lang="zh">同步支持的配置文档，核对新增字段、默认值变化及未收录的本地设置，再决定如何修改。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Set project rules</span><span lang="zh">维护项目规则</span></dt>
+            <dd><span lang="en">When a repository lacks AGENTS.md, tap “+ New AGENTS.md” right in the conversation context bar to apply a starter template or let the active agent scan the codebase and generate it—or edit anytime from the workspace menu.</span><span lang="zh">工作区尚未创建 AGENTS.md 时，对话上下文栏直接常驻「+ 新建 AGENTS.md」按钮，支持一键套用模板或让当前 Agent 扫描仓库生成，也可随时从空间菜单预览或编辑。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Back up before changes</span><span lang="zh">备份与恢复</span></dt>
+            <dd><span lang="en">Save masked local config snapshots or export AES-256-GCM passphrase-encrypted bundles to ~/herdr-files; every restore captures a safety snapshot beforehand.</span><span lang="zh">保存脱敏的本地快照，或用口令加密导出备份至 ~/herdr-files。恢复本地快照前会先保存当前配置，脱敏副本可能需要重新填写凭据。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <details id="feature-safety" data-group="settings">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg>
+          <span><span lang="en">Connection, privacy &amp; preferences</span><span lang="zh">连接、隐私与个人偏好</span><small><span lang="en">Settings → Connection / More settings</span><span lang="zh">设置 → 连接 / 更多设置</span></small></span>
+        </summary>
+        <dl>
+          <div>
+            <dt><span lang="en">Choose a route</span><span lang="zh">选择连接方式</span></dt>
+            <dd><span lang="en">Pair by QR code after matching the four verification symbols. Pick Automatic roaming, LAN-only, or your own relay, and tune battery optimization in one step.</span><span lang="zh">扫码配对并核对四个表情。可选自动、仅局域网或已配置的自建中继。切网后可检查连接状态、后台保活和电池限制。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Protect sensitive actions</span><span lang="zh">保护敏感操作</span></dt>
+            <dd><span lang="en">Require optional biometric or device lock confirmation for high-risk shell runs, file edits, and pushes, alongside automatic local secret masking on supported copies.</span><span lang="zh">可为部分高风险命令、文件改动和 Git 推送开启指纹或锁屏验证。默认开启的本地脱敏会在支持的复制操作中遮蔽常见密钥和令牌，分享前仍需核对。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Adapt to the screen</span><span lang="zh">调节显示</span></dt>
+            <dd><span lang="en">Switch English or Simplified Chinese instantly, calibrate terminal typography and dark/light theme, and toggle night dimming for low-light environments.</span><span lang="zh">切换英文或简体中文，调整字号和明暗主题。弱光下可使用自动或手动夜间遮罩。</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Maintain the connection</span><span lang="zh">诊断与升级</span></dt>
+            <dd><span lang="en">Run notification self-tests, export local diagnostics, check Companion and app updates with SHA-256 verification, enable Wi-Fi auto-downloads, or unpair safely.</span><span lang="zh">测试通知、记录和导出本地诊断、检查应用与 Companion 更新、开启 Wi-Fi 自动下载，或忘记已配对的 Mac。在 Mac 端撤销手机授权的方法见下方常见问题。</span></dd>
+          </div>
+        </dl>
+      </details>
+      <p id="no-results" hidden><span lang="en">No matching tasks. Try “Git”, “voice”, or “GPU”.</span><span lang="zh">没有匹配项。试试「Git」「语音」或「GPU」。</span></p>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap block two tour">
+      <div class="film">
+        <video controls playsinline preload="none" poster="assets/screen.webp" aria-label="17Vela demo" src="assets/demo.mp4">
+          <track kind="captions" srclang="en" label="English" src="assets/en.vtt">
+          <track kind="captions" srclang="zh" label="简体中文" src="assets/zh.vtt">
+        </video>
+      </div>
+      <div>
+        <div class="label"><span lang="en">Product demo</span><span lang="zh">操作演示</span></div>
+        <h2><span lang="en">From prompt to approval.</span><span lang="zh">处理一次修改请求。</span></h2>
+        <p><span lang="en">Follow a login fix inside the Android app—from opening the offline sample workspace to approving an edit and jumping to the next alert. Silent capture recorded in the built-in sandbox.</span><span lang="zh">跟着录屏在 Android 端完成一次登录修复——从免配对进入内置沙盒示例、审批修改请求，到跳转下一条提醒（无声演示录制）。</span></p>
+        <div class="chapters">
+          <button data-time="0"><time>00:00</time><span lang="en">Open “Try it” without pairing</span><span lang="zh">点「试一试」，无需配对</span></button>
+          <button data-time="4"><time>00:04</time><span lang="en">Review the login.ts request</span><span lang="zh">查看 login.ts 的修改请求</span></button>
+          <button data-time="7"><time>00:07</time><span lang="en">Approve once and check progress</span><span lang="zh">允许这一次，跟进执行进度</span></button>
+          <button data-time="15"><time>00:15</time><span lang="en">See the next alert and revisit the edit</span><span lang="zh">查看新提醒，回看刚才的编辑</span></button>
+        </div>
+        <a class="inline" href="assets/demo.mp4" download><span lang="en">Download video (MP4)</span><span lang="zh">下载视频 (MP4)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block two" id="setup">
+    <div>
+      <div class="label"><span lang="en">Quick start</span><span lang="zh">快速开始</span></div>
+      <h2><span lang="en">Pair your devices.</span><span lang="zh">连接手机和电脑。</span></h2>
+      <p><span lang="en">Connect Android and Mac over the same Wi-Fi network first. Keep your Mac awake with your coding CLIs signed in locally.</span><span lang="zh">先将手机与 Mac 接入同一局域网。保持 Mac 唤醒，并确认所需编程智能体已在 Mac 登录就绪。</span></p>
+    </div>
+    <div class="rows">
+      <article>
+        <h3><span lang="en">1. Install the Android app</span><span lang="zh">1. 安装 Android 客户端</span></h3>
+        <p>Android 9+ · ARM64 <span id="meta"></span></p>
+        <button class="button primary" id="download" disabled><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Download APK</span><span lang="zh">下载 APK</span></button>
+        <progress hidden value="0" max="100"></progress>
+        <div id="status" role="status"></div>
+        <details id="hash" hidden><summary>SHA-256</summary><code></code></details>
+        <details id="release-notes" hidden><summary><span lang="en">Latest release notes (manifest)</span><span lang="zh">最新更新日志（来自发布清单）</span></summary><div id="release-notes-body"></div></details>
+        <p><span lang="en">Open the APK on your Android phone, or tap “Try it” on the welcome screen to explore offline before pairing.</span><span lang="zh">下载完成后直接在手机打开 APK 安装；想先体验界面，可在配对页点「试一试」。</span></p>
+      </article>
+      <article>
+        <h3><span lang="en">2. Install 17Vela Desktop on Mac</span><span lang="zh">2. 安装 17Vela Desktop (macOS)</span></h3>
+        <p>macOS 14+ · Apple Silicon <span id="macos-meta"></span></p>
+        <a class="button primary" id="download-macos" hidden download><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Download macOS DMG</span><span lang="zh">下载 macOS DMG</span></a>
+        <details id="macos-hash" hidden><summary>SHA-256</summary><code></code></details>
+        <p><span lang="en">Native SwiftUI + AppKit + libghostty desktop workspace bundling <code>herdr-core</code> (Apache-2.0), Companion, and <code>JetBrains Mono</code> / <code>Geist</code> fonts. Drag 17Vela into Applications for zero-setup onboarding, multi-pane GPU terminals, Git diffs, and encrypted QR mobile pairing.</span><span lang="zh">原生 SwiftUI + AppKit + libghostty 桌面指挥舱，内置 <code>herdr-core</code>（Apache-2.0）、Companion 与 <code>JetBrains Mono</code> / <code>Geist</code> 字体。拖入「应用程序」即享零配置新手引导、GPU 多分屏终端、Git 差异审查与加密扫码连手机。</span></p>
+      </article>
+      <article>
+        <h3><span lang="en">3. Or install Companion CLI on Mac</span><span lang="zh">3. 或在 Mac 安装 Companion 命令行</span></h3>
+        <p><span lang="en">Install <code>herdr-core</code> first and confirm <code>hc --version</code> responds. Then run the snippet below in Terminal to install Companion for Apple silicon or Intel and enable login startup.</span><span lang="zh">先安装 <code>herdr-core</code>，确认 <code>hc --version</code> 可正常输出。随后在终端执行以下命令，自动匹配 Apple 芯片或 Intel 版本并配置自启动与扫码配对。</span></p>
+        <a class="inline" href="https://herdr.dev/core/"><span lang="en">Get herdr-core ↗</span><span lang="zh">安装 herdr-core ↗</span></a>
+        <div class="shell">
+          <div>macOS<button id="copy" type="button"><span lang="en">Copy</span><span lang="zh">复制</span></button></div>
+          <pre id="commands" tabindex="0"></pre>
+        </div>
+      </article>
+      <article>
+        <h3><span lang="en">4. Scan QR code and confirm</span><span lang="zh">4. 扫码核对并连接</span></h3>
+        <p><span lang="en">Tap “Scan QR code” on Android. Verify the four matching symbols on both screens before typing <code>y</code> on Mac, then open any project space to inspect active agents or launch a new task.</span><span lang="zh">在 Android 端点击「扫描二维码」。确认两端显示的四个表情完全一致后，在 Mac 终端输入 <code>y</code> 完成配对，即可进入工作区控制或新建智能体任务。</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap block two" id="faq">
+    <h2><span lang="en">Frequently asked questions</span><span lang="zh">常见问题</span></h2>
+    <div>
+      <details><summary><span lang="en">What can I explore without a Mac?</span><span lang="zh">没有 Mac 能体验哪些功能？</span></summary>
+        <p><span lang="en">Tap “Try it” on launch to interact with built-in sample tasks, review an approval prompt, and test the live terminal. Real repositories, session history, Mac controls, and telemetry require a paired Mac.</span><span lang="zh">点「试一试」即可浏览内置示例任务、体验审批请求与交互式终端。真实项目、历史会话、Mac 控制与用量数据需要配对电脑。</span></p></details>
+      <details><summary><span lang="en">Can I resume an existing conversation?</span><span lang="zh">能接着上次的对话工作吗？</span></summary>
+        <p><span lang="en">Open Session History to filter local conversations across six CLIs by project or keyword and resume them with their native session IDs. Available history reflects what each CLI stores locally.</span><span lang="zh">在会话历史中可按项目或关键词检索六大主流命令行工具的本地记录，并使用原生会话 ID 一键续接原对话。</span></p></details>
+      <details><summary><span lang="en">How do I inspect build results from mobile?</span><span lang="zh">怎样在手机上检查构建结果？</span></summary>
+        <p><span lang="en">Read terminal output directly, open filtered HTML artifacts from the HTML report stream, or tap localhost port links in Mac → Procs → Ports to preview dev servers over Noise-encrypted proxying.</span><span lang="zh">可直接在终端看构建日志，在 HTML 产物流中预览报告页面，或在「Mac 管理 → 进程 → 端口」通过端到端加密代理直开本机开发服务。</span></p></details>
+      <details><summary><span lang="en">Can I use 17Vela outside my home Wi-Fi?</span><span lang="zh">离开局域网后还能使用吗？</span></summary>
+        <p><span lang="en">The default command pairs over LAN. For cellular or away-from-home access, run your own relay with Companion’s <code>--routes lan,relay</code>, <code>--relay</code>, and <code>--relay-token-file</code> options; both paths remain Noise end-to-end encrypted.</span><span lang="zh">默认命令采用局域网直连。如需在户外通过蜂窝网络访问，请搭配自建中继与 Companion 的 <code>--routes lan,relay</code>、<code>--relay</code>、<code>--relay-token-file</code> 参数，双通道均保持 Noise 端到端加密。</span></p></details>
+      <details><summary><span lang="en">What permissions does a paired phone receive?</span><span lang="zh">配对后的手机有哪些权限？</span></summary>
+        <p><span lang="en">A paired phone can run commands, edit workspace files, and proxy local ports through your Mac. Pair trusted devices only; list peers with <code>~/.local/bin/17vela devices</code> and revoke access anytime using <code>revoke &lt;id&gt;</code>.</span><span lang="zh">已配对手机可执行命令、读写工作区文件并访问 Mac 本机端口。请仅配对可信设备；随时可在 Mac 运行 <code>~/.local/bin/17vela devices</code> 与 <code>revoke &lt;id&gt;</code> 撤销权限。</span></p></details>
+      <details><summary><span lang="en">Why isn’t a terminal session showing up?</span><span lang="zh">为什么看不到终端会话？</span></summary>
+        <p><span lang="en">Make sure Companion can locate <code>hc</code> on PATH or inside <code>~/.local/bin</code> and verify active terminals with <code>hc ls</code>. Processes started outside <code>hc</code> run independently unless imported via Session History.</span><span lang="zh">请确认 Companion 可在 PATH 或 <code>~/.local/bin</code> 找到 <code>hc</code>，并通过 <code>hc ls</code> 查看托管终端。普通终端进程可通过历史会话入口检索导入。</span></p></details>
+      <details><summary><span lang="en">Do I need an extra subscription?</span><span lang="zh">需要额外订阅账号吗？</span></summary>
+        <p><span lang="en">No. 17Vela uses zero cloud accounts and runs entirely on your Mac’s existing coding CLIs and API credentials; usage and rate limits continue under your own providers.</span><span lang="zh">不需要。17Vela 无需注册云端账号，完全复用 Mac 上既有的编程工具与 API 凭据，费率与额度由对应供应商计算。</span></p></details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="#top" class="brand"><img src="assets/icon.svg" alt="" width="24" height="24">17Vela</a>
+  <a href="privacy.html"><span lang="en">Privacy</span><span lang="zh">隐私说明</span></a>
+  <a href="manifest.json"><span lang="en">Release manifest</span><span lang="zh">版本清单</span></a>
+  <span style="font-size:12px;opacity:.72">by 17Flare · Built on herdr-core (Apache-2.0)</span>
+</footer>
+</body>
+</html>

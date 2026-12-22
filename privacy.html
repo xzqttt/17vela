@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-title-zh="隐私说明 · 17Vela">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy · 17Vela</title>
+  <meta name="description" data-zh="17Vela 隐私说明：本地配对凭据、Noise 端到端加密与无追踪原则。" content="17Vela privacy notice: local pairing credentials, Noise end-to-end encryption, and zero third-party analytics.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="language.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="28" height="28">17Vela</a>
+    <div class="bar-actions">
+      <button id="theme" type="button" aria-label="Toggle theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="language" type="button">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></svg>
+        <span lang="en">中文</span><span lang="zh">English</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap privacy-main block">
+  <div class="privacy-side">
+    <span class="badge"><i></i><span lang="en">Zero Accounts · Local First</span><span lang="zh">免账号 · 本地优先</span></span>
+    <h1><span lang="en">Privacy</span><span lang="zh">隐私说明</span></h1>
+    <p class="lead"><span lang="en">Your pairing keys, terminal buffers, and source code never pass through third-party analytics or cloud accounts.</span><span lang="zh">配对密钥、终端缓存与代码上下文不经过任何第三方统计或云端账号。</span></p>
+    <a class="button outline inline" href="index.html"><span lang="en">Back to 17Vela</span><span lang="zh">返回官网</span></a>
+  </div>
+  <div class="rows">
+    <article class="card">
+      <h3><span lang="en">Visiting this site</span><span lang="zh">访问官网</span></h3>
+      <p><span lang="en">This site stores your language and theme preferences locally in this browser. Fonts, demo video, and captions are self-hosted alongside the site. Download and static hosts receive standard HTTP request metadata, including your IP address. We run zero advertising or tracking scripts.</span><span lang="zh">本站在浏览器本地保存你的语言和主题偏好。字体、演示视频与字幕均随站点自托管。静态站和安装包服务器仅接收包含 IP 地址的常规 HTTP 请求。本站未引入任何广告或追踪脚本。</span></p>
+    </article>
+    <article class="card">
+      <h3><span lang="en">Pairing and device access</span><span lang="zh">配对与设备权限</span></h3>
+      <p><span lang="en">17Vela requires no account sign-up. Pairing keys and terminal snapshots stay on your own devices. Both direct LAN links and optional self-hosted relays use Noise end-to-end encryption; a relay only observes encrypted transport metadata. Any paired phone can run commands and browse workspace files on your Mac.</span><span lang="zh">17Vela 无需注册账号。配对密钥与终端快照仅保存在你的设备本地。局域网直连和可选自建中继均采用 Noise 端到端加密，中继仅能看到加密传输元数据。已配对的手机可在 Mac 上执行命令并读写工作区文件。</span></p>
+    </article>
+    <article class="card">
+      <h3><span lang="en">Updates and external model providers</span><span lang="zh">更新与外部模型服务</span></h3>
+      <p><span lang="en">Self-updates fetch signed manifests and APK chunks from our release mirrors. Coding agents, model APIs, and local tools you launch follow their own privacy policies—review those terms before sending sensitive code, files, or audio to external endpoints.</span><span lang="zh">应用内更新会从发布镜像拉取 Ed25519 签名清单与安装包分片。你所启动的编程 Agent、模型供应商及外部工具适用各自的数据政策，向外部接口发送代码、文件或语音前请先确认相关条款。</span></p>
+    </article>
+    <article class="card">
+      <h3><span lang="en">Revoking phone access</span><span lang="zh">撤销设备访问</span></h3>
+      <p><span lang="en">On your Mac, run <code>~/.local/bin/17vela devices</code> to list paired phones and locate the device ID, then run <code>~/.local/bin/17vela revoke &lt;id&gt;</code>. Revoking disconnects the peer immediately without erasing files previously saved on the phone.</span><span lang="zh">在 Mac 上运行 <code>~/.local/bin/17vela devices</code> 查看已配对手机与设备 ID，再执行 <code>~/.local/bin/17vela revoke &lt;id&gt;</code> 即可立即吊销权限。撤销不会清除手机此前已下载的本地副本。</span></p>
+    </article>
+  </div>
+</main>
+<footer class="wrap">
+  <a href="index.html" class="brand"><img src="assets/icon.svg" alt="" width="24" height="24">17Vela</a>
+  <a href="index.html"><span lang="en">Home</span><span lang="zh">首页</span></a>
+  <a href="manifest.json"><span lang="en">Release manifest</span><span lang="zh">版本清单</span></a>
+  <span style="font-size:12px;opacity:.72">by 17Flare · Built on herdr-core (Apache-2.0)</span>
+</footer>
+</body>
+</html>

@@ -149,7 +149,7 @@ async function loadRelease() {
     const base = new URL(data.companion.versioned_manifest)
     const safe = /^https:\/\/[a-z0-9.-]+\/[a-zA-Z0-9_./-]+$/
     const dir = new URL('.', base).href
-    if (!safe.test(dir) || !['arm64', 'amd64'].every(arch => files.includes(dir + 'herdr-mobile-macos-' + arch))
+    if (!safe.test(dir) || !['arm64', 'amd64'].every(arch => files.includes(dir + '17vela-macos-' + arch))
       || !data.apk?.bytes || !data.apk.sha256 || !data.apk.chunks?.length) throw new Error('manifest')
 
     apk = data.apk
@@ -177,10 +177,9 @@ async function loadRelease() {
       '[ "$arch" = x86_64 ] && arch=amd64',
       'bin="$HOME/.local/bin/17vela"',
       'mkdir -p "$HOME/.local/bin" &&',
-      'curl -fSL "' + dir + 'herdr-mobile-macos-$arch" -o "$bin.new" &&',
+      'curl -fSL "' + dir + '17vela-macos-$arch" -o "$bin.new" &&',
       'chmod +x "$bin.new" && mv "$bin.new" "$bin" &&',
       'ln -sf "$bin" "$HOME/.local/bin/vela" &&',
-      'ln -sf "$bin" "$HOME/.local/bin/herdr-mobile" &&',
       '"$bin" start --routes lan &&',
       '"$bin" pair',
     ].join('\n')

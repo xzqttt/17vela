@@ -54,16 +54,24 @@ const download = $('#download')
 const progress = $('progress')
 const statusLine = $('#status')
 const copyBtn = $('#copy')
+const copyWinBtn = $('#copy-win')
 
 let apk
 let copyState = 'idle'
+let copyWinState = 'idle'
 let copyTimer = 0
+let copyWinTimer = 0
 let statusState = { kind: 'empty', pct: 0, speed: '0.0' }
 
 function renderCopyButton() {
   if (copyState === 'copied') copyBtn.textContent = localize('Copied', '已复制')
   else if (copyState === 'manual') copyBtn.textContent = localize('Select & copy', '请手动复制')
   else copyBtn.textContent = localize('Copy', '复制')
+  if (copyWinBtn) {
+    if (copyWinState === 'copied') copyWinBtn.textContent = localize('Copied', '已复制')
+    else if (copyWinState === 'manual') copyWinBtn.textContent = localize('Select & copy', '请手动复制')
+    else copyWinBtn.textContent = localize('Copy', '复制')
+  }
 }
 
 function renderStatus() {
@@ -172,6 +180,40 @@ async function loadRelease() {
         macHash.hidden = false
       }
     }
+    const win = data.platforms?.windows
+    const winBtn = $('#download-windows')
+    if (winBtn && win?.url && safe.test(win.url) && win.bytes && win.sha256) {
+      winBtn.href = win.url
+      winBtn.hidden = false
+      const winMeta = $('#windows-meta')
+      if (winMeta) winMeta.textContent = '· v' + (win.version || data.version) + ' · ' + (win.bytes / 1048576).toFixed(1) + ' MiB'
+      const winHash = $('#windows-hash')
+      if (winHash) {
+        winHash.querySelector('code').textContent = win.sha256
+        winHash.hidden = false
+      }
+    }
+    const winBinPrimary = dir + '17vela-windows-amd64.exe'
+    const winBinLegacy = dir + 'herdr-mobile-windows-amd64.exe'
+    const legacyFiles = Array.isArray(data.companion.legacy_assets) ? data.companion.legacy_assets : []
+    const winBinUrl = files.includes(winBinPrimary)
+      ? winBinPrimary
+      : (files.includes(winBinLegacy) || legacyFiles.includes(winBinLegacy))
+        ? winBinLegacy
+        : ''
+    const winShell = $('#shell-win')
+    const winCmds = $('#commands-win')
+    if (winShell && winCmds && winBinUrl) {
+      winCmds.textContent = [
+        '$dir = "$env:LOCALAPPDATA\\Programs\\17Vela\\bin"',
+        'New-Item -ItemType Directory -Force $dir | Out-Null',
+        'Invoke-WebRequest "' + winBinUrl + '" -OutFile "$dir\\17vela.exe"',
+        '& "$dir\\17vela.exe" start --routes lan',
+        '& "$dir\\17vela.exe" pair',
+      ].join('\n')
+      winShell.hidden = false
+      if (copyWinBtn) copyWinBtn.disabled = false
+    }
     $('#commands').textContent = [
       'arch=$(uname -m)',
       '[ "$arch" = x86_64 ] && arch=amd64',
@@ -196,6 +238,25 @@ async function loadRelease() {
 }
 
 copyBtn.disabled = true
+if (copyWinBtn) {
+  copyWinBtn.disabled = true
+  copyWinBtn.onclick = async () => {
+    const source = $('#commands-win')
+    clearTimeout(copyWinTimer)
+    try {
+      await navigator.clipboard.writeText(source.textContent)
+      copyWinState = 'copied'
+    } catch {
+      window.getSelection().selectAllChildren(source)
+      copyWinState = 'manual'
+    }
+    renderCopyButton()
+    copyWinTimer = setTimeout(() => {
+      copyWinState = 'idle'
+      renderCopyButton()
+    }, 2200)
+  }
+}
 copyBtn.onclick = async () => {
   const source = $('#commands')
   clearTimeout(copyTimer)

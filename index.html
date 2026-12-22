@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en" data-title-zh="17Vela — 原生 macOS + Android + iOS 编程智能体指挥舱">
+<html lang="en" data-title-zh="17Vela — macOS + Windows + Android + iOS 编程智能体指挥舱">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>17Vela — Command your coding agents, anywhere</title>
-  <meta name="description" data-zh="17Vela（by 17Flare）：原生 SwiftUI + libghostty macOS 桌面端，搭配 Android / iOS / Web 移动端，查看实况终端、审批代码变更、管理 Worktree 家族、追踪单会话 Token 费用，免账号端到端加密。" content="17Vela by 17Flare: native SwiftUI + libghostty macOS desktop paired with Android, iOS, and Web. Follow Claude Code, Codex, Antigravity, OpenCode, Pi, and OMP, approve diffs, manage worktrees, and track token spend over Noise E2EE.">
+  <meta name="description" data-zh="17Vela（by 17Flare）：原生 SwiftUI + libghostty macOS 与 Tauri v2 + ConPTY Windows 桌面端，搭配 Android / iOS / Web 移动端，查看实况终端、审批代码变更、管理 Worktree 家族、追踪单会话 Token 费用，免账号端到端加密。" content="17Vela by 17Flare: native SwiftUI + libghostty macOS and Tauri v2 + ConPTY Windows desktops paired with Android, iOS, and Web. Follow Claude Code, Codex, Antigravity, OpenCode, Pi, and OMP, approve diffs, manage worktrees, and track token spend over Noise E2EE.">
   <meta property="og:title" content="17Vela — Command your coding agents, anywhere">
-  <meta property="og:description" content="Native macOS Desktop (SwiftUI + libghostty) paired with Android, iOS, and Web/PWA over Noise end-to-end encryption.">
+  <meta property="og:description" content="macOS (SwiftUI + libghostty) and Windows (Tauri v2 + ConPTY) desktops paired with Android, iOS, and Web/PWA over Noise end-to-end encryption.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://xzqttt.github.io/17vela/">
   <meta property="og:image" content="https://xzqttt.github.io/17vela/assets/share.jpg">
-  <meta property="og:image:alt" content="17Vela native macOS desktop and mobile apps running coding agents">
+  <meta property="og:image:alt" content="17Vela macOS, Windows, and mobile apps running coding agents">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/geist.woff2">
@@ -53,9 +53,9 @@
   <section class="hero">
     <div class="wrap split">
       <div class="intro">
-        <div class="badge"><i></i><span id="version">17Vela</span><b></b>macOS Native · Android · iOS · Web</div>
+        <div class="badge"><i></i><span id="version">17Vela</span><b></b>macOS · Windows · Android · iOS · Web</div>
         <h1><span lang="en">Command your coding agents,<br><em>anywhere.</em></span><span lang="zh">随时随地掌控<br><em>你的编程智能体。</em></span></h1>
-        <p><span lang="en">Run a native SwiftUI + libghostty workspace on macOS and pair Android, iOS, or Web in seconds. Inspect live terminals, approve diffs, manage Git worktrees, track token spend, and preview localhost—end-to-end encrypted with zero cloud accounts.</span><span lang="zh">在 Mac 运行原生 SwiftUI + libghostty 桌面指挥舱，随时搭配 Android、iOS 与 Web 实时看终端、审差异、切 Worktree、核算单会话 Token 花费并预览本地服务，全链路端到端加密、无需云端账号。</span></p>
+        <p><span lang="en">Run 17Vela Desktop on macOS (SwiftUI + libghostty) or Windows (Tauri v2 + ConPTY) and pair Android, iOS, or Web in seconds. Inspect live terminals, approve diffs, manage Git worktrees, track token spend, and preview localhost—end-to-end encrypted with zero cloud accounts.</span><span lang="zh">在 macOS（原生 SwiftUI + libghostty）或 Windows（Tauri v2 + ConPTY）运行桌面指挥舱，随时搭配 Android、iOS 与 Web 实时看终端、审差异、切 Worktree、核算单会话 Token 花费并预览本地服务，全链路端到端加密、无需云端账号。</span></p>
         <div class="actions">
           <a href="#setup" class="button primary"><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Get 17Vela</span><span lang="zh">获取 17Vela</span><small id="hero-version"></small></a>
           <a href="#demo" class="button outline" id="watch"><svg aria-hidden="true"><use href="#play"/></svg><span lang="en">Watch demo</span><span lang="zh">观看演示</span><small>0:24</small></a>
@@ -81,9 +81,9 @@
   <section class="wrap block band" id="desktop-preview">
     <div class="desktop-showcase">
       <div class="desktop-copy">
-        <div class="label"><span lang="en">17Vela Desktop · macOS Native</span><span lang="zh">17Vela Desktop · macOS 原生版</span></div>
-        <h2><span lang="en">GPU-rendered clarity with SwiftUI + libghostty.</span><span lang="zh">原生 SwiftUI + libghostty，冷静克制的高清桌面工作台。</span></h2>
-        <p class="lead"><span lang="en">Zero WebView bloat (~167 MB RSS). Bundles <code>herdr-core</code>, Companion, and <code>JetBrains Mono</code> / <code>Geist</code> fonts for instant zero-setup onboarding, 10 calibrated themes, IME-safe composer input, split panes, and QR mobile pairing.</span><span lang="zh">告别 WebView 常驻开销（实测 RSS 约 167 MB）。安装包直接内置 <code>herdr-core</code>、Companion 与 <code>JetBrains Mono</code> / <code>Geist</code> 字体，开箱自带 4 步新手引导、10 套调校主题、原生中文输入坞、多分屏与扫码连手机。</span></p>
+        <div class="label"><span lang="en">17Vela Desktop · macOS &amp; Windows</span><span lang="zh">17Vela Desktop · macOS 与 Windows 双端</span></div>
+        <h2><span lang="en">Calm desktop clarity on macOS and Windows.</span><span lang="zh">双端统一体验，冷静克制的高清桌面工作台。</span></h2>
+        <p class="lead"><span lang="en">Apple-notarized native macOS (SwiftUI + libghostty, ~167 MB RSS) and Authenticode-signed Windows x64 (Tauri v2 + ConPTY). Both bundle <code>herdr-core</code> and Companion for zero-setup onboarding, calibrated themes, IME-safe composer input, split panes, and QR mobile pairing.</span><span lang="zh">macOS 原生版（SwiftUI + libghostty，经 Apple 公证）与 Windows x64 版（Tauri v2 + ConPTY，经 Authenticode 签名）均内置 <code>herdr-core</code> 与 Companion，开箱即享新手引导、多套调校主题、中文输入坞、多分屏与扫码连手机。</span></p>
       </div>
       <div class="desktop-frame">
         <img src="assets/desktop.webp" width="1600" height="1000" alt="17Vela native macOS desktop app powered by SwiftUI and libghostty" loading="lazy">
@@ -523,7 +523,7 @@
     <div>
       <div class="label"><span lang="en">Quick start</span><span lang="zh">快速开始</span></div>
       <h2><span lang="en">Pair your devices.</span><span lang="zh">连接手机和电脑。</span></h2>
-      <p><span lang="en">Connect Android and Mac over the same Wi-Fi network first. Keep your Mac awake with your coding CLIs signed in locally.</span><span lang="zh">先将手机与 Mac 接入同一局域网。保持 Mac 唤醒，并确认所需编程智能体已在 Mac 登录就绪。</span></p>
+      <p><span lang="en">Connect Android and your Mac or Windows PC over the same Wi-Fi network first. Keep your computer awake with your coding CLIs signed in locally.</span><span lang="zh">先将手机与 Mac 或 Windows 电脑接入同一局域网。保持电脑唤醒，并确认所需编程智能体已在本地登录就绪。</span></p>
     </div>
     <div class="rows">
       <article>
@@ -541,10 +541,21 @@
         <p>macOS 14+ · Apple Silicon <span id="macos-meta"></span></p>
         <a class="button primary" id="download-macos" hidden download><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Download macOS DMG</span><span lang="zh">下载 macOS DMG</span></a>
         <details id="macos-hash" hidden><summary>SHA-256</summary><code></code></details>
-        <p><span lang="en">Native SwiftUI + AppKit + libghostty desktop workspace bundling <code>herdr-core</code> (Apache-2.0), Companion, and <code>JetBrains Mono</code> / <code>Geist</code> fonts. Drag 17Vela into Applications for zero-setup onboarding, multi-pane GPU terminals, Git diffs, and encrypted QR mobile pairing.</span><span lang="zh">原生 SwiftUI + AppKit + libghostty 桌面指挥舱，内置 <code>herdr-core</code>（Apache-2.0）、Companion 与 <code>JetBrains Mono</code> / <code>Geist</code> 字体。拖入「应用程序」即享零配置新手引导、GPU 多分屏终端、Git 差异审查与加密扫码连手机。</span></p>
+        <p><span lang="en">Notarized Developer ID native SwiftUI + AppKit + libghostty desktop workspace bundling <code>herdr-core</code> (Apache-2.0), Companion, and <code>JetBrains Mono</code> / <code>Geist</code> fonts. Drag 17Vela into Applications for zero-setup onboarding, multi-pane GPU terminals, Git diffs, and encrypted QR mobile pairing.</span><span lang="zh">经 Apple 公证签名的原生 SwiftUI + AppKit + libghostty 桌面指挥舱，内置 <code>herdr-core</code>（Apache-2.0）、Companion 与 <code>JetBrains Mono</code> / <code>Geist</code> 字体。拖入「应用程序」即享零配置新手引导、GPU 多分屏终端、Git 差异审查与加密扫码连手机。</span></p>
+      </article>
+      <article id="windows-card">
+        <h3><span lang="en">3. Install 17Vela Desktop on Windows</span><span lang="zh">3. 安装 17Vela Desktop (Windows)</span></h3>
+        <p>Windows 10/11 · x64 <span id="windows-meta"></span></p>
+        <a class="button primary" id="download-windows" hidden download><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Download Windows Installer</span><span lang="zh">下载 Windows 安装包</span></a>
+        <details id="windows-hash" hidden><summary>SHA-256</summary><code></code></details>
+        <p><span lang="en">Signed NSIS installer bundling Tauri v2, WebView2 shell, <code>herdr-core.exe</code> with ConPTY, and Companion CLI with user-scoped PATH setup (no admin required).</span><span lang="zh">已签名 NSIS 安装包，内置 Tauri v2 桌面端、<code>herdr-core.exe</code>（含 ConPTY）与 Companion CLI，自动配置当前用户 PATH，免管理员权限安装。</span></p>
+        <div class="shell" id="shell-win" hidden>
+          <div>Windows PowerShell<button id="copy-win" type="button"><span lang="en">Copy</span><span lang="zh">复制</span></button></div>
+          <pre id="commands-win" tabindex="0"></pre>
+        </div>
       </article>
       <article>
-        <h3><span lang="en">3. Or install Companion CLI on Mac</span><span lang="zh">3. 或在 Mac 安装 Companion 命令行</span></h3>
+        <h3><span lang="en">4. Or install Companion CLI on Mac</span><span lang="zh">4. 或在 Mac 安装 Companion 命令行</span></h3>
         <p><span lang="en">Install <code>herdr-core</code> first and confirm <code>hc --version</code> responds. Then run the snippet below in Terminal to install Companion for Apple silicon or Intel and enable login startup.</span><span lang="zh">先安装 <code>herdr-core</code>，确认 <code>hc --version</code> 可正常输出。随后在终端执行以下命令，自动匹配 Apple 芯片或 Intel 版本并配置自启动与扫码配对。</span></p>
         <a class="inline" href="https://herdr.dev/core/"><span lang="en">Get herdr-core ↗</span><span lang="zh">安装 herdr-core ↗</span></a>
         <div class="shell">
@@ -553,8 +564,8 @@
         </div>
       </article>
       <article>
-        <h3><span lang="en">4. Scan QR code and confirm</span><span lang="zh">4. 扫码核对并连接</span></h3>
-        <p><span lang="en">Tap “Scan QR code” on Android. Verify the four matching symbols on both screens before typing <code>y</code> on Mac, then open any project space to inspect active agents or launch a new task.</span><span lang="zh">在 Android 端点击「扫描二维码」。确认两端显示的四个表情完全一致后，在 Mac 终端输入 <code>y</code> 完成配对，即可进入工作区控制或新建智能体任务。</span></p>
+        <h3><span lang="en">5. Scan QR code and confirm</span><span lang="zh">5. 扫码核对并连接</span></h3>
+        <p><span lang="en">Tap “Scan QR code” on Android. Verify the four matching symbols on both screens before typing <code>y</code> on Mac or Windows, then open any project space to inspect active agents or launch a new task.</span><span lang="zh">在 Android 端点击「扫描二维码」。确认两端显示的四个表情完全一致后，在 Mac 或 Windows 终端输入 <code>y</code> 完成配对，即可进入工作区控制或新建智能体任务。</span></p>
       </article>
     </div>
   </section>
@@ -562,8 +573,8 @@
   <section class="wrap block two" id="faq">
     <h2><span lang="en">Frequently asked questions</span><span lang="zh">常见问题</span></h2>
     <div>
-      <details><summary><span lang="en">What can I explore without a Mac?</span><span lang="zh">没有 Mac 能体验哪些功能？</span></summary>
-        <p><span lang="en">Tap “Try it” on launch to interact with built-in sample tasks, review an approval prompt, and test the live terminal. Real repositories, session history, Mac controls, and telemetry require a paired Mac.</span><span lang="zh">点「试一试」即可浏览内置示例任务、体验审批请求与交互式终端。真实项目、历史会话、Mac 控制与用量数据需要配对电脑。</span></p></details>
+      <details><summary><span lang="en">What can I explore without a Mac or Windows PC?</span><span lang="zh">没有电脑能体验哪些功能？</span></summary>
+        <p><span lang="en">Tap “Try it” on launch to interact with built-in sample tasks, review an approval prompt, and test the live terminal. Real repositories, session history, host controls, and telemetry require a paired Mac or Windows PC.</span><span lang="zh">点「试一试」即可浏览内置示例任务、体验审批请求与交互式终端。真实项目、历史会话、主机控制与用量数据需要配对 Mac 或 Windows 电脑。</span></p></details>
       <details><summary><span lang="en">Can I resume an existing conversation?</span><span lang="zh">能接着上次的对话工作吗？</span></summary>
         <p><span lang="en">Open Session History to filter local conversations across six CLIs by project or keyword and resume them with their native session IDs. Available history reflects what each CLI stores locally.</span><span lang="zh">在会话历史中可按项目或关键词检索六大主流命令行工具的本地记录，并使用原生会话 ID 一键续接原对话。</span></p></details>
       <details><summary><span lang="en">How do I inspect build results from mobile?</span><span lang="zh">怎样在手机上检查构建结果？</span></summary>
@@ -571,11 +582,11 @@
       <details><summary><span lang="en">Can I use 17Vela outside my home Wi-Fi?</span><span lang="zh">离开局域网后还能使用吗？</span></summary>
         <p><span lang="en">The default command pairs over LAN. For cellular or away-from-home access, run your own relay with Companion’s <code>--routes lan,relay</code>, <code>--relay</code>, and <code>--relay-token-file</code> options; both paths remain Noise end-to-end encrypted.</span><span lang="zh">默认命令采用局域网直连。如需在户外通过蜂窝网络访问，请搭配自建中继与 Companion 的 <code>--routes lan,relay</code>、<code>--relay</code>、<code>--relay-token-file</code> 参数，双通道均保持 Noise 端到端加密。</span></p></details>
       <details><summary><span lang="en">What permissions does a paired phone receive?</span><span lang="zh">配对后的手机有哪些权限？</span></summary>
-        <p><span lang="en">A paired phone can run commands, edit workspace files, and proxy local ports through your Mac. Pair trusted devices only; list peers with <code>~/.local/bin/17vela devices</code> and revoke access anytime using <code>revoke &lt;id&gt;</code>.</span><span lang="zh">已配对手机可执行命令、读写工作区文件并访问 Mac 本机端口。请仅配对可信设备；随时可在 Mac 运行 <code>~/.local/bin/17vela devices</code> 与 <code>revoke &lt;id&gt;</code> 撤销权限。</span></p></details>
+        <p><span lang="en">A paired phone can run commands, edit workspace files, and proxy local ports through your computer. Pair trusted devices only; list peers with <code>17vela devices</code> and revoke access anytime using <code>revoke &lt;id&gt;</code>.</span><span lang="zh">已配对手机可执行命令、读写工作区文件并访问本机端口。请仅配对可信设备；随时可在 Mac 或 Windows 运行 <code>17vela devices</code> 与 <code>revoke &lt;id&gt;</code> 撤销权限。</span></p></details>
       <details><summary><span lang="en">Why isn’t a terminal session showing up?</span><span lang="zh">为什么看不到终端会话？</span></summary>
         <p><span lang="en">Make sure Companion can locate <code>hc</code> on PATH or inside <code>~/.local/bin</code> and verify active terminals with <code>hc ls</code>. Processes started outside <code>hc</code> run independently unless imported via Session History.</span><span lang="zh">请确认 Companion 可在 PATH 或 <code>~/.local/bin</code> 找到 <code>hc</code>，并通过 <code>hc ls</code> 查看托管终端。普通终端进程可通过历史会话入口检索导入。</span></p></details>
       <details><summary><span lang="en">Do I need an extra subscription?</span><span lang="zh">需要额外订阅账号吗？</span></summary>
-        <p><span lang="en">No. 17Vela uses zero cloud accounts and runs entirely on your Mac’s existing coding CLIs and API credentials; usage and rate limits continue under your own providers.</span><span lang="zh">不需要。17Vela 无需注册云端账号，完全复用 Mac 上既有的编程工具与 API 凭据，费率与额度由对应供应商计算。</span></p></details>
+        <p><span lang="en">No. 17Vela uses zero cloud accounts and runs entirely on your Mac or Windows PC’s existing coding CLIs and API credentials; usage and rate limits continue under your own providers.</span><span lang="zh">不需要。17Vela 无需注册云端账号，完全复用 Mac 或 Windows 电脑上既有的编程工具与 API 凭据，费率与额度由对应供应商计算。</span></p></details>
     </div>
   </section>
 </main>

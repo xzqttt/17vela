@@ -1066,6 +1066,7 @@ progress[hidden] { display: none; }
 
 #hash,
 #macos-hash,
+#windows-hash,
 #release-notes {
   margin-top: 14px;
   border: 1px solid var(--line);
@@ -1076,10 +1077,12 @@ progress[hidden] { display: none; }
 
 #hash[hidden],
 #macos-hash[hidden],
+#windows-hash[hidden],
 #release-notes[hidden] { display: none; }
 
 #hash summary,
 #macos-hash summary,
+#windows-hash summary,
 #release-notes summary {
   list-style: none;
   display: flex;
@@ -1095,10 +1098,12 @@ progress[hidden] { display: none; }
 
 #hash summary::-webkit-details-marker,
 #macos-hash summary::-webkit-details-marker,
+#windows-hash summary::-webkit-details-marker,
 #release-notes summary::-webkit-details-marker { display: none; }
 
 #hash code,
-#macos-hash code {
+#macos-hash code,
+#windows-hash code {
   display: block;
   padding: 10px 14px 12px;
   border-top: 1px solid var(--line);
@@ -1159,7 +1164,8 @@ progress[hidden] { display: none; }
   color: var(--terminal-muted);
 }
 
-#copy {
+#copy,
+#copy-win {
   min-height: 44px;
   min-width: 44px;
   padding: 0 14px;
@@ -1173,12 +1179,14 @@ progress[hidden] { display: none; }
   cursor: pointer;
 }
 
-#copy:hover:not(:disabled) {
+#copy:hover:not(:disabled),
+#copy-win:hover:not(:disabled) {
   background: #1a202b;
-  border-color: #528bcc;
+  border-color: var(--primary);
 }
 
-#copy:disabled {
+#copy:disabled,
+#copy-win:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }

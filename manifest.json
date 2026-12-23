@@ -1,66 +1,66 @@
 {
   "name": "17Vela",
-  "version": "1.5.3",
-  "version_code": 72,
-  "release_title": "17Vela v1.5.3",
-  "release_notes": "v1.5.3：\n1. 移动端界面布局紧凑度与高度一致性全面修复：统一全端顶栏为 `46px`、弹层顶栏为 `44px`、底部主导航胶囊收敛至 `38px`、`IconButton compact` 收敛至 `38px`，对齐 `HexCard` 与工具栏 `mx-3` 边距。\n2. 首页与终端工作区精修：筛选芯片去除冗余 `40px` 空白热区改为 `28px`，`Space` 行收敛至 `34px` 并统一 `Pinned` / `Spaces` 会话行内边距，终端上下文栏四枚徽章统一 `24px`（外栏 `32px`），输入栏左右图标区与输入框对齐 `36px`（发送圆 `34px`），审批与按键栏统一 `34px`。\n3. 控制台 / 发现 / 统计 / 设置与弹层统一：分段切换栏统一 `30px`（统计双条 `28/26px`）、搜索框 `34px`、紧凑操作按钮 `28px`、设置行 `48px`，消除多处非 `compact` `48px` 图标撑高行高及混排错位问题。\n\nv1.5.2：\n1. 传输层大文件下载提速（局域网 + 高带宽 Relay 通用）：TailPocket 单流接收窗口从 `256 KiB` 扩至 `2 MiB`（`0-RTT frameWindow` 管道化授信，宿主端首包懒扩容，与未升级旧端完全线协议兼容），总未读缓冲从 `16 MiB` 提至 `32 MiB`，正常窗口回传批量提至 `512 KiB`（已关闭流保持 `128 KiB` 排水防死锁）。100ms RTT 下 4 MiB 同条件实测下载提速 **11.47×**（`1.25 MB/s` → `14.31 MB/s`）。\n2. 移动端本地代理连接池优化：`forward.go` 的 `MaxIdleConnsPerHost` 从 `4` 提至 `8`（`MaxIdleConns: 16`），读写与 `ReverseProxy` 缓冲池对齐 `64 KiB` Noise 帧，完整匹配 Android 6 并发 Range 下载。\n\nv1.5.1：\n1. 桌面端按钮图标全面提升辨识度：「清理空闲（Clean Idle）」改为垃圾桶图标（`trash` / `Trash2`）并补充可清理空闲计数提示与零目标置灰禁用态；「提示词剧本（Playbooks）」统一为剧本图标（`text.book.closed` / `BookMarked`）；同步区分会话交接、总览、剪贴板、产物、体检引导与菜单项图标，消除多处重复星星与四宫格撞图标问题。\n2. 服务端中继统一更名为 `17vela-relay`（保留既有 VPS `herdr-relay.service` 探测与重启兼容回退），并清理全端遗留旧品牌文案与过期文档。",
-  "commit": "e2290e4",
-  "updated_at": "2026-12-23 14:50:55 +0800",
+  "version": "1.5.4",
+  "version_code": 73,
+  "release_title": "17Vela v1.5.4",
+  "release_notes": "v1.5.4：\n1. 网络传输全链路进一步提速（局域网 + Relay + 移动端下载/上传/自更新）：\n   - 消除 Relay 1 字节拆包：发送帧上限精准对齐 `65536 B`（`sendFramePayload = 65511 B`），满载帧不再被拆成 `65536 B + 1 B` 两条 WebSocket 消息，100% 兼容旧端与旧中继；\n   - `connectsecure` 升级至 `4 MiB` 单流接收窗口 / `64 MiB` 总未读缓冲、`256 KiB` 读缓冲、零 `memmove` 分块队列及多帧合批写出（降低 `SetWriteDeadline` 与锁开销）；\n   - `17vela-relay` `splice` 升级为 `sync.Pool` 零分配有界流水线转发并放宽单 IP 并发至 `8`，同步开启 VPS `fq` / `16MB` TCP 缓冲与 Nginx `proxy_request_buffering off`；\n   - `connectphone` 新增按需 3 路独立底层 Bulk Data Lanes（大文件 Range 下载/上传与终端交互物理隔离，突破单 TCP/WSS 拥塞天花板），`Forward` 缓冲区提升至 `256 KiB`；\n   - Companion 新增 `serveRawFileFast`（`256 KiB` `io.CopyBuffer`），消除 `http.ServeContent` 默认 `32 KiB` 小缓冲；\n   - Android 文件下载与自更新真正复用 HTTP Keep-Alive 连接（不再每 2 MiB 销毁 socket），大文件自适应 `2 / 4 / 8 MiB` 分片与 `256 KiB` 缓冲，自更新提至 6 线程；iOS `openFile` 追齐 4–6 并发 Range 分片下载与实时进度回调。\n2. 移动端顶部上下文栏精修：统一 Git 分支徽章、`worktree` 标签、`Config` 与 `AGENTS.md` 为 `24px` 高度、`6px` 圆角、`11px` 图标与 `14px` 行高，外栏改用对称 `px-2.5` 边距；无 `worktree` 标签时放开分支徽章最大宽度至 `100%`，避免空隙充足时过早截断。\n3. 修复 Android 全面屏隐藏手势提示线时底部输入栏边缘被屏幕圆角/手势区遮挡的问题：静止态底部安全留白保底 `14dp`，输入框与悬浮提示条统一对齐 `mx-2.5`/`px-2.5` 左右基准线。\n4. 修复移动端底部输入栏内部垂直与视觉错位：针对 Android/iOS 多行输入框默认顶对齐，新增单行动态居中内边距使占位符与 `+`/`⌘`/发送按钮保持居中对齐，同时均衡 `+` 与 `⌘` 图标视觉体量及横向间距。\n\nv1.5.3：\n1. 移动端界面布局紧凑度与高度一致性全面修复：统一全端顶栏为 `46px`、弹层顶栏为 `44px`、底部主导航胶囊收敛至 `38px`、`IconButton compact` 收敛至 `38px`，对齐 `HexCard` 与工具栏 `mx-3` 边距。\n2. 首页与终端工作区精修：筛选芯片去除冗余 `40px` 空白热区改为 `28px`，`Space` 行收敛至 `34px` 并统一 `Pinned` / `Spaces` 会话行内边距，终端上下文栏四枚徽章统一 `24px`（外栏 `32px`），输入栏左右图标区与输入框对齐 `36px`（发送圆 `34px`），审批与按键栏统一 `34px`。\n3. 控制台 / 发现 / 统计 / 设置与弹层统一：分段切换栏统一 `30px`（统计双条 `28/26px`）、搜索框 `34px`、紧凑操作按钮 `28px`、设置行 `48px`，消除多处非 `compact` `48px` 图标撑高行高及混排错位问题。\n\nv1.5.2：\n1. 传输层大文件下载提速（局域网 + 高带宽 Relay 通用）：TailPocket 单流接收窗口从 `256 KiB` 扩至 `2 MiB`（`0-RTT frameWindow` 管道化授信，宿主端首包懒扩容，与未升级旧端完全线协议兼容），总未读缓冲从 `16 MiB` 提至 `32 MiB`，正常窗口回传批量提至 `512 KiB`（已关闭流保持 `128 KiB` 排水防死锁）。100ms RTT 下 4 MiB 同条件实测下载提速 **11.47×**（`1.25 MB/s` → `14.31 MB/s`）。\n2. 移动端本地代理连接池优化：`forward.go` 的 `MaxIdleConnsPerHost` 从 `4` 提至 `8`（`MaxIdleConns: 16`），读写与 `ReverseProxy` 缓冲池对齐 `64 KiB` Noise 帧，完整匹配 Android 6 并发 Range 下载。",
+  "commit": "7d1b620",
+  "updated_at": "2026-12-23 15:24:50 +0800",
   "apk": {
-    "filename": "17Vela-1.5.3-b72.apk",
+    "filename": "17Vela-1.5.4-b73.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28319826,
-    "mib": 27.01,
-    "sha256": "5eae0fa47551deafa9849e8429c70e18ffe580d9db1bb3acf841d79e5882e639",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/17Vela.apk.bin",
+    "bytes": 28332890,
+    "mib": 27.02,
+    "sha256": "5b5d3ff1dd13259c6333bf8dc4350a501454b40d6f930cc2d80abfff96835807",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.3",
-    "release_notes": "v1.5.3：\n1. 移动端界面布局紧凑度与高度一致性全面修复：统一全端顶栏为 `46px`、弹层顶栏为 `44px`、底部主导航胶囊收敛至 `38px`、`IconButton compact` 收敛至 `38px`，对齐 `HexCard` 与工具栏 `mx-3` 边距。\n2. 首页与终端工作区精修：筛选芯片去除冗余 `40px` 空白热区改为 `28px`，`Space` 行收敛至 `34px` 并统一 `Pinned` / `Spaces` 会话行内边距，终端上下文栏四枚徽章统一 `24px`（外栏 `32px`），输入栏左右图标区与输入框对齐 `36px`（发送圆 `34px`），审批与按键栏统一 `34px`。\n3. 控制台 / 发现 / 统计 / 设置与弹层统一：分段切换栏统一 `30px`（统计双条 `28/26px`）、搜索框 `34px`、紧凑操作按钮 `28px`、设置行 `48px`，消除多处非 `compact` `48px` 图标撑高行高及混排错位问题。\n\nv1.5.2：\n1. 传输层大文件下载提速（局域网 + 高带宽 Relay 通用）：TailPocket 单流接收窗口从 `256 KiB` 扩至 `2 MiB`（`0-RTT frameWindow` 管道化授信，宿主端首包懒扩容，与未升级旧端完全线协议兼容），总未读缓冲从 `16 MiB` 提至 `32 MiB`，正常窗口回传批量提至 `512 KiB`（已关闭流保持 `128 KiB` 排水防死锁）。100ms RTT 下 4 MiB 同条件实测下载提速 **11.47×**（`1.25 MB/s` → `14.31 MB/s`）。\n2. 移动端本地代理连接池优化：`forward.go` 的 `MaxIdleConnsPerHost` 从 `4` 提至 `8`（`MaxIdleConns: 16`），读写与 `ReverseProxy` 缓冲池对齐 `64 KiB` Noise 帧，完整匹配 Android 6 并发 Range 下载。\n\nv1.5.1：\n1. 桌面端按钮图标全面提升辨识度：「清理空闲（Clean Idle）」改为垃圾桶图标（`trash` / `Trash2`）并补充可清理空闲计数提示与零目标置灰禁用态；「提示词剧本（Playbooks）」统一为剧本图标（`text.book.closed` / `BookMarked`）；同步区分会话交接、总览、剪贴板、产物、体检引导与菜单项图标，消除多处重复星星与四宫格撞图标问题。\n2. 服务端中继统一更名为 `17vela-relay`（保留既有 VPS `herdr-relay.service` 探测与重启兼容回退），并清理全端遗留旧品牌文案与过期文档。",
-    "notes": "v1.5.3：\n1. 移动端界面布局紧凑度与高度一致性全面修复：统一全端顶栏为 `46px`、弹层顶栏为 `44px`、底部主导航胶囊收敛至 `38px`、`IconButton compact` 收敛至 `38px`，对齐 `HexCard` 与工具栏 `mx-3` 边距。\n2. 首页与终端工作区精修：筛选芯片去除冗余 `40px` 空白热区改为 `28px`，`Space` 行收敛至 `34px` 并统一 `Pinned` / `Spaces` 会话行内边距，终端上下文栏四枚徽章统一 `24px`（外栏 `32px`），输入栏左右图标区与输入框对齐 `36px`（发送圆 `34px`），审批与按键栏统一 `34px`。\n3. 控制台 / 发现 / 统计 / 设置与弹层统一：分段切换栏统一 `30px`（统计双条 `28/26px`）、搜索框 `34px`、紧凑操作按钮 `28px`、设置行 `48px`，消除多处非 `compact` `48px` 图标撑高行高及混排错位问题。",
+    "release_title": "17Vela v1.5.4",
+    "release_notes": "v1.5.4：\n1. 网络传输全链路进一步提速（局域网 + Relay + 移动端下载/上传/自更新）：\n   - 消除 Relay 1 字节拆包：发送帧上限精准对齐 `65536 B`（`sendFramePayload = 65511 B`），满载帧不再被拆成 `65536 B + 1 B` 两条 WebSocket 消息，100% 兼容旧端与旧中继；\n   - `connectsecure` 升级至 `4 MiB` 单流接收窗口 / `64 MiB` 总未读缓冲、`256 KiB` 读缓冲、零 `memmove` 分块队列及多帧合批写出（降低 `SetWriteDeadline` 与锁开销）；\n   - `17vela-relay` `splice` 升级为 `sync.Pool` 零分配有界流水线转发并放宽单 IP 并发至 `8`，同步开启 VPS `fq` / `16MB` TCP 缓冲与 Nginx `proxy_request_buffering off`；\n   - `connectphone` 新增按需 3 路独立底层 Bulk Data Lanes（大文件 Range 下载/上传与终端交互物理隔离，突破单 TCP/WSS 拥塞天花板），`Forward` 缓冲区提升至 `256 KiB`；\n   - Companion 新增 `serveRawFileFast`（`256 KiB` `io.CopyBuffer`），消除 `http.ServeContent` 默认 `32 KiB` 小缓冲；\n   - Android 文件下载与自更新真正复用 HTTP Keep-Alive 连接（不再每 2 MiB 销毁 socket），大文件自适应 `2 / 4 / 8 MiB` 分片与 `256 KiB` 缓冲，自更新提至 6 线程；iOS `openFile` 追齐 4–6 并发 Range 分片下载与实时进度回调。\n2. 移动端顶部上下文栏精修：统一 Git 分支徽章、`worktree` 标签、`Config` 与 `AGENTS.md` 为 `24px` 高度、`6px` 圆角、`11px` 图标与 `14px` 行高，外栏改用对称 `px-2.5` 边距；无 `worktree` 标签时放开分支徽章最大宽度至 `100%`，避免空隙充足时过早截断。\n3. 修复 Android 全面屏隐藏手势提示线时底部输入栏边缘被屏幕圆角/手势区遮挡的问题：静止态底部安全留白保底 `14dp`，输入框与悬浮提示条统一对齐 `mx-2.5`/`px-2.5` 左右基准线。\n4. 修复移动端底部输入栏内部垂直与视觉错位：针对 Android/iOS 多行输入框默认顶对齐，新增单行动态居中内边距使占位符与 `+`/`⌘`/发送按钮保持居中对齐，同时均衡 `+` 与 `⌘` 图标视觉体量及横向间距。\n\nv1.5.3：\n1. 移动端界面布局紧凑度与高度一致性全面修复：统一全端顶栏为 `46px`、弹层顶栏为 `44px`、底部主导航胶囊收敛至 `38px`、`IconButton compact` 收敛至 `38px`，对齐 `HexCard` 与工具栏 `mx-3` 边距。\n2. 首页与终端工作区精修：筛选芯片去除冗余 `40px` 空白热区改为 `28px`，`Space` 行收敛至 `34px` 并统一 `Pinned` / `Spaces` 会话行内边距，终端上下文栏四枚徽章统一 `24px`（外栏 `32px`），输入栏左右图标区与输入框对齐 `36px`（发送圆 `34px`），审批与按键栏统一 `34px`。\n3. 控制台 / 发现 / 统计 / 设置与弹层统一：分段切换栏统一 `30px`（统计双条 `28/26px`）、搜索框 `34px`、紧凑操作按钮 `28px`、设置行 `48px`，消除多处非 `compact` `48px` 图标撑高行高及混排错位问题。\n\nv1.5.2：\n1. 传输层大文件下载提速（局域网 + 高带宽 Relay 通用）：TailPocket 单流接收窗口从 `256 KiB` 扩至 `2 MiB`（`0-RTT frameWindow` 管道化授信，宿主端首包懒扩容，与未升级旧端完全线协议兼容），总未读缓冲从 `16 MiB` 提至 `32 MiB`，正常窗口回传批量提至 `512 KiB`（已关闭流保持 `128 KiB` 排水防死锁）。100ms RTT 下 4 MiB 同条件实测下载提速 **11.47×**（`1.25 MB/s` → `14.31 MB/s`）。\n2. 移动端本地代理连接池优化：`forward.go` 的 `MaxIdleConnsPerHost` 从 `4` 提至 `8`（`MaxIdleConns: 16`），读写与 `ReverseProxy` 缓冲池对齐 `64 KiB` Noise 帧，完整匹配 Android 6 并发 Range 下载。",
+    "notes": "v1.5.4：\n1. 网络传输全链路进一步提速（局域网 + Relay + 移动端下载/上传/自更新）：\n   - 消除 Relay 1 字节拆包：发送帧上限精准对齐 `65536 B`（`sendFramePayload = 65511 B`），满载帧不再被拆成 `65536 B + 1 B` 两条 WebSocket 消息，100% 兼容旧端与旧中继；\n   - `connectsecure` 升级至 `4 MiB` 单流接收窗口 / `64 MiB` 总未读缓冲、`256 KiB` 读缓冲、零 `memmove` 分块队列及多帧合批写出（降低 `SetWriteDeadline` 与锁开销）；\n   - `17vela-relay` `splice` 升级为 `sync.Pool` 零分配有界流水线转发并放宽单 IP 并发至 `8`，同步开启 VPS `fq` / `16MB` TCP 缓冲与 Nginx `proxy_request_buffering off`；\n   - `connectphone` 新增按需 3 路独立底层 Bulk Data Lanes（大文件 Range 下载/上传与终端交互物理隔离，突破单 TCP/WSS 拥塞天花板），`Forward` 缓冲区提升至 `256 KiB`；\n   - Companion 新增 `serveRawFileFast…",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.3/b72/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.4/b73/part-00.bin",
         "bytes": 8388608,
-        "sha256": "a3d7d16e551e6546eabc27eb55e235a01a8b7df1f363c5729a1c1e3993a4c045"
+        "sha256": "c41dffaac24a8858e8d0ff3d8346935fa00fc69b434fe331494debe5db507663"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.3/b72/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.4/b73/part-01.bin",
         "bytes": 8388608,
-        "sha256": "55ac7dfa708b0a223424f884ea421468fa936b83a6033e3271498f7bbce2546c"
+        "sha256": "e36b2ec0bfbbca7986e4c9ba6b9eaf0bb3de930d801eea320acd6fc0bf6333ef"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.3/b72/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.4/b73/part-02.bin",
         "bytes": 8388608,
-        "sha256": "0761046e12368dd7e0552b40562054f441f2b0c6b733f9698341da3e1dba5f88"
+        "sha256": "ef36ccafdffff24b7e0eec052f2960f32a4e43bde9aee520fa6b4c1bf8134970"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.3/b72/part-03.bin",
-        "bytes": 3154002,
-        "sha256": "ab4b6e89d23de5a6d02f757b9622e40719379a41f943c6b5f0190f61eccb815f"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.4/b73/part-03.bin",
+        "bytes": 3167066,
+        "sha256": "770d232da5e551bc3ff6fe0af6241354db74257b1fee865c1dd4ae0a718b02d9"
       }
     ]
   },
   "companion": {
-    "version": "1.5.3",
+    "version": "1.5.4",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-windows-amd64.exe"
     ],
     "legacy_assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/Herdr-Mobile.apk.bin",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/Herdr-Mobile.apk.bin",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/Herdr-Mobile.apk.bin",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/herdr-mobile-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/herdr-mobile-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/herdr-mobile-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/herdr-mobile-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/herdr-mobile-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/herdr-mobile-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-windows-amd64.exe"
@@ -68,43 +68,43 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.3-b72.apk",
-      "version": "1.5.3",
-      "version_code": 72,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/17Vela.apk.bin",
-      "bytes": 28319826,
-      "sha256": "5eae0fa47551deafa9849e8429c70e18ffe580d9db1bb3acf841d79e5882e639"
+      "filename": "17Vela-1.5.4-b73.apk",
+      "version": "1.5.4",
+      "version_code": 73,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/17Vela.apk.bin",
+      "bytes": 28332890,
+      "sha256": "5b5d3ff1dd13259c6333bf8dc4350a501454b40d6f930cc2d80abfff96835807"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.3",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/17Vela-Desktop.dmg",
+      "version": "1.5.4",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 27791157,
-      "sha256": "2937c43f79a68bcf383f0ea3fa45da767b5e44e9d7ea5dc9964bf5334b8adf46",
+      "bytes": 27800124,
+      "sha256": "621cacf9189fb96005e2908782a02f1237414b51dca5a686319e8df9ade883cf",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.3",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.3/17Vela-Windows-Setup.exe",
+      "version": "1.5.4",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.4/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 16319296,
-      "sha256": "fb1e4b117b90721c75c7c7546821af98f304f2b1b1c1bcff39b11bfeef81ea7a",
+      "bytes": 16328464,
+      "sha256": "a624f94f47ce9d716c0d9cc552b9b32b71f08a296682de91d8b27fc45408548a",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.3/b72/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.4/b73/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "5444fdef4f753c7c3a429353dd918cbfb8bf7f0931ae0182c452648a810db3ca"
+          "sha256": "404aefbfdc8a772d39ff5d41c0a28914dfee6a1ca06afe23043b797114c19962"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.3/b72/win-part-01.bin",
-          "bytes": 7930688,
-          "sha256": "1d3df088d84d14dbd1aed7f88c1a5a734084cade72e16bd4f2d20fc55632e83c"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.4/b73/win-part-01.bin",
+          "bytes": 7939856,
+          "sha256": "f42a11e1ac8aadfe156aee5c3d176550f5a4a47d3a140bd76bf755ff609dbca3"
         }
       ]
     }

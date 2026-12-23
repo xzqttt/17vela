@@ -1,66 +1,66 @@
 {
   "name": "17Vela",
-  "version": "1.5.10",
-  "version_code": 79,
-  "release_title": "17Vela v1.5.10",
-  "release_notes": "v1.5.10：\n1. 移除移动端空间列表底部冗余的 `\"This computer\" / \"这台电脑\"` 状态栏（断连与重连状态已由首页顶部横幅统一展示），减少底部无效占位并保留安全留白。\n\nv1.5.9：\n1. 修复 Windows 桌面端终端粘贴、复制、聚焦与右键菜单问题：\n   - 新增 Windows Win32 `CF_UNICODETEXT` 原生剪贴板读写桥接（macOS 走 `pbpaste`/`pbcopy`），拦截 `Ctrl+V` / `Ctrl+Shift+V` / `Shift+Insert` 粘贴及 `Ctrl+C`（选区复制）/ `Ctrl+Shift+C`，彻底消除 xterm 将 `Ctrl+V` 误发为原始 `\\x16` 导致粘贴失败与终端草稿阻塞的问题。\n   - Windows/Linux 全局唤起热键调整为 `Alt+Shift+V`，释放 `Ctrl+Shift+V` 给终端粘贴；补齐点击终端聚焦、聚焦态描边反馈与右键菜单（复制 / 粘贴 / 粘贴并回车 / 全选）。\n2. 修复 Antigravity 等 CLI OAuth 授权登录 `terminal.send timed out` 与菜单残留：\n   - `refreshBlockedMenu` 在终端切换离编号菜单后主动清理残留菜单并在按键后复查，避免 `Select login method:` 占高导致登录屏裁切。\n   - 桌面端 SDK `sendText` 改为 `timeoutMs: 0` 并探测 `server.status` 提示终端草稿挂起状态（含「清空终端残留并立即发送」按钮）；检测到授权码输入屏时隐藏残留菜单并提供「粘贴授权码并提交」与向下滚动辅助条；同步加固 macOS `terminalSend`（`force: true`、`timeoutSec: 0`、去除重复回车）。\n3. 桌面端自动更新通知全面提速（并同步包含 Windows 端服务器编辑弹窗与 `@server` 补全）：\n   - 自动检测周期由 4 小时缩短至 15 分钟，新增切回窗口 5 分钟节流复检；发现新版本时向 Windows/macOS 系统通知中心推送升级提醒，配合顶部横幅一键更新重启。\n\nv1.5.8：\n1. SSH 代理与 TUN 网卡劫持自动诊断：\n   - Companion 新增失败路径根因探测（解析 SSH 配置、路由出口网卡，并通过 `IP_BOUND_IF` 直连物理网卡验证 SSH banner 对照结果，带 30 秒缓存），自动识别 Clash Verge TUN 等虚拟网卡劫持导致的 `Connection closed by remote host`。\n   - macOS 原生与 Windows 桌面端在「服务器」离线卡片与「添加服务器」弹窗内联展示结构化诊断卡片（根因、网卡对照证据、可一键复制的修复建议）。\n2. 修复 macOS 桌面端在 Companion 重启/升级后右侧终端空白的问题：\n   - `HcProtocol`、`VelaApiClient` 与 `DaemonManager` 对本机回环地址强制禁用系统代理，避免被本地代理转发或拦截。\n   - 修复 WebSocket `helloWait` 续体竞态与过期 `onClose` 回调覆盖新连接的问题；切换 Agent / 挂载终端时主动触发重连并展示重连状态与 `Retry` / `Reconnect` 按钮。\n   - 消除切换 Agent 时右侧短暂黑屏与波动延迟：Companion 对本机桌面端（回环 + `client=desktop`）跳过移动端 `prewarmResize` 与 200 行历史截断（保留 800 行）；macOS 端新增 6 会话 LRU 暖表面池与零轮询冷挂载，切换即时呈现且隐藏会话暂停 `RESIZE`。\n3. 桌面端终端全历史回滚查找全面升级：\n   - macOS 原生端接入 Ghostty GPU 全历史滚动缓冲搜索、高亮、匹配计数、`L#` 可展开匹配列表点击跳转及 `⌘F` / `⌘G` / `⇧⌘G` 快捷键。\n   - Windows 端修复 `Ctrl+F` 向 PTY 泄漏 `\\x06` 的问题，补齐全历史高亮装饰、区分大小写/正则切换、计数与 `Ctrl+G` / `F3` 前后步进。\n4. 桌面端日常高频功能全面盘点与加固（并同步包含 `v1.5.7` 全格式本地文件预览与编辑升级）：\n   - 修复 `AGENTS.md` 读取失败时保存按钮可能误覆盖为空文件的问题；空闲态 `Esc` 不再误中断 Agent；`⌘W` 不再误关主窗口。\n   - `GitDiff` 切换目录自动清空旧 diff、提交失败阻断推送并补齐独立「仅提交」按钮；`QuickShell`、`CommandPalette`、`ComposerDock`（发送失败保留草稿与附件）、`PairModal`、`ScreenshotModal`、`SettingsAboutModal`、`Artifacts` 与 `History` 全面补齐错误处理、键盘导航与版本号同步。\n5. 服务器命名、完整编辑维护与 Agent 名称识别联动（四端同步）：\n   - 节点支持设置中文显示名称、别名（如 `sg, 新加坡`）、用途/角色、标签、默认目录、备注与机器 ID/SSH 别名；新增完整编辑弹窗（支持改名、改地址且先探测再替换并失败回滚、可选一次性密码引导免密）。\n   - 自动维护 `~/.config/17vela/servers.md` 无密钥清单、`~/.ssh/config` 托…",
-  "commit": "be6ce72",
-  "updated_at": "2026-12-23 21:09:38 +0800",
+  "version": "1.5.11",
+  "version_code": 80,
+  "release_title": "17Vela v1.5.11",
+  "release_notes": "v1.5.11：\n1. 新增「执行轨迹 / Activity Audit」全端视图（Companion 聚合 + macOS 原生/Windows 桌面端侧边栏「轨迹」页 + 移动端会话档案快捷工具）：支持单会话费用/Token/命令/文件编辑/失败告警总览、时间线按需展开命令输出与代码 Diff、文件修改热点排行（桌面端可点击直达预览，敏感文件标红）、命令审计列表与一键复制脱敏 Markdown 审查报告。\n2. 新增 Companion 轻量实时护栏（Guardrails）：12 秒后台巡检本地活跃 Agent 会话，覆盖高危销毁命令（`rm -rf` / `git push --force` / `git reset --hard` / 管道执行脚本 / 破坏性 SQL 等，排除安全目标）、敏感凭据路径编辑（`.env` / 密钥 / SSH 凭据等，排除 `.example`/`.sample`）、单会话费用预算预警/严重阈值与连续失败循环；命中即向桌面端与手机端实时推送告警横幅与通知，支持直接跳转、急停（Interrupt）与自定义阈值配置。\n\nv1.5.10：\n1. 移除移动端空间列表底部冗余的 `\"This computer\" / \"这台电脑\"` 状态栏（断连与重连状态已由首页顶部横幅统一展示），减少底部无效占位并保留安全留白。\n\nv1.5.9：\n1. 修复 Windows 桌面端终端粘贴、复制、聚焦与右键菜单问题：\n   - 新增 Windows Win32 `CF_UNICODETEXT` 原生剪贴板读写桥接（macOS 走 `pbpaste`/`pbcopy`），拦截 `Ctrl+V` / `Ctrl+Shift+V` / `Shift+Insert` 粘贴及 `Ctrl+C`（选区复制）/ `Ctrl+Shift+C`，彻底消除 xterm 将 `Ctrl+V` 误发为原始 `\\x16` 导致粘贴失败与终端草稿阻塞的问题。\n   - Windows/Linux 全局唤起热键调整为 `Alt+Shift+V`，释放 `Ctrl+Shift+V` 给终端粘贴；补齐点击终端聚焦、聚焦态描边反馈与右键菜单（复制 / 粘贴 / 粘贴并回车 / 全选）。\n2. 修复 Antigravity 等 CLI OAuth 授权登录 `terminal.send timed out` 与菜单残留：\n   - `refreshBlockedMenu` 在终端切换离编号菜单后主动清理残留菜单并在按键后复查，避免 `Select login method:` 占高导致登录屏裁切。\n   - 桌面端 SDK `sendText` 改为 `timeoutMs: 0` 并探测 `server.status` 提示终端草稿挂起状态（含「清空终端残留并立即发送」按钮）；检测到授权码输入屏时隐藏残留菜单并提供「粘贴授权码并提交」与向下滚动辅助条；同步加固 macOS `terminalSend`（`force: true`、`timeoutSec: 0`、去除重复回车）。\n3. 桌面端自动更新通知全面提速（并同步包含 Windows 端服务器编辑弹窗与 `@server` 补全）：\n   - 自动检测周期由 4 小时缩短至 15 分钟，新增切回窗口 5 分钟节流复检；发现新版本时向 Windows/macOS 系统通知中心推送升级提醒，配合顶部横幅一键更新重启。",
+  "commit": "c48aa07",
+  "updated_at": "2026-12-24 04:33:48 +0800",
   "apk": {
-    "filename": "17Vela-1.5.10-b79.apk",
+    "filename": "17Vela-1.5.11-b80.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28331402,
-    "mib": 27.02,
-    "sha256": "5f14221691fdf6e7a4ad3421a4258774bce50ed7ff45a10eb6a2fe387ad461a6",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/17Vela.apk.bin",
+    "bytes": 28340870,
+    "mib": 27.03,
+    "sha256": "09466f024f1af6315d167b9e3b80bb0a74500e21183f0f7f319a5ff3d1e171ea",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.10",
-    "release_notes": "v1.5.10：\n1. 移除移动端空间列表底部冗余的 `\"This computer\" / \"这台电脑\"` 状态栏（断连与重连状态已由首页顶部横幅统一展示），减少底部无效占位并保留安全留白。\n\nv1.5.9：\n1. 修复 Windows 桌面端终端粘贴、复制、聚焦与右键菜单问题：\n   - 新增 Windows Win32 `CF_UNICODETEXT` 原生剪贴板读写桥接（macOS 走 `pbpaste`/`pbcopy`），拦截 `Ctrl+V` / `Ctrl+Shift+V` / `Shift+Insert` 粘贴及 `Ctrl+C`（选区复制）/ `Ctrl+Shift+C`，彻底消除 xterm 将 `Ctrl+V` 误发为原始 `\\x16` 导致粘贴失败与终端草稿阻塞的问题。\n   - Windows/Linux 全局唤起热键调整为 `Alt+Shift+V`，释放 `Ctrl+Shift+V` 给终端粘贴；补齐点击终端聚焦、聚焦态描边反馈与右键菜单（复制 / 粘贴 / 粘贴并回车 / 全选）。\n2. 修复 Antigravity 等 CLI OAuth 授权登录 `terminal.send timed out` 与菜单残留：\n   - `refreshBlockedMenu` 在终端切换离编号菜单后主动清理残留菜单并在按键后复查，避免 `Select login method:` 占高导致登录屏裁切。\n   - 桌面端 SDK `sendText` 改为 `timeoutMs: 0` 并探测 `server.status` 提示终端草稿挂起状态（含「清空终端残留并立即发送」按钮）；检测到授权码输入屏时隐藏残留菜单并提供「粘贴授权码并提交」与向下滚动辅助条；同步加固 macOS `terminalSend`（`force: true`、`timeoutSec: 0`、去除重复回车）。\n3. 桌面端自动更新通知全面提速（并同步包含 Windows 端服务器编辑弹窗与 `@server` 补全）：\n   - 自动检测周期由 4 小时缩短至 15 分钟，新增切回窗口 5 分钟节流复检；发现新版本时向 Windows/macOS 系统通知中心推送升级提醒，配合顶部横幅一键更新重启。\n\nv1.5.8：\n1. SSH 代理与 TUN 网卡劫持自动诊断：\n   - Companion 新增失败路径根因探测（解析 SSH 配置、路由出口网卡，并通过 `IP_BOUND_IF` 直连物理网卡验证 SSH banner 对照结果，带 30 秒缓存），自动识别 Clash Verge TUN 等虚拟网卡劫持导致的 `Connection closed by remote host`。\n   - macOS 原生与 Windows 桌面端在「服务器」离线卡片与「添加服务器」弹窗内联展示结构化诊断卡片（根因、网卡对照证据、可一键复制的修复建议）。\n2. 修复 macOS 桌面端在 Companion 重启/升级后右侧终端空白的问题：\n   - `HcProtocol`、`VelaApiClient` 与 `DaemonManager` 对本机回环地址强制禁用系统代理，避免被本地代理转发或拦截。\n   - 修复 WebSocket `helloWait` 续体竞态与过期 `onClose` 回调覆盖新连接的问题；切换 Agent / 挂载终端时主动触发重连并展示重连状态与 `Retry` / `Reconnect` 按钮。\n   - 消除切换 Agent 时右侧短暂黑屏与波动延迟：Companion 对本机桌面端（回环 + `client=desktop`）跳过移动端 `prewarmResize` 与 200 行历史截断（保留 800 行）；macOS 端新增 6 会话 LRU 暖表面池与零轮询冷挂载，切换即时呈现且隐藏会话暂停 `RESIZE`。\n3. 桌面端终端全历史回滚查找全面升级：\n   - macOS 原生端接入 Ghostty GPU 全历史滚动缓冲搜索、高亮、匹配计数、`L#` 可展开匹配列表点击跳转及 `⌘F` / `⌘G` / `⇧⌘G` 快捷键。\n   - Windows 端修复 `Ctrl+F` 向 PTY 泄漏 `\\x06` 的问题，补齐全历史高亮装饰、区分大小写/正则切换、计数与 `Ctrl+G` / `F3` 前后步进。\n4. 桌面端日常高频功能全面盘点与加固（并同步包含 `v1.5.7` 全格式本地文件预览与编辑升级）：\n   - 修复 `AGENTS.md` 读取失败时保存按钮可能误覆盖为空文件的问题；空闲态 `Esc` 不再误中断 Agent；`⌘W` 不再误关主窗口。\n   - `GitDiff` 切换目录自动清空旧 diff、提交失败阻断推送并补齐独立「仅提交」按钮；`QuickShell`、`CommandPalette`、`ComposerDock`（发送失败保留草稿与附件）、`PairModal`、`ScreenshotModal`、`SettingsAboutModal`、`Artifacts` 与 `History` 全面补齐错误处理、键盘导航与版本号同步。\n5. 服务器命名、完整编辑维护与 Agent 名称识别联动（四端同步）：\n   - 节点支持设置中文显示名称、别名（如 `sg, 新加坡`）、用途/角色、标签、默认目录、备注与机器 ID/SSH 别名；新增完整编辑弹窗（支持改名、改地址且先探测再替换并失败回滚、可选一次性密码引导免密）。\n   - 自动维护 `~/.config/17vela/servers.md` 无密钥清单、`~/.ssh/config` 托…",
-    "notes": "v1.5.10：\n1. 移除移动端空间列表底部冗余的 `\"This computer\" / \"这台电脑\"` 状态栏（断连与重连状态已由首页顶部横幅统一展示），减少底部无效占位并保留安全留白。",
+    "release_title": "17Vela v1.5.11",
+    "release_notes": "v1.5.11：\n1. 新增「执行轨迹 / Activity Audit」全端视图（Companion 聚合 + macOS 原生/Windows 桌面端侧边栏「轨迹」页 + 移动端会话档案快捷工具）：支持单会话费用/Token/命令/文件编辑/失败告警总览、时间线按需展开命令输出与代码 Diff、文件修改热点排行（桌面端可点击直达预览，敏感文件标红）、命令审计列表与一键复制脱敏 Markdown 审查报告。\n2. 新增 Companion 轻量实时护栏（Guardrails）：12 秒后台巡检本地活跃 Agent 会话，覆盖高危销毁命令（`rm -rf` / `git push --force` / `git reset --hard` / 管道执行脚本 / 破坏性 SQL 等，排除安全目标）、敏感凭据路径编辑（`.env` / 密钥 / SSH 凭据等，排除 `.example`/`.sample`）、单会话费用预算预警/严重阈值与连续失败循环；命中即向桌面端与手机端实时推送告警横幅与通知，支持直接跳转、急停（Interrupt）与自定义阈值配置。\n\nv1.5.10：\n1. 移除移动端空间列表底部冗余的 `\"This computer\" / \"这台电脑\"` 状态栏（断连与重连状态已由首页顶部横幅统一展示），减少底部无效占位并保留安全留白。\n\nv1.5.9：\n1. 修复 Windows 桌面端终端粘贴、复制、聚焦与右键菜单问题：\n   - 新增 Windows Win32 `CF_UNICODETEXT` 原生剪贴板读写桥接（macOS 走 `pbpaste`/`pbcopy`），拦截 `Ctrl+V` / `Ctrl+Shift+V` / `Shift+Insert` 粘贴及 `Ctrl+C`（选区复制）/ `Ctrl+Shift+C`，彻底消除 xterm 将 `Ctrl+V` 误发为原始 `\\x16` 导致粘贴失败与终端草稿阻塞的问题。\n   - Windows/Linux 全局唤起热键调整为 `Alt+Shift+V`，释放 `Ctrl+Shift+V` 给终端粘贴；补齐点击终端聚焦、聚焦态描边反馈与右键菜单（复制 / 粘贴 / 粘贴并回车 / 全选）。\n2. 修复 Antigravity 等 CLI OAuth 授权登录 `terminal.send timed out` 与菜单残留：\n   - `refreshBlockedMenu` 在终端切换离编号菜单后主动清理残留菜单并在按键后复查，避免 `Select login method:` 占高导致登录屏裁切。\n   - 桌面端 SDK `sendText` 改为 `timeoutMs: 0` 并探测 `server.status` 提示终端草稿挂起状态（含「清空终端残留并立即发送」按钮）；检测到授权码输入屏时隐藏残留菜单并提供「粘贴授权码并提交」与向下滚动辅助条；同步加固 macOS `terminalSend`（`force: true`、`timeoutSec: 0`、去除重复回车）。\n3. 桌面端自动更新通知全面提速（并同步包含 Windows 端服务器编辑弹窗与 `@server` 补全）：\n   - 自动检测周期由 4 小时缩短至 15 分钟，新增切回窗口 5 分钟节流复检；发现新版本时向 Windows/macOS 系统通知中心推送升级提醒，配合顶部横幅一键更新重启。",
+    "notes": "v1.5.11：\n1. 新增「执行轨迹 / Activity Audit」全端视图（Companion 聚合 + macOS 原生/Windows 桌面端侧边栏「轨迹」页 + 移动端会话档案快捷工具）：支持单会话费用/Token/命令/文件编辑/失败告警总览、时间线按需展开命令输出与代码 Diff、文件修改热点排行（桌面端可点击直达预览，敏感文件标红）、命令审计列表与一键复制脱敏 Markdown 审查报告。\n2. 新增 Companion 轻量实时护栏（Guardrails）：12 秒后台巡检本地活跃 Agent 会话，覆盖高危销毁命令（`rm -rf` / `git push --force` / `git reset --hard` / 管道执行脚本 / 破坏性 SQL 等，排除安全目标）、敏感凭据路径编辑（`.env` / 密钥 / SSH 凭据等，排除 `.example`/`.sample`）、单会话费用预算预警/严重阈值与连续失败循环；命中即向桌面端与手机端实时推送告警横幅与通知，支持直接跳转、急停（Interrupt）与自定义阈值配置。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.10/b79/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.11/b80/part-00.bin",
         "bytes": 8388608,
         "sha256": "8576d76a210ee0e4434b25c40792731716b08f60e5c9eeca282c54ccd2192201"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.10/b79/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.11/b80/part-01.bin",
         "bytes": 8388608,
         "sha256": "74b48a6144c26ebd89885392d075762929ff540b617967d00b7482c2164b0ffd"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.10/b79/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.11/b80/part-02.bin",
         "bytes": 8388608,
-        "sha256": "8820e52cd107e14df998d96241aba2e248d5d479f301db757ca280f80ed5bb9d"
+        "sha256": "e9ee5f53a6274c3ea84e7dde47718c4ee6f1855e7e1bffd02fbe63dacfd9b9c8"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.10/b79/part-03.bin",
-        "bytes": 3165578,
-        "sha256": "acdd8638121171bfd3aef543bce79fc349b7dda77b7ec8dbf236578024cfa4d5"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.11/b80/part-03.bin",
+        "bytes": 3175046,
+        "sha256": "7f7308512bbf82622f8b66912f25736ba88465afa97ea60500e76bbc4045e1c2"
       }
     ]
   },
   "companion": {
-    "version": "1.5.10",
+    "version": "1.5.11",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-windows-amd64.exe"
     ],
     "legacy_assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/Herdr-Mobile.apk.bin",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/Herdr-Mobile.apk.bin",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/Herdr-Mobile.apk.bin",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/herdr-mobile-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/herdr-mobile-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/herdr-mobile-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/herdr-mobile-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/herdr-mobile-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/herdr-mobile-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-windows-amd64.exe"
@@ -68,43 +68,43 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.10-b79.apk",
-      "version": "1.5.10",
-      "version_code": 79,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/17Vela.apk.bin",
-      "bytes": 28331402,
-      "sha256": "5f14221691fdf6e7a4ad3421a4258774bce50ed7ff45a10eb6a2fe387ad461a6"
+      "filename": "17Vela-1.5.11-b80.apk",
+      "version": "1.5.11",
+      "version_code": 80,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/17Vela.apk.bin",
+      "bytes": 28340870,
+      "sha256": "09466f024f1af6315d167b9e3b80bb0a74500e21183f0f7f319a5ff3d1e171ea"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.10",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/17Vela-Desktop.dmg",
+      "version": "1.5.11",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 28845414,
-      "sha256": "7b64758a0aa23354dee8a670001b26fb48cd64e05102e49d358d5539eb720d0b",
+      "bytes": 29185739,
+      "sha256": "9acc9338720a92ad4474f2775487fc8ceda5ea203b9d69b5873b3bb07fe1a905",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.10",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.10/17Vela-Windows-Setup.exe",
+      "version": "1.5.11",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.11/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 16407904,
-      "sha256": "32a6aeec57135c7e2e9ced9402f4fefe993c08a48a5d648763df201674b04902",
+      "bytes": 16446632,
+      "sha256": "f2b5ba3c6a32ab108db931abdcfa2e098cc6b88b5591e934d250e40974c27c51",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.10/b79/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.11/b80/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "0e27a6c9b3030748c8a85d08b6d6336ae0ba6b39568a1a6a48f80d4ccc15fbda"
+          "sha256": "4402582be95a8febd09118fc5c80c9ba8cd38704df9ebddeac73830cf5493454"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.10/b79/win-part-01.bin",
-          "bytes": 8019296,
-          "sha256": "50f1a0372c5d7831d31b7413764a9c08241ef78ae3e7de415800ead5ebb84e71"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.11/b80/win-part-01.bin",
+          "bytes": 8058024,
+          "sha256": "b25aa30393f33b5fcc15334ca3d1524120418a9a2023ff435bff5c288ba1b02d"
         }
       ]
     }

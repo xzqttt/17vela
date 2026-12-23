@@ -57,11 +57,82 @@ const copyBtn = $('#copy')
 const copyWinBtn = $('#copy-win')
 
 let apk
+let releaseData
 let copyState = 'idle'
 let copyWinState = 'idle'
 let copyTimer = 0
 let copyWinTimer = 0
 let statusState = { kind: 'empty', pct: 0, speed: '0.0' }
+const safeUrlRe = /^https:\/\/[a-z0-9.-]+\/[a-zA-Z0-9_./-]+$/
+
+function detectVisitorOS() {
+  const plat = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase()
+  const ua = (navigator.userAgent || '').toLowerCase()
+  if (ua.includes('android')) return 'android'
+  if (/iphone|ipad|ipod/.test(ua) || (plat.includes('mac') && navigator.maxTouchPoints > 1)) return 'ios'
+  if (plat.includes('win') || ua.includes('windows')) return 'windows'
+  if (plat.includes('mac') || ua.includes('macintosh') || ua.includes('mac os')) return 'macos'
+  return 'other'
+}
+
+function applyOsRecommendations(data) {
+  const os = detectVisitorOS()
+  const qrBox = $('#mobile-qr-box')
+  if (qrBox) qrBox.hidden = os === 'android' || os === 'ios'
+
+  const cards = {
+    android: $('#android-card'),
+    macos: $('#macos-card'),
+    windows: $('#windows-card'),
+  }
+  for (const [key, card] of Object.entries(cards)) {
+    if (!card) continue
+    const match = key === os
+    card.dataset.recommended = match ? 'true' : 'false'
+    const badge = card.querySelector('.rec-badge')
+    if (badge) badge.hidden = !match
+  }
+
+  const primary = $('#hero-primary')
+  const label = $('#hero-primary-label')
+  const verEl = $('#hero-version')
+  const allLink = $('#hero-all-platforms')
+  if (!primary || !label) return
+
+  primary.onclick = null
+  primary.removeAttribute('download')
+  const mac = data?.platforms?.macos
+  const win = data?.platforms?.windows
+
+  if (os === 'macos' && mac?.url && safeUrlRe.test(mac.url) && mac.bytes) {
+    primary.href = mac.url
+    primary.setAttribute('download', '')
+    label.textContent = localize('Download for macOS', '下载 macOS 桌面端')
+    if (verEl) verEl.textContent = 'v' + (mac.version || data.version) + ' · ' + (mac.bytes / 1048576).toFixed(1) + ' MiB'
+    if (allLink) allLink.hidden = false
+  } else if (os === 'windows' && win?.url && safeUrlRe.test(win.url) && win.bytes) {
+    primary.href = win.url
+    primary.setAttribute('download', '')
+    label.textContent = localize('Download for Windows', '下载 Windows 安装包')
+    if (verEl) verEl.textContent = 'v' + (win.version || data.version) + ' · ' + (win.bytes / 1048576).toFixed(1) + ' MiB'
+    if (allLink) allLink.hidden = false
+  } else if (os === 'android') {
+    primary.href = '#android-card'
+    label.textContent = localize('Download Android APK', '下载 Android APK')
+    if (verEl && data?.version) verEl.textContent = 'v' + data.version
+    if (allLink) allLink.hidden = false
+    primary.onclick = event => {
+      event.preventDefault()
+      cards.android?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      if (!download.disabled) download.click()
+    }
+  } else {
+    primary.href = '#setup'
+    label.textContent = localize('Get 17Vela', '获取 17Vela')
+    if (verEl && data?.version) verEl.textContent = 'v' + data.version
+    if (allLink) allLink.hidden = true
+  }
+}
 
 function renderCopyButton() {
   if (copyState === 'copied') copyBtn.textContent = localize('Copied', '已复制')
@@ -161,6 +232,7 @@ async function loadRelease() {
       || !data.apk?.bytes || !data.apk.sha256 || !data.apk.chunks?.length) throw new Error('manifest')
 
     apk = data.apk
+    releaseData = data
     $('#version').textContent = 'v' + data.version
     $('#meta').textContent = '· v' + data.version + ' (' + data.version_code + ') · ' + (apk.bytes / 1048576).toFixed(1) + ' MiB'
     const heroVer = $('#hero-version')
@@ -227,6 +299,7 @@ async function loadRelease() {
     ].join('\n')
     copyBtn.disabled = false
     renderReleaseNotes(data.release_notes || data.apk?.release_notes)
+    applyOsRecommendations(data)
     statusState = { kind: 'empty', pct: 0, speed: '0.0' }
     renderStatus()
   } catch {
@@ -422,6 +495,7 @@ document.addEventListener('locale', () => {
   search.setAttribute('aria-label', localize('Search all features', '搜索全部功能'))
   renderCopyButton()
   renderStatus()
+  if (releaseData) applyOsRecommendations(releaseData)
   const opened = groups.filter(({ panel }) => panel.open)
   filterFeatures()
   for (const { panel } of opened) panel.open = true

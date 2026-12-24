@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Privacy · 17Vela</title>
-  <meta name="description" data-zh="17Vela 隐私说明：本地配对凭据、Noise 端到端加密与无追踪原则。" content="17Vela privacy notice: local pairing credentials, Noise end-to-end encryption, and zero third-party analytics.">
+  <meta name="description" data-zh="17Vela 隐私说明：本地配对凭据、端到端加密与无追踪原则。" content="17Vela privacy notice: local pairing credentials, end-to-end encryption, and zero third-party analytics.">
   <link rel="icon" href="assets/icon.svg">
   <link rel="stylesheet" href="site.css">
   <script src="language.js"></script>
@@ -39,19 +39,19 @@
     </article>
     <article class="card">
       <h3><span lang="en">Pairing and device access</span><span lang="zh">配对与设备权限</span></h3>
-      <p><span lang="en">17Vela requires no account sign-up. Pairing keys and terminal snapshots stay on your own devices. Both direct LAN links and optional self-hosted relays use Noise end-to-end encryption; a relay only observes encrypted transport metadata. Any paired phone can run commands and browse workspace files on your Mac.</span><span lang="zh">17Vela 无需注册账号。配对密钥与终端快照仅保存在你的设备本地。局域网直连和可选自建中继均采用 Noise 端到端加密，中继仅能看到加密传输元数据。已配对的手机可在 Mac 上执行命令并读写工作区文件。</span></p>
+      <p><span lang="en">17Vela requires no account sign-up. Pairing keys and terminal snapshots stay on your own devices. Both direct LAN links and optional self-hosted relays use end-to-end encryption; a relay only observes encrypted transport metadata. Any paired phone can run commands and browse workspace files on your computer.</span><span lang="zh">17Vela 无需注册账号。配对密钥与终端快照仅保存在你的设备本地。局域网直连和可选自建中继均采用端到端加密，中继仅能看到加密传输元数据。已配对的手机可在你的电脑上执行命令并读写工作区文件。</span></p>
     </article>
     <article class="card">
       <h3><span lang="en">Anonymous diagnostics &amp; telemetry</span><span lang="zh">匿名运行统计</span></h3>
-      <p><span lang="en">To improve reliability across mobile, desktop, and companion hosts, 17Vela sends anonymous, zero-plaintext usage counters (platform, app version, connection channel, latency buckets, agent engine keys, and feature click counts). Prompts, code, terminal text, file paths, repository names, and credentials are never collected. You can opt out anytime in Settings › Advanced › Anonymous usage statistics, or by setting <code>VELA_TELEMETRY=0</code> on the companion daemon.</span><span lang="zh">为持续改进移动端、桌面端与宿主守护进程的稳定性，17Vela 会发送零明文匿名聚合统计（端类型、版本号、连接通道、耗时分桶、Agent 引擎标识与功能触发计数）。绝不采集提示词、代码正文、终端输出、文件路径、仓库名称或任何密钥。你可随时在「设置 › 高级 › 匿名运行统计」关闭，或在宿主守护进程设置 <code>VELA_TELEMETRY=0</code> 退出。</span></p>
+      <p><span lang="en">To improve reliability across mobile, desktop, and local host services, 17Vela sends anonymous, zero-plaintext usage counters (platform, app version, connection channel, latency buckets, agent engine keys, and feature click counts). Prompts, code, terminal text, file paths, repository names, and credentials are never collected. You can opt out anytime in Settings › Advanced › Anonymous usage statistics, or by setting <code>VELA_TELEMETRY=0</code> on the local host service.</span><span lang="zh">为持续改进移动端、桌面端与本机后台服务的稳定性，17Vela 会发送零明文匿名聚合统计（端类型、版本号、连接通道、耗时分桶、Agent 引擎标识与功能触发计数）。绝不采集提示词、代码正文、终端输出、文件路径、仓库名称或任何密钥。你可随时在「设置 › 高级 › 匿名运行统计」关闭，或在后台服务设置 <code>VELA_TELEMETRY=0</code> 退出。</span></p>
     </article>
     <article class="card">
       <h3><span lang="en">Updates and external model providers</span><span lang="zh">更新与外部模型服务</span></h3>
-      <p><span lang="en">Self-updates fetch signed manifests and APK chunks from our release mirrors. Coding agents, model APIs, and local tools you launch follow their own privacy policies—review those terms before sending sensitive code, files, or audio to external endpoints.</span><span lang="zh">应用内更新会从发布镜像拉取 Ed25519 签名清单与安装包分片。你所启动的编程 Agent、模型供应商及外部工具适用各自的数据政策，向外部接口发送代码、文件或语音前请先确认相关条款。</span></p>
+      <p><span lang="en">Self-updates fetch signed release manifests and verified installers from our release mirrors. Coding agents, model APIs, and local tools you launch follow their own privacy policies—review those terms before sending sensitive code, files, or audio to external endpoints.</span><span lang="zh">应用内更新会从发布镜像拉取经数字签名校验的更新清单与安装包。你所启动的编程 Agent、模型供应商及外部工具适用各自的数据政策，向外部接口发送代码、文件或语音前请先确认相关条款。</span></p>
     </article>
     <article class="card">
       <h3><span lang="en">Revoking phone access</span><span lang="zh">撤销设备访问</span></h3>
-      <p><span lang="en">On your Mac, run <code>~/.local/bin/17vela devices</code> to list paired phones and locate the device ID, then run <code>~/.local/bin/17vela revoke &lt;id&gt;</code>. Revoking disconnects the peer immediately without erasing files previously saved on the phone.</span><span lang="zh">在 Mac 上运行 <code>~/.local/bin/17vela devices</code> 查看已配对手机与设备 ID，再执行 <code>~/.local/bin/17vela revoke &lt;id&gt;</code> 即可立即吊销权限。撤销不会清除手机此前已下载的本地副本。</span></p>
+      <p><span lang="en">On your computer, run <code>17vela devices</code> to list paired phones and locate the device ID, then run <code>17vela revoke &lt;id&gt;</code>. Revoking disconnects the peer immediately without erasing files previously saved on the phone.</span><span lang="zh">在电脑上运行 <code>17vela devices</code> 查看已配对手机与设备 ID，再执行 <code>17vela revoke &lt;id&gt;</code> 即可立即吊销权限。撤销不会清除手机此前已下载的本地副本。</span></p>
     </article>
   </div>
 </main>

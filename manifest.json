@@ -1,66 +1,66 @@
 {
   "name": "17Vela",
-  "version": "1.5.20",
-  "version_code": 89,
-  "release_title": "17Vela v1.5.20",
-  "release_notes": "v1.5.20：\n1. macOS 桌面端落地 Ghostty Top 5 产品化能力：\n   - 选区上下文悬浮动作条：精确跟随文本选区弹出，一键「引用到输入框」「搜选中词」「复制（密钥自动脱敏）」「带格式复制 (HTML，遇密钥自动脱敏降级为纯文本)」「记为 TODO」「在 Quick Shell 运行」。\n   - 只读防护锁与危险粘贴二次确认：支持 `⌥⌘L`、窗格头锁按钮、右键菜单与命令面板一键锁定键盘与输入框防误敲；开启 Ghostty `clipboard-paste-protection`，多行/控制字符粘贴弹出预览确认弹窗。\n   - 原生命令进度条与命令块跳转：流式解析 OSC 9;4 并在窗格头底部与侧栏会话行渲染进度条；基于 OSC 133 在窗格头展示慢命令/失败命令耗时徽标，支持 `⌥⌘↑` / `⌥⌘↓` 在命令块间精准跳转。\n   - 一键导出全量历史到 Sidecar 与终端自愈：可将当前终端全量回滚缓冲导出至 `~/.cache/17vela/scrollback/` 并在右侧文件编辑器打开检索标注；新增 `Reset Terminal` 一键修复花屏。\n   - OSC 52 远程剪贴板无缝互通：默认自动允许远端写入本机剪贴板并轻提示（可在设置 → 通用 关闭）；远端读取本机剪贴板始终要求二次确认。\n2. 移动端 TUI 上下滚动与历史翻页丝滑优化：静态 `overflow:hidden`、子像素 `translate3d` 与 `term.onRender` 帧同步消除跨行回跳一帧；全屏 TUI（`ownScroll`）改为 16ms 帧节拍并限制单帧突发滚轮步数（且精确抵消滚轮行号偏移）；优化松手惯性采样；历史重载切换前绘制 Canvas 冻结帧消除黑屏闪烁并提前触发 `prefetchTop`。\n3. 移动端输入框引用卡片对比度提升：升级为高对比度主色半透明底色与描边（`bg-primary/15 border-primary/40`）、加粗左侧主色竖条与「引用 / Quote」胶囊徽标，并修复无效样式 `text-foreground/90`。\n\nv1.5.19：\n1. 桌面端丝滑三分屏与多窗格拖动调整：新增全局坐标系（`.global`）分屏分隔手柄 `WorkspaceSplitHandle` 与 AppKit 光标区域管理 `CursorRectView`，拖动帧禁用隐式动画并仅在松手时写入 `UserDefaults`，结合容器宽度动态夹紧确保终端始终保留最小宽度；同时支持多窗格分屏（左右/上下/四宫格）自由拖动与双击重置，并修复 QuickShell 悬浮窗拖动/缩放与外观字号滑块的抖动问题。\n2. 温和可配置的会话轻提醒替代告警护栏：Companion 默认关闭后台护栏告警轮询与推送（保留只读执行轨迹/热点/命令视图）；桌面端移除顶部红色告警横幅、`Audit` 红标与 `Alerts`/急停按钮；新增设置页「会话提醒 / Reminders」面板，支持按轮次、上下文占比、历史 DB/日志容量与预估费用额度（默认关闭）自定义阈值并在窗格顶部温和轻提示。\n3. 桌面端终端查找（Find）方向与高亮清理修复：对齐 Ghostty 自底向上搜索索引顺序，修复 `↑` / `Shift+Enter` / `⇧⌘G` 向上查找更早结果、`↓` / `Enter` / `⌘G` 向下查找更新结果及匹配序号显示方向；并在关闭 Find 或切换会话时立即发送空搜索词 `search:` 并触发重绘，彻底清除终端与文件预览中残留的关键词高亮。\n\nv1.5.18：\n1. macOS 桌面端系统栏（菜单栏）图标与外观修复：将系统栏 17Vela 图标由黑色单色模板图标升级为与移动端、Dock、标题栏一致的彩色霓虹薄荷 17Vela 品牌图标（自动裁剪透明边距并保留无 bundle 时的渐变帆标回退）；并将浅/深色主题外观隔离至应用窗口（不再污染 `NSApp.appearance`），修复浅色主题下深色系统栏图标与活跃数字角标发黑的问题（阻塞角标保持高对比度红色）。",
-  "commit": "0ce9e30",
-  "updated_at": "2026-12-24 16:56:59 +0800",
+  "version": "1.5.21",
+  "version_code": 90,
+  "release_title": "17Vela v1.5.21",
+  "release_notes": "v1.5.21：\n1. 桌面端（Windows / macOS）欢迎向导一键环境安装升级：\n   - 新增基础开发环境探测卡片（Node.js / npm / Git / winget / brew），并支持刷新重扫 Windows 最新注册表 PATH。\n   - Windows 一键安装 Node.js + npm（优先 winget，失败自动回退 npmmirror / nodejs.org LTS MSI 实时进度下载并保留 msiexec /passive 进度窗口）；macOS 支持 Homebrew 一键安装。\n   - 缺失的 Agent CLI 支持一键 `npm install -g` 安装与实时日志抽屉（若未装 npm 则自动先链式安装 Node.js），安装完成自动重新探测；保留复制命令作为备选。\n2. 移动端多电脑配对、统一扫码与一键切换（Android / iOS）：\n   - 无需先解绑当前电脑即可直接扫码连接新电脑（自动分配独立 TailPocket 槽位并持久化多电脑列表，旧单机配置自动迁移）。\n   - 统一扫码入口同时识别 `herdr2:`、`herdr1:`、`http(s)://...#pair=` 电脑配对码与 `herdr-web:` 网页登录码。\n   - 首页左上角与设置页新增「切换电脑」入口，支持已保存电脑间一键切换与独立移除。\n   - 修复移动端设置页 `useSignal` 未导入问题与同步关闭隧道句柄时的阻塞问题。\n3. Windows 安装器 WebView2 实时进度显示（延续自 v1.5.20 签名包）：安装缺少 WebView2 Runtime 时显示下载百分比、实时安装日志与可见原生安装进度窗口。\n\nv1.5.20：\n1. macOS 桌面端落地 Ghostty Top 5 产品化能力：\n   - 选区上下文悬浮动作条：精确跟随文本选区弹出，一键「引用到输入框」「搜选中词」「复制（密钥自动脱敏）」「带格式复制 (HTML，遇密钥自动脱敏降级为纯文本)」「记为 TODO」「在 Quick Shell 运行」。\n   - 只读防护锁与危险粘贴二次确认：支持 `⌥⌘L`、窗格头锁按钮、右键菜单与命令面板一键锁定键盘与输入框防误敲；开启 Ghostty `clipboard-paste-protection`，多行/控制字符粘贴弹出预览确认弹窗。\n   - 原生命令进度条与命令块跳转：流式解析 OSC 9;4 并在窗格头底部与侧栏会话行渲染进度条；基于 OSC 133 在窗格头展示慢命令/失败命令耗时徽标，支持 `⌥⌘↑` / `⌥⌘↓` 在命令块间精准跳转。\n   - 一键导出全量历史到 Sidecar 与终端自愈：可将当前终端全量回滚缓冲导出至 `~/.cache/17vela/scrollback/` 并在右侧文件编辑器打开检索标注；新增 `Reset Terminal` 一键修复花屏。\n   - OSC 52 远程剪贴板无缝互通：默认自动允许远端写入本机剪贴板并轻提示（可在设置 → 通用 关闭）；远端读取本机剪贴板始终要求二次确认。\n2. 移动端 TUI 上下滚动与历史翻页丝滑优化：静态 `overflow:hidden`、子像素 `translate3d` 与 `term.onRender` 帧同步消除跨行回跳一帧；全屏 TUI（`ownScroll`）改为 16ms 帧节拍并限制单帧突发滚轮步数（且精确抵消滚轮行号偏移）；优化松手惯性采样；历史重载切换前绘制 Canvas 冻结帧消除黑屏闪烁并提前触发 `prefetchTop`。\n3. 移动端输入框引用卡片对比度提升：升级为高对比度主色半透明底色与描边（`bg-primary/15 border-primary/40`）、加粗左侧主色竖条与「引用 / Quote」胶囊徽标，并修复无效样式 `text-foreground/90`。\n\nv1.5.19：\n1. 桌面端丝滑三分屏与多窗格拖动调整：新增全局坐标系（`.global`）分屏分隔手柄 `WorkspaceSplitHandle` 与 AppKit 光标区域管理 `CursorRectView`，拖动帧禁用隐式动画并仅在松手时写入 `UserDefaults`，结合容器宽度动态夹紧确保终端始终保留最小宽度；同时支持多窗格分屏（左右/上下/四宫格）自由拖动与双击重置，并修复 QuickShell 悬浮窗拖动/缩放与外观字号滑块的抖动问题。\n2. 温和可配置的会话轻提醒替代告警护栏：Companion 默认关闭后台护栏告警轮询与推送（保留只读执行轨迹/热点/命令视图）；桌面端移除顶部红色告警横幅、`Audit` 红标与 `Alerts`/急停按钮；新增设置页「会话提醒 / Reminders」面板，支持按轮次、上下文占比、历史 DB/日志容量与预估费用额度（默认关闭）自定义阈值并在窗格顶部温和轻提示。\n3. 桌面端终端查找（Find）方向与高亮清理修复：对齐 Ghostty 自底向上搜索索引顺序，修复 `↑` / `Shift+Enter` / `⇧⌘G` 向上查找更早结果、`↓` / `Enter` / `⌘G` 向下查找更新结果及匹配序号显示方向；并在关闭 Find 或切换会话时立即发送空搜索词 `search:` 并触发重绘，彻底清除终端与文件预览中残留的关键词高亮。",
+  "commit": "058a60b",
+  "updated_at": "2026-12-24 17:35:47 +0800",
   "apk": {
-    "filename": "17Vela-1.5.20-b89.apk",
+    "filename": "17Vela-1.5.21-b90.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28360866,
+    "bytes": 28363898,
     "mib": 27.05,
-    "sha256": "5be6a38e4308e1f3d3f3abe4bf7a85078eb176b2c9d703dd307a695c6cdf35a9",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/17Vela.apk.bin",
+    "sha256": "1e494137944381aa9b34a3df5d1c13431cd0a0deb6251aec5b983d38c58480e2",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.20",
-    "release_notes": "v1.5.20：\n1. macOS 桌面端落地 Ghostty Top 5 产品化能力：\n   - 选区上下文悬浮动作条：精确跟随文本选区弹出，一键「引用到输入框」「搜选中词」「复制（密钥自动脱敏）」「带格式复制 (HTML，遇密钥自动脱敏降级为纯文本)」「记为 TODO」「在 Quick Shell 运行」。\n   - 只读防护锁与危险粘贴二次确认：支持 `⌥⌘L`、窗格头锁按钮、右键菜单与命令面板一键锁定键盘与输入框防误敲；开启 Ghostty `clipboard-paste-protection`，多行/控制字符粘贴弹出预览确认弹窗。\n   - 原生命令进度条与命令块跳转：流式解析 OSC 9;4 并在窗格头底部与侧栏会话行渲染进度条；基于 OSC 133 在窗格头展示慢命令/失败命令耗时徽标，支持 `⌥⌘↑` / `⌥⌘↓` 在命令块间精准跳转。\n   - 一键导出全量历史到 Sidecar 与终端自愈：可将当前终端全量回滚缓冲导出至 `~/.cache/17vela/scrollback/` 并在右侧文件编辑器打开检索标注；新增 `Reset Terminal` 一键修复花屏。\n   - OSC 52 远程剪贴板无缝互通：默认自动允许远端写入本机剪贴板并轻提示（可在设置 → 通用 关闭）；远端读取本机剪贴板始终要求二次确认。\n2. 移动端 TUI 上下滚动与历史翻页丝滑优化：静态 `overflow:hidden`、子像素 `translate3d` 与 `term.onRender` 帧同步消除跨行回跳一帧；全屏 TUI（`ownScroll`）改为 16ms 帧节拍并限制单帧突发滚轮步数（且精确抵消滚轮行号偏移）；优化松手惯性采样；历史重载切换前绘制 Canvas 冻结帧消除黑屏闪烁并提前触发 `prefetchTop`。\n3. 移动端输入框引用卡片对比度提升：升级为高对比度主色半透明底色与描边（`bg-primary/15 border-primary/40`）、加粗左侧主色竖条与「引用 / Quote」胶囊徽标，并修复无效样式 `text-foreground/90`。\n\nv1.5.19：\n1. 桌面端丝滑三分屏与多窗格拖动调整：新增全局坐标系（`.global`）分屏分隔手柄 `WorkspaceSplitHandle` 与 AppKit 光标区域管理 `CursorRectView`，拖动帧禁用隐式动画并仅在松手时写入 `UserDefaults`，结合容器宽度动态夹紧确保终端始终保留最小宽度；同时支持多窗格分屏（左右/上下/四宫格）自由拖动与双击重置，并修复 QuickShell 悬浮窗拖动/缩放与外观字号滑块的抖动问题。\n2. 温和可配置的会话轻提醒替代告警护栏：Companion 默认关闭后台护栏告警轮询与推送（保留只读执行轨迹/热点/命令视图）；桌面端移除顶部红色告警横幅、`Audit` 红标与 `Alerts`/急停按钮；新增设置页「会话提醒 / Reminders」面板，支持按轮次、上下文占比、历史 DB/日志容量与预估费用额度（默认关闭）自定义阈值并在窗格顶部温和轻提示。\n3. 桌面端终端查找（Find）方向与高亮清理修复：对齐 Ghostty 自底向上搜索索引顺序，修复 `↑` / `Shift+Enter` / `⇧⌘G` 向上查找更早结果、`↓` / `Enter` / `⌘G` 向下查找更新结果及匹配序号显示方向；并在关闭 Find 或切换会话时立即发送空搜索词 `search:` 并触发重绘，彻底清除终端与文件预览中残留的关键词高亮。\n\nv1.5.18：\n1. macOS 桌面端系统栏（菜单栏）图标与外观修复：将系统栏 17Vela 图标由黑色单色模板图标升级为与移动端、Dock、标题栏一致的彩色霓虹薄荷 17Vela 品牌图标（自动裁剪透明边距并保留无 bundle 时的渐变帆标回退）；并将浅/深色主题外观隔离至应用窗口（不再污染 `NSApp.appearance`），修复浅色主题下深色系统栏图标与活跃数字角标发黑的问题（阻塞角标保持高对比度红色）。",
-    "notes": "v1.5.20：\n1. macOS 桌面端落地 Ghostty Top 5 产品化能力：\n   - 选区上下文悬浮动作条：精确跟随文本选区弹出，一键「引用到输入框」「搜选中词」「复制（密钥自动脱敏）」「带格式复制 (HTML，遇密钥自动脱敏降级为纯文本)」「记为 TODO」「在 Quick Shell 运行」。\n   - 只读防护锁与危险粘贴二次确认：支持 `⌥⌘L`、窗格头锁按钮、右键菜单与命令面板一键锁定键盘与输入框防误敲；开启 Ghostty `clipboard-paste-protection`，多行/控制字符粘贴弹出预览确认弹窗。\n   - 原生命令进度条与命令块跳转：流式解析 OSC 9;4 并在窗格头底部与侧栏会话行渲染进度条；基于 OSC 133 在窗格头展示慢命令/失败命令耗时徽标，支持 `⌥⌘↑` / `⌥⌘↓` 在命令块间精准跳转。\n   - 一键导出全量历史到 Sidecar 与终端自愈：可将当前终端全量回滚缓冲导出至 `~/.cache/17vela/scrollback/` 并在右侧文件编辑器打开检索标注；新增 `Reset Terminal` 一键修复花屏。\n   - OSC 52 远程剪贴板无缝互通：默认自动允许远端写入本机剪贴板并轻提示（可在设置 → 通用 关闭）；远端读取本机剪贴板始终要求二次确认。\n2. 移动端 TUI 上下滚动与历史翻页丝…",
+    "release_title": "17Vela v1.5.21",
+    "release_notes": "v1.5.21：\n1. 桌面端（Windows / macOS）欢迎向导一键环境安装升级：\n   - 新增基础开发环境探测卡片（Node.js / npm / Git / winget / brew），并支持刷新重扫 Windows 最新注册表 PATH。\n   - Windows 一键安装 Node.js + npm（优先 winget，失败自动回退 npmmirror / nodejs.org LTS MSI 实时进度下载并保留 msiexec /passive 进度窗口）；macOS 支持 Homebrew 一键安装。\n   - 缺失的 Agent CLI 支持一键 `npm install -g` 安装与实时日志抽屉（若未装 npm 则自动先链式安装 Node.js），安装完成自动重新探测；保留复制命令作为备选。\n2. 移动端多电脑配对、统一扫码与一键切换（Android / iOS）：\n   - 无需先解绑当前电脑即可直接扫码连接新电脑（自动分配独立 TailPocket 槽位并持久化多电脑列表，旧单机配置自动迁移）。\n   - 统一扫码入口同时识别 `herdr2:`、`herdr1:`、`http(s)://...#pair=` 电脑配对码与 `herdr-web:` 网页登录码。\n   - 首页左上角与设置页新增「切换电脑」入口，支持已保存电脑间一键切换与独立移除。\n   - 修复移动端设置页 `useSignal` 未导入问题与同步关闭隧道句柄时的阻塞问题。\n3. Windows 安装器 WebView2 实时进度显示（延续自 v1.5.20 签名包）：安装缺少 WebView2 Runtime 时显示下载百分比、实时安装日志与可见原生安装进度窗口。\n\nv1.5.20：\n1. macOS 桌面端落地 Ghostty Top 5 产品化能力：\n   - 选区上下文悬浮动作条：精确跟随文本选区弹出，一键「引用到输入框」「搜选中词」「复制（密钥自动脱敏）」「带格式复制 (HTML，遇密钥自动脱敏降级为纯文本)」「记为 TODO」「在 Quick Shell 运行」。\n   - 只读防护锁与危险粘贴二次确认：支持 `⌥⌘L`、窗格头锁按钮、右键菜单与命令面板一键锁定键盘与输入框防误敲；开启 Ghostty `clipboard-paste-protection`，多行/控制字符粘贴弹出预览确认弹窗。\n   - 原生命令进度条与命令块跳转：流式解析 OSC 9;4 并在窗格头底部与侧栏会话行渲染进度条；基于 OSC 133 在窗格头展示慢命令/失败命令耗时徽标，支持 `⌥⌘↑` / `⌥⌘↓` 在命令块间精准跳转。\n   - 一键导出全量历史到 Sidecar 与终端自愈：可将当前终端全量回滚缓冲导出至 `~/.cache/17vela/scrollback/` 并在右侧文件编辑器打开检索标注；新增 `Reset Terminal` 一键修复花屏。\n   - OSC 52 远程剪贴板无缝互通：默认自动允许远端写入本机剪贴板并轻提示（可在设置 → 通用 关闭）；远端读取本机剪贴板始终要求二次确认。\n2. 移动端 TUI 上下滚动与历史翻页丝滑优化：静态 `overflow:hidden`、子像素 `translate3d` 与 `term.onRender` 帧同步消除跨行回跳一帧；全屏 TUI（`ownScroll`）改为 16ms 帧节拍并限制单帧突发滚轮步数（且精确抵消滚轮行号偏移）；优化松手惯性采样；历史重载切换前绘制 Canvas 冻结帧消除黑屏闪烁并提前触发 `prefetchTop`。\n3. 移动端输入框引用卡片对比度提升：升级为高对比度主色半透明底色与描边（`bg-primary/15 border-primary/40`）、加粗左侧主色竖条与「引用 / Quote」胶囊徽标，并修复无效样式 `text-foreground/90`。\n\nv1.5.19：\n1. 桌面端丝滑三分屏与多窗格拖动调整：新增全局坐标系（`.global`）分屏分隔手柄 `WorkspaceSplitHandle` 与 AppKit 光标区域管理 `CursorRectView`，拖动帧禁用隐式动画并仅在松手时写入 `UserDefaults`，结合容器宽度动态夹紧确保终端始终保留最小宽度；同时支持多窗格分屏（左右/上下/四宫格）自由拖动与双击重置，并修复 QuickShell 悬浮窗拖动/缩放与外观字号滑块的抖动问题。\n2. 温和可配置的会话轻提醒替代告警护栏：Companion 默认关闭后台护栏告警轮询与推送（保留只读执行轨迹/热点/命令视图）；桌面端移除顶部红色告警横幅、`Audit` 红标与 `Alerts`/急停按钮；新增设置页「会话提醒 / Reminders」面板，支持按轮次、上下文占比、历史 DB/日志容量与预估费用额度（默认关闭）自定义阈值并在窗格顶部温和轻提示。\n3. 桌面端终端查找（Find）方向与高亮清理修复：对齐 Ghostty 自底向上搜索索引顺序，修复 `↑` / `Shift+Enter` / `⇧⌘G` 向上查找更早结果、`↓` / `Enter` / `⌘G` 向下查找更新结果及匹配序号显示方向；并在关闭 Find 或切换会话时立即发送空搜索词 `search:` 并触发重绘，彻底清除终端与文件预览中残留的关键词高亮。",
+    "notes": "v1.5.21：\n1. 桌面端（Windows / macOS）欢迎向导一键环境安装升级：\n   - 新增基础开发环境探测卡片（Node.js / npm / Git / winget / brew），并支持刷新重扫 Windows 最新注册表 PATH。\n   - Windows 一键安装 Node.js + npm（优先 winget，失败自动回退 npmmirror / nodejs.org LTS MSI 实时进度下载并保留 msiexec /passive 进度窗口）；macOS 支持 Homebrew 一键安装。\n   - 缺失的 Agent CLI 支持一键 `npm install -g` 安装与实时日志抽屉（若未装 npm 则自动先链式安装 Node.js），安装完成自动重新探测；保留复制命令作为备选。\n2. 移动端多电脑配对、统一扫码与一键切换（Android / iOS）：\n   - 无需先解绑当前电脑即可直接扫码连接新电脑（自动分配独立 TailPocket 槽位并持久化多电脑列表，旧单机配置自动迁移）。\n   - 统一扫码入口同时识别 `herdr2:`、`herdr1:`、`http(s)://...#pair=` 电脑配对码与 `herdr-web:` 网页登录码。\n   - 首页左上角与设置页新增「切换电脑」入口，支持已保存电脑间一键切换与独立移除…",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.20/b89/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.21/b90/part-00.bin",
         "bytes": 8388608,
-        "sha256": "8576d76a210ee0e4434b25c40792731716b08f60e5c9eeca282c54ccd2192201"
+        "sha256": "ee76aaf616df66445e7757de6191b425b124b046e1d947c68191557f72a9d5ce"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.20/b89/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.21/b90/part-01.bin",
         "bytes": 8388608,
-        "sha256": "74b48a6144c26ebd89885392d075762929ff540b617967d00b7482c2164b0ffd"
+        "sha256": "ef38934d88f71f4f5303d40a72555710b9ef4dc8e203bdff8a1f100ea78d5f8f"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.20/b89/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.21/b90/part-02.bin",
         "bytes": 8388608,
-        "sha256": "264fc61d9a773956f6b3ad5311f422619fc8b29c38b2928ff30597353c3d2681"
+        "sha256": "38f7f4ba67ea71a430cac6ff5c5731b58a9e0d3a32fa01fa9c248bf8c4ed7ac9"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.20/b89/part-03.bin",
-        "bytes": 3195042,
-        "sha256": "2e0fceaa9262acb5a70a12ae384620d8608bac54e2407f0bc78ed0a702f1d686"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.21/b90/part-03.bin",
+        "bytes": 3198074,
+        "sha256": "23285851defc9a3610833461c7b6757bc5606dd14ab8c6321afbad930f843c17"
       }
     ]
   },
   "companion": {
-    "version": "1.5.20",
+    "version": "1.5.21",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-windows-amd64.exe"
     ],
     "legacy_assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/Herdr-Mobile.apk.bin",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/Herdr-Mobile.apk.bin",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/Herdr-Mobile.apk.bin",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/herdr-mobile-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/herdr-mobile-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/herdr-mobile-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/herdr-mobile-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/herdr-mobile-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/herdr-mobile-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-windows-amd64.exe"
@@ -68,22 +68,22 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.20-b89.apk",
-      "version": "1.5.20",
-      "version_code": 89,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/17Vela.apk.bin",
-      "bytes": 28360866,
-      "sha256": "5be6a38e4308e1f3d3f3abe4bf7a85078eb176b2c9d703dd307a695c6cdf35a9"
+      "filename": "17Vela-1.5.21-b90.apk",
+      "version": "1.5.21",
+      "version_code": 90,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/17Vela.apk.bin",
+      "bytes": 28363898,
+      "sha256": "1e494137944381aa9b34a3df5d1c13431cd0a0deb6251aec5b983d38c58480e2"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.20",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/17Vela-Desktop.dmg",
+      "version": "1.5.21",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.21/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 29465578,
-      "sha256": "3c1dd71fd5a4ab086dbca10ad23fbbfd4035abf30dfd4e19b7c57fd5d06fe70d",
+      "bytes": 29465553,
+      "sha256": "7b292bf5531e0d8b573b0ac4346cd36da3114f44f4499f1020fbd448c8893086",
       "arch": "arm64"
     },
     "windows": {

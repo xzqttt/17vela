@@ -4,8 +4,8 @@
   "version_code": 89,
   "release_title": "17Vela v1.5.20",
   "release_notes": "v1.5.20：\n1. macOS 桌面端落地 Ghostty Top 5 产品化能力：\n   - 选区上下文悬浮动作条：精确跟随文本选区弹出，一键「引用到输入框」「搜选中词」「复制（密钥自动脱敏）」「带格式复制 (HTML，遇密钥自动脱敏降级为纯文本)」「记为 TODO」「在 Quick Shell 运行」。\n   - 只读防护锁与危险粘贴二次确认：支持 `⌥⌘L`、窗格头锁按钮、右键菜单与命令面板一键锁定键盘与输入框防误敲；开启 Ghostty `clipboard-paste-protection`，多行/控制字符粘贴弹出预览确认弹窗。\n   - 原生命令进度条与命令块跳转：流式解析 OSC 9;4 并在窗格头底部与侧栏会话行渲染进度条；基于 OSC 133 在窗格头展示慢命令/失败命令耗时徽标，支持 `⌥⌘↑` / `⌥⌘↓` 在命令块间精准跳转。\n   - 一键导出全量历史到 Sidecar 与终端自愈：可将当前终端全量回滚缓冲导出至 `~/.cache/17vela/scrollback/` 并在右侧文件编辑器打开检索标注；新增 `Reset Terminal` 一键修复花屏。\n   - OSC 52 远程剪贴板无缝互通：默认自动允许远端写入本机剪贴板并轻提示（可在设置 → 通用 关闭）；远端读取本机剪贴板始终要求二次确认。\n2. 移动端 TUI 上下滚动与历史翻页丝滑优化：静态 `overflow:hidden`、子像素 `translate3d` 与 `term.onRender` 帧同步消除跨行回跳一帧；全屏 TUI（`ownScroll`）改为 16ms 帧节拍并限制单帧突发滚轮步数（且精确抵消滚轮行号偏移）；优化松手惯性采样；历史重载切换前绘制 Canvas 冻结帧消除黑屏闪烁并提前触发 `prefetchTop`。\n3. 移动端输入框引用卡片对比度提升：升级为高对比度主色半透明底色与描边（`bg-primary/15 border-primary/40`）、加粗左侧主色竖条与「引用 / Quote」胶囊徽标，并修复无效样式 `text-foreground/90`。\n\nv1.5.19：\n1. 桌面端丝滑三分屏与多窗格拖动调整：新增全局坐标系（`.global`）分屏分隔手柄 `WorkspaceSplitHandle` 与 AppKit 光标区域管理 `CursorRectView`，拖动帧禁用隐式动画并仅在松手时写入 `UserDefaults`，结合容器宽度动态夹紧确保终端始终保留最小宽度；同时支持多窗格分屏（左右/上下/四宫格）自由拖动与双击重置，并修复 QuickShell 悬浮窗拖动/缩放与外观字号滑块的抖动问题。\n2. 温和可配置的会话轻提醒替代告警护栏：Companion 默认关闭后台护栏告警轮询与推送（保留只读执行轨迹/热点/命令视图）；桌面端移除顶部红色告警横幅、`Audit` 红标与 `Alerts`/急停按钮；新增设置页「会话提醒 / Reminders」面板，支持按轮次、上下文占比、历史 DB/日志容量与预估费用额度（默认关闭）自定义阈值并在窗格顶部温和轻提示。\n3. 桌面端终端查找（Find）方向与高亮清理修复：对齐 Ghostty 自底向上搜索索引顺序，修复 `↑` / `Shift+Enter` / `⇧⌘G` 向上查找更早结果、`↓` / `Enter` / `⌘G` 向下查找更新结果及匹配序号显示方向；并在关闭 Find 或切换会话时立即发送空搜索词 `search:` 并触发重绘，彻底清除终端与文件预览中残留的关键词高亮。\n\nv1.5.18：\n1. macOS 桌面端系统栏（菜单栏）图标与外观修复：将系统栏 17Vela 图标由黑色单色模板图标升级为与移动端、Dock、标题栏一致的彩色霓虹薄荷 17Vela 品牌图标（自动裁剪透明边距并保留无 bundle 时的渐变帆标回退）；并将浅/深色主题外观隔离至应用窗口（不再污染 `NSApp.appearance`），修复浅色主题下深色系统栏图标与活跃数字角标发黑的问题（阻塞角标保持高对比度红色）。",
-  "commit": "8dd8208",
-  "updated_at": "2026-12-24 16:41:32 +0800",
+  "commit": "0ce9e30",
+  "updated_at": "2026-12-24 16:56:59 +0800",
   "apk": {
     "filename": "17Vela-1.5.20-b89.apk",
     "asset_name": "17Vela.apk",
@@ -92,19 +92,19 @@
       "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/17Vela-Windows-Setup.exe",
       "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.20/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 16457360,
-      "sha256": "fda0fbf6dcda9ceac03b1c9c24ab7f625aa578be03a21be65da89288dd9996f3",
+      "bytes": 16458856,
+      "sha256": "03b470d9135120484de999f4ab195e253a88687ab459230ae0936aaf435da759",
       "arch": "x64",
       "chunks": [
         {
           "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.20/b89/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "c8127a58ee507e217e1c276023744066237e2536ba6da9d2aee40194b358424e"
+          "sha256": "d3a2bf4551edabe652459b09cfc5d557caf1cb9dfbea2de00768a79f3416ff76"
         },
         {
           "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.20/b89/win-part-01.bin",
-          "bytes": 8068752,
-          "sha256": "a8009d268311afeefd666957dedbe301369fc1db3ca58f78bc5dedfcf022075b"
+          "bytes": 8070248,
+          "sha256": "2f74fa7f6e5c2e7a10eaffdb74073475753e1ec0f29f0bffc0b1c6b08e12b2c2"
         }
       ]
     }

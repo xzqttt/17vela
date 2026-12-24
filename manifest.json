@@ -1,66 +1,66 @@
 {
   "name": "17Vela",
-  "version": "1.5.18",
-  "version_code": 87,
-  "release_title": "17Vela v1.5.18",
-  "release_notes": "v1.5.18：\n1. macOS 桌面端系统栏（菜单栏）图标与外观修复：将系统栏 17Vela 图标由黑色单色模板图标升级为与移动端、Dock、标题栏一致的彩色霓虹薄荷 17Vela 品牌图标（自动裁剪透明边距并保留无 bundle 时的渐变帆标回退）；并将浅/深色主题外观隔离至应用窗口（不再污染 `NSApp.appearance`），修复浅色主题下深色系统栏图标与活跃数字角标发黑的问题（阻塞角标保持高对比度红色）。\n\nv1.5.17：\n1. Agent 活跃目录与 Worktree 动态绑定（Companion + 四端同步）：实时扫描各 Agent（Antigravity / Claude Code / Codex / OpenCode / Pi / OMP）最近执行与写入类工具调用并与 `git worktree list` 最长前缀实径匹配，通过 `effectiveCwd` 动态更新会话 `cwd`、分支徽章、文件/配置/`AGENTS.md` 上下文及项目目录；并在全部活跃窗格迁入同一关联 worktree 且无冲突时自动同步项目目录；Companion `worktree_create` 自动清理空目录、重挂洁净 detached worktree 并避让非空冲突目录。\n2. 全端统一「项目 / Project」概念：将移动端、macOS 原生、Windows 桌面端与官网中面向用户的「空间 / Space / 工作空间 / 项目空间」文案统一升级为更直观的「项目 / Project」（保留底层协议与磁盘/交换空间表述）。\n3. 移动端选中菜单升级、内联引用与消除闪屏：移除 WebGL 终端 `backdrop-filter` 并缓存 `syncSelOverlay()` 状态，选中期间冻结 `where()`/`lift()`；升级主题感知悬浮栏与内联 SVG 图标；「引用」改为参考 ChatGPT 的底部输入框内联引用卡片（支持展开/移除、持久化与发送重试）。\n4. 移动端多列表格单元格精确选区与折行分支名复制：长按或拖选多列 `│` 表格折行单元格时仅高亮当前列并智能拼接分支名、CJK 说明与文件路径，手柄拖拽跨 `│` 自动切回流式选区；普通文本支持单斜杠分支名整词长按。\n5. 移动端跨屏滚屏选择、首页精修与 CLI 版本前缀统一：支持普通历史回滚上/下自动滚屏（含软键盘抬起态放开且复制后保持滚动位置）以及 alternate-screen TUI 跨屏滚动离屏行快照拼接（自动排除底部输入栏）；修复启动弹窗底部 worktree 徽章与 `Continue last session` 按钮轻微重叠；移除移动端首页「项目」标题栏「展开/收起」左侧多余的搜索切换按钮，有 Agent 时顶部搜索与筛选栏始终直接显示；Companion `17vela version` / `--version` 输出前缀统一为 `17vela`。\n\nv1.5.15：\n1. 搜索体验全面升级（移动端 Android/iOS、macOS 原生与 Windows 桌面端同步）：在 Agent 对话标题栏 `…` 左侧新增一键搜索按钮；修复移动端终端搜索点击「上一个 / 下一个」时屏幕不滚动（含软键盘抬起态 `lift()` 偏移）且无高亮的问题，新增单元格级 CJK/emoji 对齐高亮框与当前行 spotlight，默认折叠结果列表以直观看清高亮（点数量角标可展开），按时间序排列匹配；修复 Windows 桌面端点击上下切换或开关大小写/正则时丢失高亮的问题。",
-  "commit": "1b82db5",
-  "updated_at": "2026-12-24 13:12:22 +0800",
+  "version": "1.5.19",
+  "version_code": 88,
+  "release_title": "17Vela v1.5.19",
+  "release_notes": "v1.5.19：\n1. 桌面端丝滑三分屏与多窗格拖动调整：新增全局坐标系（`.global`）分屏分隔手柄 `WorkspaceSplitHandle` 与 AppKit 光标区域管理 `CursorRectView`，拖动帧禁用隐式动画并仅在松手时写入 `UserDefaults`，结合容器宽度动态夹紧确保终端始终保留最小宽度；同时支持多窗格分屏（左右/上下/四宫格）自由拖动与双击重置，并修复 QuickShell 悬浮窗拖动/缩放与外观字号滑块的抖动问题。\n2. 温和可配置的会话轻提醒替代告警护栏：Companion 默认关闭后台护栏告警轮询与推送（保留只读执行轨迹/热点/命令视图）；桌面端移除顶部红色告警横幅、`Audit` 红标与 `Alerts`/急停按钮；新增设置页「会话提醒 / Reminders」面板，支持按轮次、上下文占比、历史 DB/日志容量与预估费用额度（默认关闭）自定义阈值并在窗格顶部温和轻提示。\n3. 桌面端终端查找（Find）方向与高亮清理修复：对齐 Ghostty 自底向上搜索索引顺序，修复 `↑` / `Shift+Enter` / `⇧⌘G` 向上查找更早结果、`↓` / `Enter` / `⌘G` 向下查找更新结果及匹配序号显示方向；并在关闭 Find 或切换会话时立即发送空搜索词 `search:` 并触发重绘，彻底清除终端与文件预览中残留的关键词高亮。\n\nv1.5.18：\n1. macOS 桌面端系统栏（菜单栏）图标与外观修复：将系统栏 17Vela 图标由黑色单色模板图标升级为与移动端、Dock、标题栏一致的彩色霓虹薄荷 17Vela 品牌图标（自动裁剪透明边距并保留无 bundle 时的渐变帆标回退）；并将浅/深色主题外观隔离至应用窗口（不再污染 `NSApp.appearance`），修复浅色主题下深色系统栏图标与活跃数字角标发黑的问题（阻塞角标保持高对比度红色）。\n\nv1.5.17：\n1. Agent 活跃目录与 Worktree 动态绑定（Companion + 四端同步）：实时扫描各 Agent（Antigravity / Claude Code / Codex / OpenCode / Pi / OMP）最近执行与写入类工具调用并与 `git worktree list` 最长前缀实径匹配，通过 `effectiveCwd` 动态更新会话 `cwd`、分支徽章、文件/配置/`AGENTS.md` 上下文及项目目录；并在全部活跃窗格迁入同一关联 worktree 且无冲突时自动同步项目目录；Companion `worktree_create` 自动清理空目录、重挂洁净 detached worktree 并避让非空冲突目录。\n2. 全端统一「项目 / Project」概念：将移动端、macOS 原生、Windows 桌面端与官网中面向用户的「空间 / Space / 工作空间 / 项目空间」文案统一升级为更直观的「项目 / Project」（保留底层协议与磁盘/交换空间表述）。\n3. 移动端选中菜单升级、内联引用与消除闪屏：移除 WebGL 终端 `backdrop-filter` 并缓存 `syncSelOverlay()` 状态，选中期间冻结 `where()`/`lift()`；升级主题感知悬浮栏与内联 SVG 图标；「引用」改为参考 ChatGPT 的底部输入框内联引用卡片（支持展开/移除、持久化与发送重试）。\n4. 移动端多列表格单元格精确选区与折行分支名复制：长按或拖选多列 `│` 表格折行单元格时仅高亮当前列并智能拼接分支名、CJK 说明与文件路径，手柄拖拽跨 `│` 自动切回流式选区；普通文本支持单斜杠分支名整词长按。\n5. 移动端跨屏滚屏选择、首页精修与 CLI 版本前缀统一：支持普通历史回滚上/下自动滚屏（含软键盘抬起态放开且复制后保持滚动位置）以及 alternate-screen TUI 跨屏滚动离屏行快照拼接（自动排除底部输入栏）；修复启动弹窗底部 worktree 徽章与 `Continue last session` 按钮轻微重叠；移除移动端首页「项目」标题栏「展开/收起」左侧多余的搜索切换按钮，有 Agent 时顶部搜索与筛选栏始终直接显示；Companion `17vela version` / `--version` 输出前缀统一为 `17vela`。",
+  "commit": "9e9918b",
+  "updated_at": "2026-12-24 15:23:46 +0800",
   "apk": {
-    "filename": "17Vela-1.5.18-b87.apk",
+    "filename": "17Vela-1.5.19-b88.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28359270,
+    "bytes": 28359278,
     "mib": 27.05,
-    "sha256": "1593c1703f74d3f61acf1678c4ed9b21bd791e30a28460e4263ed6d79f793fcb",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/17Vela.apk.bin",
+    "sha256": "a47e0754bc99ee2b9161ed85542b8fb19cc5fb8231396e8ab7b070ba7bb3364f",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.18",
-    "release_notes": "v1.5.18：\n1. macOS 桌面端系统栏（菜单栏）图标与外观修复：将系统栏 17Vela 图标由黑色单色模板图标升级为与移动端、Dock、标题栏一致的彩色霓虹薄荷 17Vela 品牌图标（自动裁剪透明边距并保留无 bundle 时的渐变帆标回退）；并将浅/深色主题外观隔离至应用窗口（不再污染 `NSApp.appearance`），修复浅色主题下深色系统栏图标与活跃数字角标发黑的问题（阻塞角标保持高对比度红色）。\n\nv1.5.17：\n1. Agent 活跃目录与 Worktree 动态绑定（Companion + 四端同步）：实时扫描各 Agent（Antigravity / Claude Code / Codex / OpenCode / Pi / OMP）最近执行与写入类工具调用并与 `git worktree list` 最长前缀实径匹配，通过 `effectiveCwd` 动态更新会话 `cwd`、分支徽章、文件/配置/`AGENTS.md` 上下文及项目目录；并在全部活跃窗格迁入同一关联 worktree 且无冲突时自动同步项目目录；Companion `worktree_create` 自动清理空目录、重挂洁净 detached worktree 并避让非空冲突目录。\n2. 全端统一「项目 / Project」概念：将移动端、macOS 原生、Windows 桌面端与官网中面向用户的「空间 / Space / 工作空间 / 项目空间」文案统一升级为更直观的「项目 / Project」（保留底层协议与磁盘/交换空间表述）。\n3. 移动端选中菜单升级、内联引用与消除闪屏：移除 WebGL 终端 `backdrop-filter` 并缓存 `syncSelOverlay()` 状态，选中期间冻结 `where()`/`lift()`；升级主题感知悬浮栏与内联 SVG 图标；「引用」改为参考 ChatGPT 的底部输入框内联引用卡片（支持展开/移除、持久化与发送重试）。\n4. 移动端多列表格单元格精确选区与折行分支名复制：长按或拖选多列 `│` 表格折行单元格时仅高亮当前列并智能拼接分支名、CJK 说明与文件路径，手柄拖拽跨 `│` 自动切回流式选区；普通文本支持单斜杠分支名整词长按。\n5. 移动端跨屏滚屏选择、首页精修与 CLI 版本前缀统一：支持普通历史回滚上/下自动滚屏（含软键盘抬起态放开且复制后保持滚动位置）以及 alternate-screen TUI 跨屏滚动离屏行快照拼接（自动排除底部输入栏）；修复启动弹窗底部 worktree 徽章与 `Continue last session` 按钮轻微重叠；移除移动端首页「项目」标题栏「展开/收起」左侧多余的搜索切换按钮，有 Agent 时顶部搜索与筛选栏始终直接显示；Companion `17vela version` / `--version` 输出前缀统一为 `17vela`。\n\nv1.5.15：\n1. 搜索体验全面升级（移动端 Android/iOS、macOS 原生与 Windows 桌面端同步）：在 Agent 对话标题栏 `…` 左侧新增一键搜索按钮；修复移动端终端搜索点击「上一个 / 下一个」时屏幕不滚动（含软键盘抬起态 `lift()` 偏移）且无高亮的问题，新增单元格级 CJK/emoji 对齐高亮框与当前行 spotlight，默认折叠结果列表以直观看清高亮（点数量角标可展开），按时间序排列匹配；修复 Windows 桌面端点击上下切换或开关大小写/正则时丢失高亮的问题。",
-    "notes": "v1.5.18：\n1. macOS 桌面端系统栏（菜单栏）图标与外观修复：将系统栏 17Vela 图标由黑色单色模板图标升级为与移动端、Dock、标题栏一致的彩色霓虹薄荷 17Vela 品牌图标（自动裁剪透明边距并保留无 bundle 时的渐变帆标回退）；并将浅/深色主题外观隔离至应用窗口（不再污染 `NSApp.appearance`），修复浅色主题下深色系统栏图标与活跃数字角标发黑的问题（阻塞角标保持高对比度红色）。",
+    "release_title": "17Vela v1.5.19",
+    "release_notes": "v1.5.19：\n1. 桌面端丝滑三分屏与多窗格拖动调整：新增全局坐标系（`.global`）分屏分隔手柄 `WorkspaceSplitHandle` 与 AppKit 光标区域管理 `CursorRectView`，拖动帧禁用隐式动画并仅在松手时写入 `UserDefaults`，结合容器宽度动态夹紧确保终端始终保留最小宽度；同时支持多窗格分屏（左右/上下/四宫格）自由拖动与双击重置，并修复 QuickShell 悬浮窗拖动/缩放与外观字号滑块的抖动问题。\n2. 温和可配置的会话轻提醒替代告警护栏：Companion 默认关闭后台护栏告警轮询与推送（保留只读执行轨迹/热点/命令视图）；桌面端移除顶部红色告警横幅、`Audit` 红标与 `Alerts`/急停按钮；新增设置页「会话提醒 / Reminders」面板，支持按轮次、上下文占比、历史 DB/日志容量与预估费用额度（默认关闭）自定义阈值并在窗格顶部温和轻提示。\n3. 桌面端终端查找（Find）方向与高亮清理修复：对齐 Ghostty 自底向上搜索索引顺序，修复 `↑` / `Shift+Enter` / `⇧⌘G` 向上查找更早结果、`↓` / `Enter` / `⌘G` 向下查找更新结果及匹配序号显示方向；并在关闭 Find 或切换会话时立即发送空搜索词 `search:` 并触发重绘，彻底清除终端与文件预览中残留的关键词高亮。\n\nv1.5.18：\n1. macOS 桌面端系统栏（菜单栏）图标与外观修复：将系统栏 17Vela 图标由黑色单色模板图标升级为与移动端、Dock、标题栏一致的彩色霓虹薄荷 17Vela 品牌图标（自动裁剪透明边距并保留无 bundle 时的渐变帆标回退）；并将浅/深色主题外观隔离至应用窗口（不再污染 `NSApp.appearance`），修复浅色主题下深色系统栏图标与活跃数字角标发黑的问题（阻塞角标保持高对比度红色）。\n\nv1.5.17：\n1. Agent 活跃目录与 Worktree 动态绑定（Companion + 四端同步）：实时扫描各 Agent（Antigravity / Claude Code / Codex / OpenCode / Pi / OMP）最近执行与写入类工具调用并与 `git worktree list` 最长前缀实径匹配，通过 `effectiveCwd` 动态更新会话 `cwd`、分支徽章、文件/配置/`AGENTS.md` 上下文及项目目录；并在全部活跃窗格迁入同一关联 worktree 且无冲突时自动同步项目目录；Companion `worktree_create` 自动清理空目录、重挂洁净 detached worktree 并避让非空冲突目录。\n2. 全端统一「项目 / Project」概念：将移动端、macOS 原生、Windows 桌面端与官网中面向用户的「空间 / Space / 工作空间 / 项目空间」文案统一升级为更直观的「项目 / Project」（保留底层协议与磁盘/交换空间表述）。\n3. 移动端选中菜单升级、内联引用与消除闪屏：移除 WebGL 终端 `backdrop-filter` 并缓存 `syncSelOverlay()` 状态，选中期间冻结 `where()`/`lift()`；升级主题感知悬浮栏与内联 SVG 图标；「引用」改为参考 ChatGPT 的底部输入框内联引用卡片（支持展开/移除、持久化与发送重试）。\n4. 移动端多列表格单元格精确选区与折行分支名复制：长按或拖选多列 `│` 表格折行单元格时仅高亮当前列并智能拼接分支名、CJK 说明与文件路径，手柄拖拽跨 `│` 自动切回流式选区；普通文本支持单斜杠分支名整词长按。\n5. 移动端跨屏滚屏选择、首页精修与 CLI 版本前缀统一：支持普通历史回滚上/下自动滚屏（含软键盘抬起态放开且复制后保持滚动位置）以及 alternate-screen TUI 跨屏滚动离屏行快照拼接（自动排除底部输入栏）；修复启动弹窗底部 worktree 徽章与 `Continue last session` 按钮轻微重叠；移除移动端首页「项目」标题栏「展开/收起」左侧多余的搜索切换按钮，有 Agent 时顶部搜索与筛选栏始终直接显示；Companion `17vela version` / `--version` 输出前缀统一为 `17vela`。",
+    "notes": "v1.5.19：\n1. 桌面端丝滑三分屏与多窗格拖动调整：新增全局坐标系（`.global`）分屏分隔手柄 `WorkspaceSplitHandle` 与 AppKit 光标区域管理 `CursorRectView`，拖动帧禁用隐式动画并仅在松手时写入 `UserDefaults`，结合容器宽度动态夹紧确保终端始终保留最小宽度；同时支持多窗格分屏（左右/上下/四宫格）自由拖动与双击重置，并修复 QuickShell 悬浮窗拖动/缩放与外观字号滑块的抖动问题。\n2. 温和可配置的会话轻提醒替代告警护栏：Companion 默认关闭后台护栏告警轮询与推送（保留只读执行轨迹/热点/命令视图）；桌面端移除顶部红色告警横幅、`Audit` 红标与 `Alerts`/急停按钮；新增设置页「会话提醒 / Reminders」面板，支持按轮次、上下文占比、历史 DB/日志容量与预估费用额度（默认关闭）自定义阈值并在窗格顶部温和轻提示。\n3. 桌面端终端查找（Find）方向与高亮清理修复：对齐 Ghostty 自底向上搜索索引顺序，修复 `↑` / `Shift+Enter` / `⇧⌘G` 向上查找更早结果、`↓` / `Enter` / `⌘G` 向下查找更新结果及匹配序号显示方向；并在关闭 Find 或切换会话时立即发送空搜索词 `search:` 并触发重绘，彻底清除终端与文件预览中残留…",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.18/b87/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.19/b88/part-00.bin",
         "bytes": 8388608,
         "sha256": "8576d76a210ee0e4434b25c40792731716b08f60e5c9eeca282c54ccd2192201"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.18/b87/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.19/b88/part-01.bin",
         "bytes": 8388608,
         "sha256": "74b48a6144c26ebd89885392d075762929ff540b617967d00b7482c2164b0ffd"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.18/b87/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.19/b88/part-02.bin",
         "bytes": 8388608,
-        "sha256": "cb7fb3bd8924624a146b889d8f5fb9770dc57eb89e4cfdcba7910674afc67f71"
+        "sha256": "8327a42872ed150c18aa65f48f5d3cae90b40dfb16d286e3b84f2a678027fac9"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.18/b87/part-03.bin",
-        "bytes": 3193446,
-        "sha256": "5de78e18fb495a43c2cef3c39376cbb67f54cd9848760b696d2e9b6b81016ed0"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.19/b88/part-03.bin",
+        "bytes": 3193454,
+        "sha256": "d9bb928ce8b21d3256df2ae47e3ace2552e7340b60d0c751cbb5d0c354043550"
       }
     ]
   },
   "companion": {
-    "version": "1.5.18",
+    "version": "1.5.19",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-windows-amd64.exe"
     ],
     "legacy_assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/Herdr-Mobile.apk.bin",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/Herdr-Mobile.apk.bin",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/Herdr-Mobile.apk.bin",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/herdr-mobile-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/herdr-mobile-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/herdr-mobile-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/herdr-mobile-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/herdr-mobile-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/herdr-mobile-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-windows-amd64.exe"
@@ -68,22 +68,22 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.18-b87.apk",
-      "version": "1.5.18",
-      "version_code": 87,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/17Vela.apk.bin",
-      "bytes": 28359270,
-      "sha256": "1593c1703f74d3f61acf1678c4ed9b21bd791e30a28460e4263ed6d79f793fcb"
+      "filename": "17Vela-1.5.19-b88.apk",
+      "version": "1.5.19",
+      "version_code": 88,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/17Vela.apk.bin",
+      "bytes": 28359278,
+      "sha256": "a47e0754bc99ee2b9161ed85542b8fb19cc5fb8231396e8ab7b070ba7bb3364f"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.18",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.18/17Vela-Desktop.dmg",
+      "version": "1.5.19",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.19/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 29283882,
-      "sha256": "82576300cf76b5011b5382fa7a978c587115bd9e985b27a4990d4d814218ea06",
+      "bytes": 29310014,
+      "sha256": "2cf1c286042c5d0171cefc2aae5aab0204ae7c6ebd29977f45a6f5530c526147",
       "arch": "arm64"
     },
     "windows": {

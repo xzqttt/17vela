@@ -1,66 +1,66 @@
 {
   "name": "17Vela",
-  "version": "1.5.12",
-  "version_code": 81,
-  "release_title": "17Vela v1.5.12",
-  "release_notes": "v1.5.12：\n1. 精简移动端 Agent 对话界面右上角 `…` 菜单：将「复制屏」提至顶部 4 格快捷栏并收紧快捷按钮文案，将低频项收纳进「会话交接与维护」「终端显示与分屏」两个二级菜单（新增右箭头指示与紧凑 `h-10` 行高），一级菜单从 16–17 行收束为单屏核心 6 行，完整保留所有既有功能。\n\nv1.5.11：\n1. 新增「执行轨迹 / Activity Audit」全端视图（Companion 聚合 + macOS 原生/Windows 桌面端侧边栏「轨迹」页 + 移动端会话档案快捷工具）：支持单会话费用/Token/命令/文件编辑/失败告警总览、时间线按需展开命令输出与代码 Diff、文件修改热点排行（桌面端可点击直达预览，敏感文件标红）、命令审计列表与一键复制脱敏 Markdown 审查报告。\n2. 新增 Companion 轻量实时护栏（Guardrails）：12 秒后台巡检本地活跃 Agent 会话，覆盖高危销毁命令（`rm -rf` / `git push --force` / `git reset --hard` / 管道执行脚本 / 破坏性 SQL 等，排除安全目标）、敏感凭据路径编辑（`.env` / 密钥 / SSH 凭据等，排除 `.example`/`.sample`）、单会话费用预算预警/严重阈值与连续失败循环；命中即向桌面端与手机端实时推送告警横幅与通知，支持直接跳转、急停（Interrupt）与自定义阈值配置。\n\nv1.5.10：\n1. 移除移动端空间列表底部冗余的 `\"This computer\" / \"这台电脑\"` 状态栏（断连与重连状态已由首页顶部横幅统一展示），减少底部无效占位并保留安全留白。",
-  "commit": "e49bd21",
-  "updated_at": "2026-12-24 05:26:26 +0800",
+  "version": "1.5.14",
+  "version_code": 83,
+  "release_title": "17Vela v1.5.14",
+  "release_notes": "v1.5.14：\n1. TODO 待办卡片中的链接与本地文件路径全面支持点击打开（移动端 Android/iOS、macOS 原生与 Windows 桌面端同步）：自动识别 `https://` / `http://`（含 `localhost:port` 端口预览）、`file://`、`~/...`、绝对路径与相对路径（含中文目录与行号后缀），在移动端点击直接调用 HTML 预览、文本查看器（补齐无活跃终端时 `fsRead` / `fsDownloadLink` 回退）、图片弹层或文件下载，并将 `TodosSheet` 置于预览弹层之下确保顺畅返回；顺带修复移动端 TODO「发给在线」取消选择菜单时的误插入。\n\nv1.5.13：\n1. 优化移动端终端选中悬浮菜单：保留「复制」「记待办」，移除「整行」按钮，新增「引用」（直接插入当前或所选 Agent 输入框，修复多 Agent 选择菜单取消时的误插入）与「分享」（调用系统分享面板并自动执行密钥脱敏）。\n\nv1.5.12：\n1. 精简移动端 Agent 对话界面右上角 `…` 菜单：将「复制屏」提至顶部 4 格快捷栏并收紧快捷按钮文案，将低频项收纳进「会话交接与维护」「终端显示与分屏」两个二级菜单（新增右箭头指示与紧凑 `h-10` 行高），一级菜单从 16–17 行收束为单屏核心 6 行，完整保留所有既有功能。",
+  "commit": "1ec2a41",
+  "updated_at": "2026-12-24 10:16:45 +0800",
   "apk": {
-    "filename": "17Vela-1.5.12-b81.apk",
+    "filename": "17Vela-1.5.14-b83.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28341106,
+    "bytes": 28345658,
     "mib": 27.03,
-    "sha256": "2c6998a036bcb6faf57e67a6697a6b04eb232e2a0bde3321faf7ea272ec7eb1a",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/17Vela.apk.bin",
+    "sha256": "9faea0fdf7403a4492f92a3b72ba3b6921f86be941cc0b329e188055e1b127f7",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.12",
-    "release_notes": "v1.5.12：\n1. 精简移动端 Agent 对话界面右上角 `…` 菜单：将「复制屏」提至顶部 4 格快捷栏并收紧快捷按钮文案，将低频项收纳进「会话交接与维护」「终端显示与分屏」两个二级菜单（新增右箭头指示与紧凑 `h-10` 行高），一级菜单从 16–17 行收束为单屏核心 6 行，完整保留所有既有功能。\n\nv1.5.11：\n1. 新增「执行轨迹 / Activity Audit」全端视图（Companion 聚合 + macOS 原生/Windows 桌面端侧边栏「轨迹」页 + 移动端会话档案快捷工具）：支持单会话费用/Token/命令/文件编辑/失败告警总览、时间线按需展开命令输出与代码 Diff、文件修改热点排行（桌面端可点击直达预览，敏感文件标红）、命令审计列表与一键复制脱敏 Markdown 审查报告。\n2. 新增 Companion 轻量实时护栏（Guardrails）：12 秒后台巡检本地活跃 Agent 会话，覆盖高危销毁命令（`rm -rf` / `git push --force` / `git reset --hard` / 管道执行脚本 / 破坏性 SQL 等，排除安全目标）、敏感凭据路径编辑（`.env` / 密钥 / SSH 凭据等，排除 `.example`/`.sample`）、单会话费用预算预警/严重阈值与连续失败循环；命中即向桌面端与手机端实时推送告警横幅与通知，支持直接跳转、急停（Interrupt）与自定义阈值配置。\n\nv1.5.10：\n1. 移除移动端空间列表底部冗余的 `\"This computer\" / \"这台电脑\"` 状态栏（断连与重连状态已由首页顶部横幅统一展示），减少底部无效占位并保留安全留白。",
-    "notes": "v1.5.12：\n1. 精简移动端 Agent 对话界面右上角 `…` 菜单：将「复制屏」提至顶部 4 格快捷栏并收紧快捷按钮文案，将低频项收纳进「会话交接与维护」「终端显示与分屏」两个二级菜单（新增右箭头指示与紧凑 `h-10` 行高），一级菜单从 16–17 行收束为单屏核心 6 行，完整保留所有既有功能。",
+    "release_title": "17Vela v1.5.14",
+    "release_notes": "v1.5.14：\n1. TODO 待办卡片中的链接与本地文件路径全面支持点击打开（移动端 Android/iOS、macOS 原生与 Windows 桌面端同步）：自动识别 `https://` / `http://`（含 `localhost:port` 端口预览）、`file://`、`~/...`、绝对路径与相对路径（含中文目录与行号后缀），在移动端点击直接调用 HTML 预览、文本查看器（补齐无活跃终端时 `fsRead` / `fsDownloadLink` 回退）、图片弹层或文件下载，并将 `TodosSheet` 置于预览弹层之下确保顺畅返回；顺带修复移动端 TODO「发给在线」取消选择菜单时的误插入。\n\nv1.5.13：\n1. 优化移动端终端选中悬浮菜单：保留「复制」「记待办」，移除「整行」按钮，新增「引用」（直接插入当前或所选 Agent 输入框，修复多 Agent 选择菜单取消时的误插入）与「分享」（调用系统分享面板并自动执行密钥脱敏）。\n\nv1.5.12：\n1. 精简移动端 Agent 对话界面右上角 `…` 菜单：将「复制屏」提至顶部 4 格快捷栏并收紧快捷按钮文案，将低频项收纳进「会话交接与维护」「终端显示与分屏」两个二级菜单（新增右箭头指示与紧凑 `h-10` 行高），一级菜单从 16–17 行收束为单屏核心 6 行，完整保留所有既有功能。",
+    "notes": "v1.5.14：\n1. TODO 待办卡片中的链接与本地文件路径全面支持点击打开（移动端 Android/iOS、macOS 原生与 Windows 桌面端同步）：自动识别 `https://` / `http://`（含 `localhost:port` 端口预览）、`file://`、`~/...`、绝对路径与相对路径（含中文目录与行号后缀），在移动端点击直接调用 HTML 预览、文本查看器（补齐无活跃终端时 `fsRead` / `fsDownloadLink` 回退）、图片弹层或文件下载，并将 `TodosSheet` 置于预览弹层之下确保顺畅返回；顺带修复移动端 TODO「发给在线」取消选择菜单时的误插入。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.12/b81/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.14/b83/part-00.bin",
         "bytes": 8388608,
         "sha256": "8576d76a210ee0e4434b25c40792731716b08f60e5c9eeca282c54ccd2192201"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.12/b81/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.14/b83/part-01.bin",
         "bytes": 8388608,
         "sha256": "74b48a6144c26ebd89885392d075762929ff540b617967d00b7482c2164b0ffd"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.12/b81/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.14/b83/part-02.bin",
         "bytes": 8388608,
-        "sha256": "979a74384b347f042cfedc0de1f21aa6d4ddb4cef5a951387c49b7185ec10a79"
+        "sha256": "5788655bb22cac94a36a1f2a90952eb0c6cd7028b72a32a0a42c95c42218902e"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.12/b81/part-03.bin",
-        "bytes": 3175282,
-        "sha256": "4551ee3024f991b93c654bc8e01a64a47f0c1f17087f20b9e565b6b1e42ac945"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.14/b83/part-03.bin",
+        "bytes": 3179834,
+        "sha256": "473b1ecf8c98b4711388affc34921775900c907fc217b12f94fb9b4e8cb8c8d3"
       }
     ]
   },
   "companion": {
-    "version": "1.5.12",
+    "version": "1.5.14",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-windows-amd64.exe"
     ],
     "legacy_assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/Herdr-Mobile.apk.bin",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/Herdr-Mobile.apk.bin",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/Herdr-Mobile.apk.bin",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/herdr-mobile-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/herdr-mobile-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/herdr-mobile-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/herdr-mobile-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/herdr-mobile-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/herdr-mobile-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-windows-amd64.exe"
@@ -68,22 +68,22 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.12-b81.apk",
-      "version": "1.5.12",
-      "version_code": 81,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/17Vela.apk.bin",
-      "bytes": 28341106,
-      "sha256": "2c6998a036bcb6faf57e67a6697a6b04eb232e2a0bde3321faf7ea272ec7eb1a"
+      "filename": "17Vela-1.5.14-b83.apk",
+      "version": "1.5.14",
+      "version_code": 83,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/17Vela.apk.bin",
+      "bytes": 28345658,
+      "sha256": "9faea0fdf7403a4492f92a3b72ba3b6921f86be941cc0b329e188055e1b127f7"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.12",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.12/17Vela-Desktop.dmg",
+      "version": "1.5.14",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.14/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 29185780,
-      "sha256": "78be8cd5065ba985e746f1137ac70aee4a645ff19ef9bf3a72155c509a2abcb7",
+      "bytes": 29204864,
+      "sha256": "e3c46f58a985e27f2dbcb12c559c8bedb1db8a27a0f2716f7c03ac8e9beef0a1",
       "arch": "arm64"
     },
     "windows": {

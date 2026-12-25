@@ -1,66 +1,66 @@
 {
   "name": "17Vela",
-  "version": "1.5.43",
-  "version_code": 112,
-  "release_title": "17Vela v1.5.43",
-  "release_notes": "v1.5.43：\n1. 桌面端（macOS / Windows）输入框支持直接复制粘贴常用文件与文档（如 `.xlsx`、`.docx`、`.pptx`、`.pdf`、`.csv`、`.zip` 等多文件与文件夹）：macOS 兼容 Finder/微信/飞书/WPS 等常见剪贴板格式并支持输入框卡片直接拖放，Windows 原生支持资源管理器 `CF_HDROP` 文件粘贴；自动按文件类型显示附件图标（表格/文档/压缩包等），保留纯文本粘贴（如表格单元格文字）并支持透传远端主机上传。\n2. 修复 macOS TCC 受限目录授权后界面不自动刷新的问题：Companion 目录读取增加 singleflight 并发去重与 `?refresh=1` 缓存旁路，`/api/fs/search` 改为有界可读性探测不再无条件拦截已授权目录，全端停止缓存 `restricted`/`unreadable` 响应并新增回前台刷新、授权后短周期自动复查与手动「刷新 / 系统设置」按钮（macOS 手动刷新支持本机直读回退）。\n3. 移动端 Agents 首页视觉密度紧凑化，与 Host、Stats、Discover 页面保持统一紧凑比例（精简顶栏、资源栏、宿主机指标、筛选栏、分组标题、Needs You 操作区、置顶区与空间列表行距）。\n4. 全面修复 PC 端（macOS / Windows / Web）`@` 引用交互与稳定性：macOS 改为终端上方悬浮弹层避免开关 `@` 触发 PTY 缩放重排、修复 `NSTextView` 光标异步覆盖与聚焦跳尾、改用独立可点击行与按键专属滚动定位；双端支持带空格目录引号下钻（`@\"dir with space/`）与换行前自动补空格、修复 `mentionManual` 粘滞误拦 Enter、加载中回车防误发、`/command @file` 共存、目录浏览切换标签与快捷目录自动清旧过滤词、元信息与文件搜索并发解耦及 `fsList` 回退，并对双栈重复端口（IPv6/IPv4）去重防重复 ID。\n5. 修复 PC 端打开并关闭右侧 Sidecar 后切换到其他 Agent 时终端输出未铺满全屏的问题：macOS 抽出 `TerminalResizeCoordinator` 状态机，修复隐藏缓存终端在 Sidecar 开关期间残留窄宽度 `_pendingResize` 并在切回时误刷 PTY 的根因，并在切换可见态、Sidecar/侧栏/专注切换及首字节挂载后对账真实网格尺寸；Windows/Web 端在挂载后增加 `rAF` + 150ms `fit.fit()` 与尺寸对账。\n\nv1.5.42：\n1. 修复桌面端（macOS / Windows）终端划选浮动菜单不可见与 TUI 无法直接划选问题并对齐操作体验：修复 macOS 单窗格下 warm 终端容器 zIndex 压住浮动栏的问题，支持 Coding Agent TUI 开启鼠标模式时直接左键拖拽选区（双击/三击同步支持）、拖拽态防闪烁、全局 mouseup 捕获、滚动跟随定位、Esc 优先清选区，并统一复制/引用/记为待办/搜索/运行/HTML/关闭按钮及右键菜单操作。\n2. 移动端全页视觉比例对齐终端会话页紧凑风格：设置、统计、发现、主机控制中心（RunTab 升级为底部固定命令条）以及待办、Git、历史弹层精简顶部工具条与弱化非焦点指标，突出正文操作区与底部输入栏，并保留智能体列表 v1.5.34 紧凑比例。\n\nv1.5.41：\n1. 新增局域网多端草稿实时同步（含图片、文件与引用附件）：在局域网/本机直连下，macOS、Windows、iOS、Android 与局域网 Web 之间自动同步各 Agent 输入框草稿及附件（发送后全端立即清空，跨端切换无感续写）；中继/公网连接下严格不触发同步，零中继流量消耗；同时修复桌面端切换 Agent 时未发送附件丢失的问题。\n2. 移动端 Agents 与 Stats 页面完整恢复 v1.5.34 紧凑视觉比例（还原顶部资源统计卡 ResourceDock 与宿主机指标行高度、Agent 列表图标与字号、筛选栏与分组间距，以及 Stats 页原紧凑顶栏与卡片密度），完整保留 v1.5.35 发现免费资源与 v1.5.38 历史指标/原目录恢复/轻提醒 Compact 修复。",
-  "commit": "d983441f",
-  "updated_at": "2026-12-25 19:25:23 +0800",
+  "version": "1.5.44",
+  "version_code": 113,
+  "release_title": "17Vela v1.5.44",
+  "release_notes": "v1.5.44：\n1. 移动端 Agents 首页筛选栏紧凑化：将原本独占一行的搜索框与排序按钮收起为紧凑图标按钮，固定在 `All / Active / Done / Idle` 状态筛选胶囊右侧（排序采用双向箭头图标并在非默认排序时高亮）；点击搜索图标按需展开输入框，清空关键词保持展开、空态显示关闭、再次点搜索图标清空并收起，主列表支持 `keyboardShouldPersistTaps=\"handled\"` 以确保搜索聚焦时点击筛选或卡片首击即生效。\n\nv1.5.43：\n1. 桌面端（macOS / Windows）输入框支持直接复制粘贴常用文件与文档（如 `.xlsx`、`.docx`、`.pptx`、`.pdf`、`.csv`、`.zip` 等多文件与文件夹）：macOS 兼容 Finder/微信/飞书/WPS 等常见剪贴板格式并支持输入框卡片直接拖放，Windows 原生支持资源管理器 `CF_HDROP` 文件粘贴；自动按文件类型显示附件图标（表格/文档/压缩包等），保留纯文本粘贴（如表格单元格文字）并支持透传远端主机上传。\n2. 修复 macOS TCC 受限目录授权后界面不自动刷新的问题：Companion 目录读取增加 singleflight 并发去重与 `?refresh=1` 缓存旁路，`/api/fs/search` 改为有界可读性探测不再无条件拦截已授权目录，全端停止缓存 `restricted`/`unreadable` 响应并新增回前台刷新、授权后短周期自动复查与手动「刷新 / 系统设置」按钮（macOS 手动刷新支持本机直读回退）。\n3. 移动端 Agents 首页视觉密度紧凑化，与 Host、Stats、Discover 页面保持统一紧凑比例（精简顶栏、资源栏、宿主机指标、筛选栏、分组标题、Needs You 操作区、置顶区与空间列表行距）。\n4. 全面修复 PC 端（macOS / Windows / Web）`@` 引用交互与稳定性：macOS 改为终端上方悬浮弹层避免开关 `@` 触发 PTY 缩放重排、修复 `NSTextView` 光标异步覆盖与聚焦跳尾、改用独立可点击行与按键专属滚动定位；双端支持带空格目录引号下钻（`@\"dir with space/`）与换行前自动补空格、修复 `mentionManual` 粘滞误拦 Enter、加载中回车防误发、`/command @file` 共存、目录浏览切换标签与快捷目录自动清旧过滤词、元信息与文件搜索并发解耦及 `fsList` 回退，并对双栈重复端口（IPv6/IPv4）去重防重复 ID。\n5. 修复 PC 端打开并关闭右侧 Sidecar 后切换到其他 Agent 时终端输出未铺满全屏的问题：macOS 抽出 `TerminalResizeCoordinator` 状态机，修复隐藏缓存终端在 Sidecar 开关期间残留窄宽度 `_pendingResize` 并在切回时误刷 PTY 的根因，并在切换可见态、Sidecar/侧栏/专注切换及首字节挂载后对账真实网格尺寸；Windows/Web 端在挂载后增加 `rAF` + 150ms `fit.fit()` 与尺寸对账。\n\nv1.5.42：\n1. 修复桌面端（macOS / Windows）终端划选浮动菜单不可见与 TUI 无法直接划选问题并对齐操作体验：修复 macOS 单窗格下 warm 终端容器 zIndex 压住浮动栏的问题，支持 Coding Agent TUI 开启鼠标模式时直接左键拖拽选区（双击/三击同步支持）、拖拽态防闪烁、全局 mouseup 捕获、滚动跟随定位、Esc 优先清选区，并统一复制/引用/记为待办/搜索/运行/HTML/关闭按钮及右键菜单操作。\n2. 移动端全页视觉比例对齐终端会话页紧凑风格：设置、统计、发现、主机控制中心（RunTab 升级为底部固定命令条）以及待办、Git、历史弹层精简顶部工具条与弱化非焦点指标，突出正文操作区与底部输入栏，并保留智能体列表 v1.5.34 紧凑比例。",
+  "commit": "b1e84b0c",
+  "updated_at": "2026-12-25 20:40:44 +0800",
   "apk": {
-    "filename": "17Vela-1.5.43-b112.apk",
+    "filename": "17Vela-1.5.44-b113.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28459176,
+    "bytes": 28459896,
     "mib": 27.14,
-    "sha256": "59efcecec20bd0b4e0602699f781c0a748be65bbaa6ca1a53b7d77d45b401523",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/17Vela.apk.bin",
+    "sha256": "ec4bcd3496de4e5cc5b48ef1ad67c0df4be23aece851f1a1560457b878b7a567",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.43",
-    "release_notes": "v1.5.43：\n1. 桌面端（macOS / Windows）输入框支持直接复制粘贴常用文件与文档（如 `.xlsx`、`.docx`、`.pptx`、`.pdf`、`.csv`、`.zip` 等多文件与文件夹）：macOS 兼容 Finder/微信/飞书/WPS 等常见剪贴板格式并支持输入框卡片直接拖放，Windows 原生支持资源管理器 `CF_HDROP` 文件粘贴；自动按文件类型显示附件图标（表格/文档/压缩包等），保留纯文本粘贴（如表格单元格文字）并支持透传远端主机上传。\n2. 修复 macOS TCC 受限目录授权后界面不自动刷新的问题：Companion 目录读取增加 singleflight 并发去重与 `?refresh=1` 缓存旁路，`/api/fs/search` 改为有界可读性探测不再无条件拦截已授权目录，全端停止缓存 `restricted`/`unreadable` 响应并新增回前台刷新、授权后短周期自动复查与手动「刷新 / 系统设置」按钮（macOS 手动刷新支持本机直读回退）。\n3. 移动端 Agents 首页视觉密度紧凑化，与 Host、Stats、Discover 页面保持统一紧凑比例（精简顶栏、资源栏、宿主机指标、筛选栏、分组标题、Needs You 操作区、置顶区与空间列表行距）。\n4. 全面修复 PC 端（macOS / Windows / Web）`@` 引用交互与稳定性：macOS 改为终端上方悬浮弹层避免开关 `@` 触发 PTY 缩放重排、修复 `NSTextView` 光标异步覆盖与聚焦跳尾、改用独立可点击行与按键专属滚动定位；双端支持带空格目录引号下钻（`@\"dir with space/`）与换行前自动补空格、修复 `mentionManual` 粘滞误拦 Enter、加载中回车防误发、`/command @file` 共存、目录浏览切换标签与快捷目录自动清旧过滤词、元信息与文件搜索并发解耦及 `fsList` 回退，并对双栈重复端口（IPv6/IPv4）去重防重复 ID。\n5. 修复 PC 端打开并关闭右侧 Sidecar 后切换到其他 Agent 时终端输出未铺满全屏的问题：macOS 抽出 `TerminalResizeCoordinator` 状态机，修复隐藏缓存终端在 Sidecar 开关期间残留窄宽度 `_pendingResize` 并在切回时误刷 PTY 的根因，并在切换可见态、Sidecar/侧栏/专注切换及首字节挂载后对账真实网格尺寸；Windows/Web 端在挂载后增加 `rAF` + 150ms `fit.fit()` 与尺寸对账。\n\nv1.5.42：\n1. 修复桌面端（macOS / Windows）终端划选浮动菜单不可见与 TUI 无法直接划选问题并对齐操作体验：修复 macOS 单窗格下 warm 终端容器 zIndex 压住浮动栏的问题，支持 Coding Agent TUI 开启鼠标模式时直接左键拖拽选区（双击/三击同步支持）、拖拽态防闪烁、全局 mouseup 捕获、滚动跟随定位、Esc 优先清选区，并统一复制/引用/记为待办/搜索/运行/HTML/关闭按钮及右键菜单操作。\n2. 移动端全页视觉比例对齐终端会话页紧凑风格：设置、统计、发现、主机控制中心（RunTab 升级为底部固定命令条）以及待办、Git、历史弹层精简顶部工具条与弱化非焦点指标，突出正文操作区与底部输入栏，并保留智能体列表 v1.5.34 紧凑比例。\n\nv1.5.41：\n1. 新增局域网多端草稿实时同步（含图片、文件与引用附件）：在局域网/本机直连下，macOS、Windows、iOS、Android 与局域网 Web 之间自动同步各 Agent 输入框草稿及附件（发送后全端立即清空，跨端切换无感续写）；中继/公网连接下严格不触发同步，零中继流量消耗；同时修复桌面端切换 Agent 时未发送附件丢失的问题。\n2. 移动端 Agents 与 Stats 页面完整恢复 v1.5.34 紧凑视觉比例（还原顶部资源统计卡 ResourceDock 与宿主机指标行高度、Agent 列表图标与字号、筛选栏与分组间距，以及 Stats 页原紧凑顶栏与卡片密度），完整保留 v1.5.35 发现免费资源与 v1.5.38 历史指标/原目录恢复/轻提醒 Compact 修复。",
-    "notes": "v1.5.43：\n1. 桌面端（macOS / Windows）输入框支持直接复制粘贴常用文件与文档（如 `.xlsx`、`.docx`、`.pptx`、`.pdf`、`.csv`、`.zip` 等多文件与文件夹）：macOS 兼容 Finder/微信/飞书/WPS 等常见剪贴板格式并支持输入框卡片直接拖放，Windows 原生支持资源管理器 `CF_HDROP` 文件粘贴；自动按文件类型显示附件图标（表格/文档/压缩包等），保留纯文本粘贴（如表格单元格文字）并支持透传远端主机上传。\n2. 修复 macOS TCC 受限目录授权后界面不自动刷新的问题：Companion 目录读取增加 singleflight 并发去重与 `?refresh=1` 缓存旁路，`/api/fs/search` 改为有界可读性探测不再无条件拦截已授权目录，全端停止缓存 `restricted`/`unreadable` 响应并新增回前台刷新、授权后短周期自动复查与手动「刷新 / 系统设置」按钮（macOS 手动刷新支持本机直读回退）。\n3. 移动端 Agents 首页视觉密度紧凑化，与 Host、Stats、Discover 页面保持统一紧凑比例（精简顶栏、资源栏、宿主机指标、筛选栏、分组标题、Needs You 操作区、置顶区与空间列表行距）。\n4. 全面修复 PC 端（macOS / Window…",
+    "release_title": "17Vela v1.5.44",
+    "release_notes": "v1.5.44：\n1. 移动端 Agents 首页筛选栏紧凑化：将原本独占一行的搜索框与排序按钮收起为紧凑图标按钮，固定在 `All / Active / Done / Idle` 状态筛选胶囊右侧（排序采用双向箭头图标并在非默认排序时高亮）；点击搜索图标按需展开输入框，清空关键词保持展开、空态显示关闭、再次点搜索图标清空并收起，主列表支持 `keyboardShouldPersistTaps=\"handled\"` 以确保搜索聚焦时点击筛选或卡片首击即生效。\n\nv1.5.43：\n1. 桌面端（macOS / Windows）输入框支持直接复制粘贴常用文件与文档（如 `.xlsx`、`.docx`、`.pptx`、`.pdf`、`.csv`、`.zip` 等多文件与文件夹）：macOS 兼容 Finder/微信/飞书/WPS 等常见剪贴板格式并支持输入框卡片直接拖放，Windows 原生支持资源管理器 `CF_HDROP` 文件粘贴；自动按文件类型显示附件图标（表格/文档/压缩包等），保留纯文本粘贴（如表格单元格文字）并支持透传远端主机上传。\n2. 修复 macOS TCC 受限目录授权后界面不自动刷新的问题：Companion 目录读取增加 singleflight 并发去重与 `?refresh=1` 缓存旁路，`/api/fs/search` 改为有界可读性探测不再无条件拦截已授权目录，全端停止缓存 `restricted`/`unreadable` 响应并新增回前台刷新、授权后短周期自动复查与手动「刷新 / 系统设置」按钮（macOS 手动刷新支持本机直读回退）。\n3. 移动端 Agents 首页视觉密度紧凑化，与 Host、Stats、Discover 页面保持统一紧凑比例（精简顶栏、资源栏、宿主机指标、筛选栏、分组标题、Needs You 操作区、置顶区与空间列表行距）。\n4. 全面修复 PC 端（macOS / Windows / Web）`@` 引用交互与稳定性：macOS 改为终端上方悬浮弹层避免开关 `@` 触发 PTY 缩放重排、修复 `NSTextView` 光标异步覆盖与聚焦跳尾、改用独立可点击行与按键专属滚动定位；双端支持带空格目录引号下钻（`@\"dir with space/`）与换行前自动补空格、修复 `mentionManual` 粘滞误拦 Enter、加载中回车防误发、`/command @file` 共存、目录浏览切换标签与快捷目录自动清旧过滤词、元信息与文件搜索并发解耦及 `fsList` 回退，并对双栈重复端口（IPv6/IPv4）去重防重复 ID。\n5. 修复 PC 端打开并关闭右侧 Sidecar 后切换到其他 Agent 时终端输出未铺满全屏的问题：macOS 抽出 `TerminalResizeCoordinator` 状态机，修复隐藏缓存终端在 Sidecar 开关期间残留窄宽度 `_pendingResize` 并在切回时误刷 PTY 的根因，并在切换可见态、Sidecar/侧栏/专注切换及首字节挂载后对账真实网格尺寸；Windows/Web 端在挂载后增加 `rAF` + 150ms `fit.fit()` 与尺寸对账。\n\nv1.5.42：\n1. 修复桌面端（macOS / Windows）终端划选浮动菜单不可见与 TUI 无法直接划选问题并对齐操作体验：修复 macOS 单窗格下 warm 终端容器 zIndex 压住浮动栏的问题，支持 Coding Agent TUI 开启鼠标模式时直接左键拖拽选区（双击/三击同步支持）、拖拽态防闪烁、全局 mouseup 捕获、滚动跟随定位、Esc 优先清选区，并统一复制/引用/记为待办/搜索/运行/HTML/关闭按钮及右键菜单操作。\n2. 移动端全页视觉比例对齐终端会话页紧凑风格：设置、统计、发现、主机控制中心（RunTab 升级为底部固定命令条）以及待办、Git、历史弹层精简顶部工具条与弱化非焦点指标，突出正文操作区与底部输入栏，并保留智能体列表 v1.5.34 紧凑比例。",
+    "notes": "v1.5.44：\n1. 移动端 Agents 首页筛选栏紧凑化：将原本独占一行的搜索框与排序按钮收起为紧凑图标按钮，固定在 `All / Active / Done / Idle` 状态筛选胶囊右侧（排序采用双向箭头图标并在非默认排序时高亮）；点击搜索图标按需展开输入框，清空关键词保持展开、空态显示关闭、再次点搜索图标清空并收起，主列表支持 `keyboardShouldPersistTaps=\"handled\"` 以确保搜索聚焦时点击筛选或卡片首击即生效。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.43/b112/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.44/b113/part-00.bin",
         "bytes": 8388608,
         "sha256": "ee76aaf616df66445e7757de6191b425b124b046e1d947c68191557f72a9d5ce"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.43/b112/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.44/b113/part-01.bin",
         "bytes": 8388608,
         "sha256": "ef38934d88f71f4f5303d40a72555710b9ef4dc8e203bdff8a1f100ea78d5f8f"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.43/b112/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.44/b113/part-02.bin",
         "bytes": 8388608,
-        "sha256": "8b392edf4013513f6ac74716fc76c73b27ec666ad4826c5ff25035a8439c8c1f"
+        "sha256": "e89184fca37d085b5e5e5733d94b5d68f88834ad02fb27c267331ba525ce1e71"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.43/b112/part-03.bin",
-        "bytes": 3293352,
-        "sha256": "3bfd2ee4d01b09c894db33063a5cdf097d753ea4ff45460742f4487b8bf7535f"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.44/b113/part-03.bin",
+        "bytes": 3294072,
+        "sha256": "0895f9700fe45eba17e1120ccead731844bd176d90dc53cabea8acf0c7bd327e"
       }
     ]
   },
   "companion": {
-    "version": "1.5.43",
+    "version": "1.5.44",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-windows-amd64.exe"
     ],
     "legacy_assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/Herdr-Mobile.apk.bin",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/Herdr-Mobile.apk.bin",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/Herdr-Mobile.apk.bin",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/herdr-mobile-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/herdr-mobile-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/herdr-mobile-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/herdr-mobile-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/herdr-mobile-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/herdr-mobile-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-windows-amd64.exe"
@@ -68,22 +68,22 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.43-b112.apk",
-      "version": "1.5.43",
-      "version_code": 112,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/17Vela.apk.bin",
-      "bytes": 28459176,
-      "sha256": "59efcecec20bd0b4e0602699f781c0a748be65bbaa6ca1a53b7d77d45b401523"
+      "filename": "17Vela-1.5.44-b113.apk",
+      "version": "1.5.44",
+      "version_code": 113,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/17Vela.apk.bin",
+      "bytes": 28459896,
+      "sha256": "ec4bcd3496de4e5cc5b48ef1ad67c0df4be23aece851f1a1560457b878b7a567"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.43",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.43/17Vela-Desktop.dmg",
+      "version": "1.5.44",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.44/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 32359463,
-      "sha256": "1ce0f18d1819aadfddff9e897a4bf6367888e5126c20e52be6670025ccdd5504",
+      "bytes": 32359449,
+      "sha256": "eb08c8cb24bfd937e13b465afe79119e29257d362625b5a2d52f30f1f6cf30a0",
       "arch": "arm64"
     },
     "windows": {

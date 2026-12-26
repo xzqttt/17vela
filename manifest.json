@@ -1,66 +1,66 @@
 {
   "name": "17Vela",
-  "version": "1.5.46",
-  "version_code": 115,
-  "release_title": "17Vela v1.5.46",
-  "release_notes": "v1.5.46：\n1. 三端（移动端 Android/iOS、macOS 桌面端、Windows/Web 桌面端）界面布局全面按 **Linear Stream** 高保真原型改版（Zero Box-itis / Silence = Idle）：\n   - 移动端：48px 无边框顶栏 + 右下角 50px `+` 悬浮主按钮（NightDim 收至设置→显示）；资源区收敛为单行 30px 遥测微语条（点击展开详情）；列表去除彩色 SpaceBadge 方块、引擎色块格、左侧竖条与 `Idle` 徽章，改为左置 14px 精确状态符号与内缩细线分割，`Needs You` 作为唯一珊瑚柔底焦点块；底部悬浮胶囊改为全宽底栏；终端顶栏合并为单栏 48px（含 compact token 胶囊点击打开统一 Session Info 抽屉，完整保留 worktree 行内标签与分支展示）；Host/Stats/Discover 统一为 34px 下划线子标签，Discover 默认打开 Radar 并移除冗余横幅。\n   - macOS 与 Windows/Web 桌面端：40px 简洁顶栏与单行无框遥测微语条；52px 纯图标活动栏（2.5px 左侧强调条，中性 Discover 提醒点，底部集中快捷终端/语言/主题/设置）；侧栏顶部改为 34px 下划线筛选栏（All/Act/Done/Idle）+ 右置折叠搜索/排序/+，珊瑚柔底 Needs You 焦点块，去彩色 SpaceBadge 与 Idle 胶囊改为左置 13px 状态符号与 36px 底栏；终端分屏改为 1px 细线无缝网格（1.5px 顶焦点条、36px 单行顶栏）；Sidecar 七标签与 Host/Stats/Discover Hub 统一为 36px 下划线子标签与细线扁平 KPI/列表带。\n2. Android 弹窗提醒去重与设置精简：\n   - 跨应用亮屏状态下不再同时弹出「大悬浮卡片 + 系统小横幅」两个重叠弹窗：开启「顶部大卡片弹窗」后仅保留更醒目的 Linear Stream 深色大卡片（补齐「批准 / 驳回」一键操作按钮与中英文适配），通知栏改走静默低优先级通道留底（无悬浮权限或渲染失败自动回退系统横幅）；熄屏/锁屏仍保留全屏唤醒卡片。\n   - 「弹窗提醒」设置页精简为两段式直观布局：顶部集中核心开关（系统通知、顶部大卡片弹窗、后台不受限、5 秒自测），中部合并提醒开关与后台保持连接，其余通道明细与系统开关默认折叠。\n3. Stats / Insights 统计页低功耗实时更新（Companion + 移动端 + macOS + Windows/Web）：\n   - Companion 新增 `?live=1`（5s 并发保护）与内容指纹 `ETag` / `notModified` 短路（`?etag=` 返回 74 字节 HTTP 200，`If-None-Match` 返回 HTTP 304），解析前按 `fileSetHash`（SQLite 指纹 + 文件元信息）直接跳过无变化的磁盘读取与聚合，保持原有 30s 普通缓存契约。\n   - 三端仅在 Stats 可见、前台且已连接时启用自适应轮询（有运行中 Agent：桌面 8s / 移动 10s；全空闲：30s 并连续 2 次无变化自动退避至 60s），切后台或离开页面立即停表；Agent 完成回合或回到前台自动防抖刷新（1.5s，最小间隔 4s）；无变化时不刷新状态、不写存储、不重绘图表且不闪烁加载态，修复 macOS `InsightsView` 嵌套 `activityStore` 未实时响应的问题。\n\nv1.5.45：\n1. 全端全面迁移至 **Linear Stream v2.0** 统一设计规范（`DESIGN.md`）：同步更新移动端（Android/iOS）、桌面端（macOS/Windows/Web）与官网的四主题（`vela-graphite`、`frost`、`warm-slate`、`midnight`）色阶、终端 ANSI 调色板与语义别名变量，移除全部纯黑 `#000000` 与过时品牌色值。\n2. 修复移动端 `warm-slate` / `midnight` 主题漏色问题：通过原生 `themeViewClassStyle` / `themeTextClassStyle` / `themeImageClassStyle` 零开销绑定覆盖全部 71 个含语义样式的界面组件（`vela-graphite` 与 `frost` 零内联开销），并接入 `MOBILE-THEME-BINDING` 自动门禁。\n3. 移动端导航与视觉细节对齐规范：`Stats` 升级为独立柱状图图标（不再与 `Todos` 复用 `list-checks`），`Todos` / `Discover` 被动计数角标改为中性样式，全端字号与圆角全面收敛至整数阶梯。\n\nv1.5.44：\n1. 移动端 Agents 首页筛选栏紧凑化：将原本独占一行的搜索框与排序按钮收起为紧凑图标按钮，固定在 `All / Active / Done / Idle` 状态筛选胶囊右侧（排序采用双向箭头图标并在非默认排序时高亮）；点击搜索图标按需展开输入框，清空关键词保持展开、空态显示关闭、再次点搜索图标清空并收起，主列表支持 `keyboardShouldPersistTaps=\"handled\"` 以确保搜索聚焦时点击筛选或卡片首击即生效。",
-  "commit": "e81cf843",
-  "updated_at": "2026-12-26 08:31:44 +0800",
+  "version": "1.5.47",
+  "version_code": 116,
+  "release_title": "17Vela v1.5.47",
+  "release_notes": "v1.5.47：\n1. 三端首页 Agents 列表轻量化视觉修饰（保持 Linear Stream 布局不变，无多余框线与 Idle 徽章）：\n   - 移动端：顶栏主机切换升级为带实时连接状态圆点（绿/琥珀/灰）的胶囊并保留 15px 标题层级；右下 `+` 悬浮主按钮增加柔和描边与阴影；32px 遥测微语条补齐浅层底色带、5px 语义状态点与标签/数值字重对比；筛选下划线标签增加 Blocked/Working/Done 语义圆点及搜索/排序激活底色槽；`Needs You` 焦点块补齐珊瑚描边与双环提示点；仓库分组头增加单色 `folder` 图标与微底色；Agent 行恢复常驻引擎图标（有标题时展示无冗余文字的图标角标）并为运行中行增加 2px 琥珀左指示条与极轻底色。\n   - macOS 与 Windows/Web 桌面端：侧栏筛选栏补齐语义圆点，`Needs You` 增加描边与双环提示点，仓库分组头增加单色 `folder` 图标与微底色，运行中行增加 2px 琥珀左指示条与极轻底色。\n\nv1.5.46：\n1. 三端（移动端 Android/iOS、macOS 桌面端、Windows/Web 桌面端）界面布局全面按 **Linear Stream** 高保真原型改版（Zero Box-itis / Silence = Idle）：\n   - 移动端：48px 无边框顶栏 + 右下角 50px `+` 悬浮主按钮（NightDim 收至设置→显示）；资源区收敛为单行 30px 遥测微语条（点击展开详情）；列表去除彩色 SpaceBadge 方块、引擎色块格、左侧竖条与 `Idle` 徽章，改为左置 14px 精确状态符号与内缩细线分割，`Needs You` 作为唯一珊瑚柔底焦点块；底部悬浮胶囊改为全宽底栏；终端顶栏合并为单栏 48px（含 compact token 胶囊点击打开统一 Session Info 抽屉，完整保留 worktree 行内标签与分支展示）；Host/Stats/Discover 统一为 34px 下划线子标签，Discover 默认打开 Radar 并移除冗余横幅。\n   - macOS 与 Windows/Web 桌面端：40px 简洁顶栏与单行无框遥测微语条；52px 纯图标活动栏（2.5px 左侧强调条，中性 Discover 提醒点，底部集中快捷终端/语言/主题/设置）；侧栏顶部改为 34px 下划线筛选栏（All/Act/Done/Idle）+ 右置折叠搜索/排序/+，珊瑚柔底 Needs You 焦点块，去彩色 SpaceBadge 与 Idle 胶囊改为左置 13px 状态符号与 36px 底栏；终端分屏改为 1px 细线无缝网格（1.5px 顶焦点条、36px 单行顶栏）；Sidecar 七标签与 Host/Stats/Discover Hub 统一为 36px 下划线子标签与细线扁平 KPI/列表带。\n2. Android 弹窗提醒去重与设置精简：\n   - 跨应用亮屏状态下不再同时弹出「大悬浮卡片 + 系统小横幅」两个重叠弹窗：开启「顶部大卡片弹窗」后仅保留更醒目的 Linear Stream 深色大卡片（补齐「批准 / 驳回」一键操作按钮与中英文适配），通知栏改走静默低优先级通道留底（无悬浮权限或渲染失败自动回退系统横幅）；熄屏/锁屏仍保留全屏唤醒卡片。\n   - 「弹窗提醒」设置页精简为两段式直观布局：顶部集中核心开关（系统通知、顶部大卡片弹窗、后台不受限、5 秒自测），中部合并提醒开关与后台保持连接，其余通道明细与系统开关默认折叠。\n3. Stats / Insights 统计页低功耗实时更新（Companion + 移动端 + macOS + Windows/Web）：\n   - Companion 新增 `?live=1`（5s 并发保护）与内容指纹 `ETag` / `notModified` 短路（`?etag=` 返回 74 字节 HTTP 200，`If-None-Match` 返回 HTTP 304），解析前按 `fileSetHash`（SQLite 指纹 + 文件元信息）直接跳过无变化的磁盘读取与聚合，保持原有 30s 普通缓存契约。\n   - 三端仅在 Stats 可见、前台且已连接时启用自适应轮询（有运行中 Agent：桌面 8s / 移动 10s；全空闲：30s 并连续 2 次无变化自动退避至 60s），切后台或离开页面立即停表；Agent 完成回合或回到前台自动防抖刷新（1.5s，最小间隔 4s）；无变化时不刷新状态、不写存储、不重绘图表且不闪烁加载态，修复 macOS `InsightsView` 嵌套 `activityStore` 未实时响应的问题。\n\nv1.5.45：\n1. 全端全面迁移至 **Linear Stream v2.0** 统一设计规范（`DESIGN.md`）：同步更新移动端（Android/iOS）、桌面端（macOS/Windows/Web）与官网的四主题（`vela-graphite`、`frost`、`warm-slate`、`midnight`）色阶、终端 ANSI 调色板与语义别名变量，移除全部纯黑 `#000000` 与过时品牌色值。\n2. 修复移动端 `warm-slate` / `midnight` 主题漏色问题：通过原生 `themeViewClassStyle` / `themeTextClassStyle` / `themeImageClassStyle` 零开销绑定覆盖全部 71 个含语义样式的界面组件（`vela-graphite` 与 `frost` 零内联开销）…",
+  "commit": "a2e66896",
+  "updated_at": "2026-12-26 08:58:14 +0800",
   "apk": {
-    "filename": "17Vela-1.5.46-b115.apk",
+    "filename": "17Vela-1.5.47-b116.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28486258,
+    "bytes": 28487563,
     "mib": 27.17,
-    "sha256": "8e27e2c2c4381b929e5f387923b32ae0a4c3d96a6ddba9a333d139be0b570ae3",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/17Vela.apk.bin",
+    "sha256": "d1de20f9d3a2947dd24d1bfbde9f235334867f05b777139ff2ea48f84a9cb0db",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.46",
-    "release_notes": "v1.5.46：\n1. 三端（移动端 Android/iOS、macOS 桌面端、Windows/Web 桌面端）界面布局全面按 **Linear Stream** 高保真原型改版（Zero Box-itis / Silence = Idle）：\n   - 移动端：48px 无边框顶栏 + 右下角 50px `+` 悬浮主按钮（NightDim 收至设置→显示）；资源区收敛为单行 30px 遥测微语条（点击展开详情）；列表去除彩色 SpaceBadge 方块、引擎色块格、左侧竖条与 `Idle` 徽章，改为左置 14px 精确状态符号与内缩细线分割，`Needs You` 作为唯一珊瑚柔底焦点块；底部悬浮胶囊改为全宽底栏；终端顶栏合并为单栏 48px（含 compact token 胶囊点击打开统一 Session Info 抽屉，完整保留 worktree 行内标签与分支展示）；Host/Stats/Discover 统一为 34px 下划线子标签，Discover 默认打开 Radar 并移除冗余横幅。\n   - macOS 与 Windows/Web 桌面端：40px 简洁顶栏与单行无框遥测微语条；52px 纯图标活动栏（2.5px 左侧强调条，中性 Discover 提醒点，底部集中快捷终端/语言/主题/设置）；侧栏顶部改为 34px 下划线筛选栏（All/Act/Done/Idle）+ 右置折叠搜索/排序/+，珊瑚柔底 Needs You 焦点块，去彩色 SpaceBadge 与 Idle 胶囊改为左置 13px 状态符号与 36px 底栏；终端分屏改为 1px 细线无缝网格（1.5px 顶焦点条、36px 单行顶栏）；Sidecar 七标签与 Host/Stats/Discover Hub 统一为 36px 下划线子标签与细线扁平 KPI/列表带。\n2. Android 弹窗提醒去重与设置精简：\n   - 跨应用亮屏状态下不再同时弹出「大悬浮卡片 + 系统小横幅」两个重叠弹窗：开启「顶部大卡片弹窗」后仅保留更醒目的 Linear Stream 深色大卡片（补齐「批准 / 驳回」一键操作按钮与中英文适配），通知栏改走静默低优先级通道留底（无悬浮权限或渲染失败自动回退系统横幅）；熄屏/锁屏仍保留全屏唤醒卡片。\n   - 「弹窗提醒」设置页精简为两段式直观布局：顶部集中核心开关（系统通知、顶部大卡片弹窗、后台不受限、5 秒自测），中部合并提醒开关与后台保持连接，其余通道明细与系统开关默认折叠。\n3. Stats / Insights 统计页低功耗实时更新（Companion + 移动端 + macOS + Windows/Web）：\n   - Companion 新增 `?live=1`（5s 并发保护）与内容指纹 `ETag` / `notModified` 短路（`?etag=` 返回 74 字节 HTTP 200，`If-None-Match` 返回 HTTP 304），解析前按 `fileSetHash`（SQLite 指纹 + 文件元信息）直接跳过无变化的磁盘读取与聚合，保持原有 30s 普通缓存契约。\n   - 三端仅在 Stats 可见、前台且已连接时启用自适应轮询（有运行中 Agent：桌面 8s / 移动 10s；全空闲：30s 并连续 2 次无变化自动退避至 60s），切后台或离开页面立即停表；Agent 完成回合或回到前台自动防抖刷新（1.5s，最小间隔 4s）；无变化时不刷新状态、不写存储、不重绘图表且不闪烁加载态，修复 macOS `InsightsView` 嵌套 `activityStore` 未实时响应的问题。\n\nv1.5.45：\n1. 全端全面迁移至 **Linear Stream v2.0** 统一设计规范（`DESIGN.md`）：同步更新移动端（Android/iOS）、桌面端（macOS/Windows/Web）与官网的四主题（`vela-graphite`、`frost`、`warm-slate`、`midnight`）色阶、终端 ANSI 调色板与语义别名变量，移除全部纯黑 `#000000` 与过时品牌色值。\n2. 修复移动端 `warm-slate` / `midnight` 主题漏色问题：通过原生 `themeViewClassStyle` / `themeTextClassStyle` / `themeImageClassStyle` 零开销绑定覆盖全部 71 个含语义样式的界面组件（`vela-graphite` 与 `frost` 零内联开销），并接入 `MOBILE-THEME-BINDING` 自动门禁。\n3. 移动端导航与视觉细节对齐规范：`Stats` 升级为独立柱状图图标（不再与 `Todos` 复用 `list-checks`），`Todos` / `Discover` 被动计数角标改为中性样式，全端字号与圆角全面收敛至整数阶梯。\n\nv1.5.44：\n1. 移动端 Agents 首页筛选栏紧凑化：将原本独占一行的搜索框与排序按钮收起为紧凑图标按钮，固定在 `All / Active / Done / Idle` 状态筛选胶囊右侧（排序采用双向箭头图标并在非默认排序时高亮）；点击搜索图标按需展开输入框，清空关键词保持展开、空态显示关闭、再次点搜索图标清空并收起，主列表支持 `keyboardShouldPersistTaps=\"handled\"` 以确保搜索聚焦时点击筛选或卡片首击即生效。",
-    "notes": "v1.5.46：\n1. 三端（移动端 Android/iOS、macOS 桌面端、Windows/Web 桌面端）界面布局全面按 **Linear Stream** 高保真原型改版（Zero Box-itis / Silence = Idle）：\n   - 移动端：48px 无边框顶栏 + 右下角 50px `+` 悬浮主按钮（NightDim 收至设置→显示）；资源区收敛为单行 30px 遥测微语条（点击展开详情）；列表去除彩色 SpaceBadge 方块、引擎色块格、左侧竖条与 `Idle` 徽章，改为左置 14px 精确状态符号与内缩细线分割，`Needs You` 作为唯一珊瑚柔底焦点块；底部悬浮胶囊改为全宽底栏；终端顶栏合并为单栏 48px（含 compact token 胶囊点击打开统一 Session Info 抽屉，完整保留 worktree 行内标签与分支展示）；Host/Stats/Discover 统一为 34px 下划线子标签，Discover 默认打开 Radar 并移除冗余横幅。\n   - macOS 与 Windows/Web 桌面端：40px 简洁顶栏与单行无框遥测微语条；52px 纯图标活动栏（2.5px 左侧强调条，中性 Discover 提醒点，底部集中快捷终端/语言/主题/设置）；侧栏顶部改为 34px 下划线筛选栏（All/Act/Don…",
+    "release_title": "17Vela v1.5.47",
+    "release_notes": "v1.5.47：\n1. 三端首页 Agents 列表轻量化视觉修饰（保持 Linear Stream 布局不变，无多余框线与 Idle 徽章）：\n   - 移动端：顶栏主机切换升级为带实时连接状态圆点（绿/琥珀/灰）的胶囊并保留 15px 标题层级；右下 `+` 悬浮主按钮增加柔和描边与阴影；32px 遥测微语条补齐浅层底色带、5px 语义状态点与标签/数值字重对比；筛选下划线标签增加 Blocked/Working/Done 语义圆点及搜索/排序激活底色槽；`Needs You` 焦点块补齐珊瑚描边与双环提示点；仓库分组头增加单色 `folder` 图标与微底色；Agent 行恢复常驻引擎图标（有标题时展示无冗余文字的图标角标）并为运行中行增加 2px 琥珀左指示条与极轻底色。\n   - macOS 与 Windows/Web 桌面端：侧栏筛选栏补齐语义圆点，`Needs You` 增加描边与双环提示点，仓库分组头增加单色 `folder` 图标与微底色，运行中行增加 2px 琥珀左指示条与极轻底色。\n\nv1.5.46：\n1. 三端（移动端 Android/iOS、macOS 桌面端、Windows/Web 桌面端）界面布局全面按 **Linear Stream** 高保真原型改版（Zero Box-itis / Silence = Idle）：\n   - 移动端：48px 无边框顶栏 + 右下角 50px `+` 悬浮主按钮（NightDim 收至设置→显示）；资源区收敛为单行 30px 遥测微语条（点击展开详情）；列表去除彩色 SpaceBadge 方块、引擎色块格、左侧竖条与 `Idle` 徽章，改为左置 14px 精确状态符号与内缩细线分割，`Needs You` 作为唯一珊瑚柔底焦点块；底部悬浮胶囊改为全宽底栏；终端顶栏合并为单栏 48px（含 compact token 胶囊点击打开统一 Session Info 抽屉，完整保留 worktree 行内标签与分支展示）；Host/Stats/Discover 统一为 34px 下划线子标签，Discover 默认打开 Radar 并移除冗余横幅。\n   - macOS 与 Windows/Web 桌面端：40px 简洁顶栏与单行无框遥测微语条；52px 纯图标活动栏（2.5px 左侧强调条，中性 Discover 提醒点，底部集中快捷终端/语言/主题/设置）；侧栏顶部改为 34px 下划线筛选栏（All/Act/Done/Idle）+ 右置折叠搜索/排序/+，珊瑚柔底 Needs You 焦点块，去彩色 SpaceBadge 与 Idle 胶囊改为左置 13px 状态符号与 36px 底栏；终端分屏改为 1px 细线无缝网格（1.5px 顶焦点条、36px 单行顶栏）；Sidecar 七标签与 Host/Stats/Discover Hub 统一为 36px 下划线子标签与细线扁平 KPI/列表带。\n2. Android 弹窗提醒去重与设置精简：\n   - 跨应用亮屏状态下不再同时弹出「大悬浮卡片 + 系统小横幅」两个重叠弹窗：开启「顶部大卡片弹窗」后仅保留更醒目的 Linear Stream 深色大卡片（补齐「批准 / 驳回」一键操作按钮与中英文适配），通知栏改走静默低优先级通道留底（无悬浮权限或渲染失败自动回退系统横幅）；熄屏/锁屏仍保留全屏唤醒卡片。\n   - 「弹窗提醒」设置页精简为两段式直观布局：顶部集中核心开关（系统通知、顶部大卡片弹窗、后台不受限、5 秒自测），中部合并提醒开关与后台保持连接，其余通道明细与系统开关默认折叠。\n3. Stats / Insights 统计页低功耗实时更新（Companion + 移动端 + macOS + Windows/Web）：\n   - Companion 新增 `?live=1`（5s 并发保护）与内容指纹 `ETag` / `notModified` 短路（`?etag=` 返回 74 字节 HTTP 200，`If-None-Match` 返回 HTTP 304），解析前按 `fileSetHash`（SQLite 指纹 + 文件元信息）直接跳过无变化的磁盘读取与聚合，保持原有 30s 普通缓存契约。\n   - 三端仅在 Stats 可见、前台且已连接时启用自适应轮询（有运行中 Agent：桌面 8s / 移动 10s；全空闲：30s 并连续 2 次无变化自动退避至 60s），切后台或离开页面立即停表；Agent 完成回合或回到前台自动防抖刷新（1.5s，最小间隔 4s）；无变化时不刷新状态、不写存储、不重绘图表且不闪烁加载态，修复 macOS `InsightsView` 嵌套 `activityStore` 未实时响应的问题。\n\nv1.5.45：\n1. 全端全面迁移至 **Linear Stream v2.0** 统一设计规范（`DESIGN.md`）：同步更新移动端（Android/iOS）、桌面端（macOS/Windows/Web）与官网的四主题（`vela-graphite`、`frost`、`warm-slate`、`midnight`）色阶、终端 ANSI 调色板与语义别名变量，移除全部纯黑 `#000000` 与过时品牌色值。\n2. 修复移动端 `warm-slate` / `midnight` 主题漏色问题：通过原生 `themeViewClassStyle` / `themeTextClassStyle` / `themeImageClassStyle` 零开销绑定覆盖全部 71 个含语义样式的界面组件（`vela-graphite` 与 `frost` 零内联开销）…",
+    "notes": "v1.5.47：\n1. 三端首页 Agents 列表轻量化视觉修饰（保持 Linear Stream 布局不变，无多余框线与 Idle 徽章）：\n   - 移动端：顶栏主机切换升级为带实时连接状态圆点（绿/琥珀/灰）的胶囊并保留 15px 标题层级；右下 `+` 悬浮主按钮增加柔和描边与阴影；32px 遥测微语条补齐浅层底色带、5px 语义状态点与标签/数值字重对比；筛选下划线标签增加 Blocked/Working/Done 语义圆点及搜索/排序激活底色槽；`Needs You` 焦点块补齐珊瑚描边与双环提示点；仓库分组头增加单色 `folder` 图标与微底色；Agent 行恢复常驻引擎图标（有标题时展示无冗余文字的图标角标）并为运行中行增加 2px 琥珀左指示条与极轻底色。\n   - macOS 与 Windows/Web 桌面端：侧栏筛选栏补齐语义圆点，`Needs You` 增加描边与双环提示点，仓库分组头增加单色 `folder` 图标与微底色，运行中行增加 2px 琥珀左指示条与极轻底色。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.46/b115/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.47/b116/part-00.bin",
         "bytes": 8388608,
         "sha256": "746a80fdba4e2a163efdc83603a5c77dc7ac39dbc6f4c72ffa1ffa059f1a8857"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.46/b115/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.47/b116/part-01.bin",
         "bytes": 8388608,
         "sha256": "2220c2f60867bd77ef282fc7258221ab1dfe11f5f682495f1279f00e32cd54bd"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.46/b115/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.47/b116/part-02.bin",
         "bytes": 8388608,
-        "sha256": "b3332b155d07c3c5f8aa7f664de552c06898e1ce2b6319f222a627c428b2ed59"
+        "sha256": "20c6b2fd9c48223f3598b2fb6680267bfea1374d1d5b4327563302794f96cc15"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.46/b115/part-03.bin",
-        "bytes": 3320434,
-        "sha256": "a4eedc7b5f982d97d43d58f39d9eecb85c5016a03dad179c1a91176ecb91a429"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.47/b116/part-03.bin",
+        "bytes": 3321739,
+        "sha256": "b15778a28b13f6316d3387adc4378641af7d881091aae1e1cd69a4be478ab776"
       }
     ]
   },
   "companion": {
-    "version": "1.5.46",
+    "version": "1.5.47",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-windows-amd64.exe"
     ],
     "legacy_assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/Herdr-Mobile.apk.bin",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/Herdr-Mobile.apk.bin",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/Herdr-Mobile.apk.bin",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/herdr-mobile-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/herdr-mobile-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/herdr-mobile-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/herdr-mobile-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/herdr-mobile-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/herdr-mobile-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-windows-amd64.exe"
@@ -68,22 +68,22 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.46-b115.apk",
-      "version": "1.5.46",
-      "version_code": 115,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/17Vela.apk.bin",
-      "bytes": 28486258,
-      "sha256": "8e27e2c2c4381b929e5f387923b32ae0a4c3d96a6ddba9a333d139be0b570ae3"
+      "filename": "17Vela-1.5.47-b116.apk",
+      "version": "1.5.47",
+      "version_code": 116,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/17Vela.apk.bin",
+      "bytes": 28487563,
+      "sha256": "d1de20f9d3a2947dd24d1bfbde9f235334867f05b777139ff2ea48f84a9cb0db"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.46",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.46/17Vela-Desktop.dmg",
+      "version": "1.5.47",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.47/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 32395836,
-      "sha256": "56aafada4d6a0b2fb02a6ed4e2d478bb2a2d5a83ba8c72cc6b5d5445d3fc562d",
+      "bytes": 32374799,
+      "sha256": "3c3fc8f6000fdbf914d304744e9b60d46eef9160da04ef94be56035b136ff492",
       "arch": "arm64"
     },
     "windows": {

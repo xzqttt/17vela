@@ -1,66 +1,66 @@
 {
   "name": "17Vela",
-  "version": "1.5.50",
-  "version_code": 119,
-  "release_title": "17Vela v1.5.50",
-  "release_notes": "v1.5.50：\n1. 三端上线**自适应首次引导与快速上手体系**（对齐 `docs/design/onboarding-quickstart-spec.md` 与交互原型）：\n   - **macOS / Windows / Web 桌面端**：首次向导升级为三轨自适应分流（多代理老手/有历史会话 1 屏快车道一键接管近期对话；单代理开发者标准流直选目录与起手任务；零 CLI 新人 2 步精简流精选 Top 3 引擎自动补齐 Node/Git）；原 Magpie / `rg` / `uv` / `gh` / Homebrew 与其余引擎全部保留并收纳至可折叠抽屉；支持内联手机扫码与 4 主题速切圆点；空窗格升级为 **Quick-Start Launchpad**（一键接管近期会话 + 30 秒起手模板）；侧栏底部新增可关闭 **4 步快速上手胶囊**（自动追踪启动任务、`@`/`/` 引用、手机配对、分屏/Git Diff，老用户升级默认不强弹）。\n   - **移动端（Android / iOS）**：配对首屏升级为零云端账号加密徽章 + **桌面端扫码主路径**（`17vela start` / `17vela pair` 收折于「命令行模式」Tab，保留全部原功能）；原「试一试」升级为醒目 **60 秒互动沙盒** 卡片（带实时 3 步体验进度条与一键复制电脑端下载链接）；新增连接就绪后才触发的人话 **Day-0 审批提醒卡**；空状态升级为含「续接电脑最近对话」与「新建首个任务」按钮的启动卡。\n\nv1.5.49：\n1. 移动端首页右上 `Quota & Host` 卡片升级为 **38/62 黄金分栏三行微仪表**（方案 A）：\n   - 第一排：各 Agent 订阅配额按「近 7 日交互数 + 在线会话权重」自动由多到少排序（`#1` 主力带强调色底框与圆点，配 `3px` 剩余进度条，超 3 个可横滑，详情展开顺序同步）。\n   - 第二排：独立 `GPU` 凹槽条（状态点 + 硬件规格 + CU 余额或珊瑚色孤儿告警）。\n   - 第三排：独立 `CPU / MEM / DSK` 三列等宽微条（三项永远同时可见，不再因有 GPU 隐藏内存/硬盘，超阈值自动变色）。\n2. Stats / Insights 统计页升级为**秒级体感 + 低功耗自适应轮询**（非打开或后台立即停表）：\n   - Companion `liveFreshTTL` 由 5s 降为 2s，并新增零序列化有界 ETag 快速缓存（未变更请求直接返回 74B `NotModified` / HTTP 304，跳过合并与 `json.Marshal`）。\n   - 打开 Stats 页且有运行中 Agent 时：桌面端 2s、手机局域网直连 3s、手机 Relay/蜂窝 5s；全部空闲自动退避至 15s→30s；回合结束 1.5s 防抖立刷。\n   - 移动端解耦高频轮询与客户端活跃上报（保留 rev 变更与 30s 周期上报），并增加纯本地 1s 今日活跃时长递增显示。\n\nv1.5.48：\n1. 三端首页全面升级为个人 Agent 工作台（**方案 A · 驾驶舱工作台**，归档至 `docs/design/workbench-cockpit.html` 与 `DESIGN.md` v2.1）：\n   - 移动端：顶栏升级为圆角主机切换胶囊与轻量方框功能按钮；新增**双卡驾驶舱顶栏**（左卡可点击切换运行/待批/完成状态计数，右卡直观展示配额进度条、GPU 与宿主机 CPU/RAM 状态并保留详情弹层）；`Needs You` 升级为珊瑚左条焦点决策卡片与等宽命令预览区；筛选栏改为凹槽胶囊托盘与右侧搜索/排序方框按钮；Pinned 与各项目分组升级为 16px 圆角工作区卡片，配主色文件夹底框与 **32×32 引擎图标瓦片 + 右下角实时状态徽章**（运行中行温暖琥珀高亮与底进度条，已完成行柔和翠绿底色，零冗余 `Idle` 徽章）；底栏增加激活胶囊高亮，右下 `+` 主按钮升级为 52px 圆角方形。\n   - macOS 与 Windows/Web 桌面端侧栏：新增顶部 **3 格可点击动态脉冲条**（运行/待批/完成），凹槽胶囊筛选栏与方框搜索/排序/新建按钮，`Needs You` 珊瑚左条卡片与等宽命令预览区，12px 圆角项目工作区卡片配 22×22 文件夹底框与 **26×26 引擎图标瓦片 + 状态角标**（全四主题一致）。\n2. 连接模式简化为全自动（降低上手成本）：移除设置页「自动 / 仅局域网 / 仅中继」手动切换项，启动与旧偏好加载时自动自愈为 `auto`（局域网直连优先，离线自动走端到端加密 Relay），保留实时连接状态查看与「忘记此电脑」入口。",
-  "commit": "8e5759f3",
-  "updated_at": "2026-12-26 18:17:00 +0800",
+  "version": "1.5.51",
+  "version_code": 120,
+  "release_title": "17Vela v1.5.51",
+  "release_notes": "v1.5.51：\n1. 移动端 Host 顶栏复用 Agents 左上角主机切换胶囊（图标 + 实时状态点 + 主机名 + 下拉箭头，统一 52px 顶栏与右上方框设置按钮），切 Tab 无跳动。\n2. 移动端「设置 › 关于与更新」底部署名与开源致谢文字移出滚动区，固定在页面最底部居中显示并适配底部安全区。\n\nv1.5.50：\n1. 三端上线**自适应首次引导与快速上手体系**（对齐 `docs/design/onboarding-quickstart-spec.md` 与交互原型）：\n   - **macOS / Windows / Web 桌面端**：首次向导升级为三轨自适应分流（多代理老手/有历史会话 1 屏快车道一键接管近期对话；单代理开发者标准流直选目录与起手任务；零 CLI 新人 2 步精简流精选 Top 3 引擎自动补齐 Node/Git）；原 Magpie / `rg` / `uv` / `gh` / Homebrew 与其余引擎全部保留并收纳至可折叠抽屉；支持内联手机扫码与 4 主题速切圆点；空窗格升级为 **Quick-Start Launchpad**（一键接管近期会话 + 30 秒起手模板）；侧栏底部新增可关闭 **4 步快速上手胶囊**（自动追踪启动任务、`@`/`/` 引用、手机配对、分屏/Git Diff，老用户升级默认不强弹）。\n   - **移动端（Android / iOS）**：配对首屏升级为零云端账号加密徽章 + **桌面端扫码主路径**（`17vela start` / `17vela pair` 收折于「命令行模式」Tab，保留全部原功能）；原「试一试」升级为醒目 **60 秒互动沙盒** 卡片（带实时 3 步体验进度条与一键复制电脑端下载链接）；新增连接就绪后才触发的人话 **Day-0 审批提醒卡**；空状态升级为含「续接电脑最近对话」与「新建首个任务」按钮的启动卡。\n\nv1.5.49：\n1. 移动端首页右上 `Quota & Host` 卡片升级为 **38/62 黄金分栏三行微仪表**（方案 A）：\n   - 第一排：各 Agent 订阅配额按「近 7 日交互数 + 在线会话权重」自动由多到少排序（`#1` 主力带强调色底框与圆点，配 `3px` 剩余进度条，超 3 个可横滑，详情展开顺序同步）。\n   - 第二排：独立 `GPU` 凹槽条（状态点 + 硬件规格 + CU 余额或珊瑚色孤儿告警）。\n   - 第三排：独立 `CPU / MEM / DSK` 三列等宽微条（三项永远同时可见，不再因有 GPU 隐藏内存/硬盘，超阈值自动变色）。\n2. Stats / Insights 统计页升级为**秒级体感 + 低功耗自适应轮询**（非打开或后台立即停表）：\n   - Companion `liveFreshTTL` 由 5s 降为 2s，并新增零序列化有界 ETag 快速缓存（未变更请求直接返回 74B `NotModified` / HTTP 304，跳过合并与 `json.Marshal`）。\n   - 打开 Stats 页且有运行中 Agent 时：桌面端 2s、手机局域网直连 3s、手机 Relay/蜂窝 5s；全部空闲自动退避至 15s→30s；回合结束 1.5s 防抖立刷。\n   - 移动端解耦高频轮询与客户端活跃上报（保留 rev 变更与 30s 周期上报），并增加纯本地 1s 今日活跃时长递增显示。",
+  "commit": "beb7b1dc",
+  "updated_at": "2026-12-26 18:31:30 +0800",
   "apk": {
-    "filename": "17Vela-1.5.50-b119.apk",
+    "filename": "17Vela-1.5.51-b120.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28496144,
+    "bytes": 28496477,
     "mib": 27.18,
-    "sha256": "9f05b9bef77320a86059f060ff48b87dcf40d23bc3258c202d1c9cf8e042ac69",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/17Vela.apk.bin",
+    "sha256": "01b509bf81b7b18c2478b4591b322ef69c82ea564f713f598721fd657867af51",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.50",
-    "release_notes": "v1.5.50：\n1. 三端上线**自适应首次引导与快速上手体系**（对齐 `docs/design/onboarding-quickstart-spec.md` 与交互原型）：\n   - **macOS / Windows / Web 桌面端**：首次向导升级为三轨自适应分流（多代理老手/有历史会话 1 屏快车道一键接管近期对话；单代理开发者标准流直选目录与起手任务；零 CLI 新人 2 步精简流精选 Top 3 引擎自动补齐 Node/Git）；原 Magpie / `rg` / `uv` / `gh` / Homebrew 与其余引擎全部保留并收纳至可折叠抽屉；支持内联手机扫码与 4 主题速切圆点；空窗格升级为 **Quick-Start Launchpad**（一键接管近期会话 + 30 秒起手模板）；侧栏底部新增可关闭 **4 步快速上手胶囊**（自动追踪启动任务、`@`/`/` 引用、手机配对、分屏/Git Diff，老用户升级默认不强弹）。\n   - **移动端（Android / iOS）**：配对首屏升级为零云端账号加密徽章 + **桌面端扫码主路径**（`17vela start` / `17vela pair` 收折于「命令行模式」Tab，保留全部原功能）；原「试一试」升级为醒目 **60 秒互动沙盒** 卡片（带实时 3 步体验进度条与一键复制电脑端下载链接）；新增连接就绪后才触发的人话 **Day-0 审批提醒卡**；空状态升级为含「续接电脑最近对话」与「新建首个任务」按钮的启动卡。\n\nv1.5.49：\n1. 移动端首页右上 `Quota & Host` 卡片升级为 **38/62 黄金分栏三行微仪表**（方案 A）：\n   - 第一排：各 Agent 订阅配额按「近 7 日交互数 + 在线会话权重」自动由多到少排序（`#1` 主力带强调色底框与圆点，配 `3px` 剩余进度条，超 3 个可横滑，详情展开顺序同步）。\n   - 第二排：独立 `GPU` 凹槽条（状态点 + 硬件规格 + CU 余额或珊瑚色孤儿告警）。\n   - 第三排：独立 `CPU / MEM / DSK` 三列等宽微条（三项永远同时可见，不再因有 GPU 隐藏内存/硬盘，超阈值自动变色）。\n2. Stats / Insights 统计页升级为**秒级体感 + 低功耗自适应轮询**（非打开或后台立即停表）：\n   - Companion `liveFreshTTL` 由 5s 降为 2s，并新增零序列化有界 ETag 快速缓存（未变更请求直接返回 74B `NotModified` / HTTP 304，跳过合并与 `json.Marshal`）。\n   - 打开 Stats 页且有运行中 Agent 时：桌面端 2s、手机局域网直连 3s、手机 Relay/蜂窝 5s；全部空闲自动退避至 15s→30s；回合结束 1.5s 防抖立刷。\n   - 移动端解耦高频轮询与客户端活跃上报（保留 rev 变更与 30s 周期上报），并增加纯本地 1s 今日活跃时长递增显示。\n\nv1.5.48：\n1. 三端首页全面升级为个人 Agent 工作台（**方案 A · 驾驶舱工作台**，归档至 `docs/design/workbench-cockpit.html` 与 `DESIGN.md` v2.1）：\n   - 移动端：顶栏升级为圆角主机切换胶囊与轻量方框功能按钮；新增**双卡驾驶舱顶栏**（左卡可点击切换运行/待批/完成状态计数，右卡直观展示配额进度条、GPU 与宿主机 CPU/RAM 状态并保留详情弹层）；`Needs You` 升级为珊瑚左条焦点决策卡片与等宽命令预览区；筛选栏改为凹槽胶囊托盘与右侧搜索/排序方框按钮；Pinned 与各项目分组升级为 16px 圆角工作区卡片，配主色文件夹底框与 **32×32 引擎图标瓦片 + 右下角实时状态徽章**（运行中行温暖琥珀高亮与底进度条，已完成行柔和翠绿底色，零冗余 `Idle` 徽章）；底栏增加激活胶囊高亮，右下 `+` 主按钮升级为 52px 圆角方形。\n   - macOS 与 Windows/Web 桌面端侧栏：新增顶部 **3 格可点击动态脉冲条**（运行/待批/完成），凹槽胶囊筛选栏与方框搜索/排序/新建按钮，`Needs You` 珊瑚左条卡片与等宽命令预览区，12px 圆角项目工作区卡片配 22×22 文件夹底框与 **26×26 引擎图标瓦片 + 状态角标**（全四主题一致）。\n2. 连接模式简化为全自动（降低上手成本）：移除设置页「自动 / 仅局域网 / 仅中继」手动切换项，启动与旧偏好加载时自动自愈为 `auto`（局域网直连优先，离线自动走端到端加密 Relay），保留实时连接状态查看与「忘记此电脑」入口。",
-    "notes": "v1.5.50：\n1. 三端上线**自适应首次引导与快速上手体系**（对齐 `docs/design/onboarding-quickstart-spec.md` 与交互原型）：\n   - **macOS / Windows / Web 桌面端**：首次向导升级为三轨自适应分流（多代理老手/有历史会话 1 屏快车道一键接管近期对话；单代理开发者标准流直选目录与起手任务；零 CLI 新人 2 步精简流精选 Top 3 引擎自动补齐 Node/Git）；原 Magpie / `rg` / `uv` / `gh` / Homebrew 与其余引擎全部保留并收纳至可折叠抽屉；支持内联手机扫码与 4 主题速切圆点；空窗格升级为 **Quick-Start Launchpad**（一键接管近期会话 + 30 秒起手模板）；侧栏底部新增可关闭 **4 步快速上手胶囊**（自动追踪启动任务、`@`/`/` 引用、手机配对、分屏/Git Diff，老用户升级默认不强弹）。\n   - **移动端（Android / iOS）**：配对首屏升级为零云端账号加密徽章 + **桌面端扫码主路径**（`17vela start` / `17vela pair` 收折于「命令行模式」Tab，保留全部原功能）；原「试一试」升级为醒目 **60 秒互动沙盒** 卡片（带实时 3 步体验进度条与一键复制电脑端下载链…",
+    "release_title": "17Vela v1.5.51",
+    "release_notes": "v1.5.51：\n1. 移动端 Host 顶栏复用 Agents 左上角主机切换胶囊（图标 + 实时状态点 + 主机名 + 下拉箭头，统一 52px 顶栏与右上方框设置按钮），切 Tab 无跳动。\n2. 移动端「设置 › 关于与更新」底部署名与开源致谢文字移出滚动区，固定在页面最底部居中显示并适配底部安全区。\n\nv1.5.50：\n1. 三端上线**自适应首次引导与快速上手体系**（对齐 `docs/design/onboarding-quickstart-spec.md` 与交互原型）：\n   - **macOS / Windows / Web 桌面端**：首次向导升级为三轨自适应分流（多代理老手/有历史会话 1 屏快车道一键接管近期对话；单代理开发者标准流直选目录与起手任务；零 CLI 新人 2 步精简流精选 Top 3 引擎自动补齐 Node/Git）；原 Magpie / `rg` / `uv` / `gh` / Homebrew 与其余引擎全部保留并收纳至可折叠抽屉；支持内联手机扫码与 4 主题速切圆点；空窗格升级为 **Quick-Start Launchpad**（一键接管近期会话 + 30 秒起手模板）；侧栏底部新增可关闭 **4 步快速上手胶囊**（自动追踪启动任务、`@`/`/` 引用、手机配对、分屏/Git Diff，老用户升级默认不强弹）。\n   - **移动端（Android / iOS）**：配对首屏升级为零云端账号加密徽章 + **桌面端扫码主路径**（`17vela start` / `17vela pair` 收折于「命令行模式」Tab，保留全部原功能）；原「试一试」升级为醒目 **60 秒互动沙盒** 卡片（带实时 3 步体验进度条与一键复制电脑端下载链接）；新增连接就绪后才触发的人话 **Day-0 审批提醒卡**；空状态升级为含「续接电脑最近对话」与「新建首个任务」按钮的启动卡。\n\nv1.5.49：\n1. 移动端首页右上 `Quota & Host` 卡片升级为 **38/62 黄金分栏三行微仪表**（方案 A）：\n   - 第一排：各 Agent 订阅配额按「近 7 日交互数 + 在线会话权重」自动由多到少排序（`#1` 主力带强调色底框与圆点，配 `3px` 剩余进度条，超 3 个可横滑，详情展开顺序同步）。\n   - 第二排：独立 `GPU` 凹槽条（状态点 + 硬件规格 + CU 余额或珊瑚色孤儿告警）。\n   - 第三排：独立 `CPU / MEM / DSK` 三列等宽微条（三项永远同时可见，不再因有 GPU 隐藏内存/硬盘，超阈值自动变色）。\n2. Stats / Insights 统计页升级为**秒级体感 + 低功耗自适应轮询**（非打开或后台立即停表）：\n   - Companion `liveFreshTTL` 由 5s 降为 2s，并新增零序列化有界 ETag 快速缓存（未变更请求直接返回 74B `NotModified` / HTTP 304，跳过合并与 `json.Marshal`）。\n   - 打开 Stats 页且有运行中 Agent 时：桌面端 2s、手机局域网直连 3s、手机 Relay/蜂窝 5s；全部空闲自动退避至 15s→30s；回合结束 1.5s 防抖立刷。\n   - 移动端解耦高频轮询与客户端活跃上报（保留 rev 变更与 30s 周期上报），并增加纯本地 1s 今日活跃时长递增显示。",
+    "notes": "v1.5.51：\n1. 移动端 Host 顶栏复用 Agents 左上角主机切换胶囊（图标 + 实时状态点 + 主机名 + 下拉箭头，统一 52px 顶栏与右上方框设置按钮），切 Tab 无跳动。\n2. 移动端「设置 › 关于与更新」底部署名与开源致谢文字移出滚动区，固定在页面最底部居中显示并适配底部安全区。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.50/b119/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.51/b120/part-00.bin",
         "bytes": 8388608,
         "sha256": "746a80fdba4e2a163efdc83603a5c77dc7ac39dbc6f4c72ffa1ffa059f1a8857"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.50/b119/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.51/b120/part-01.bin",
         "bytes": 8388608,
         "sha256": "2220c2f60867bd77ef282fc7258221ab1dfe11f5f682495f1279f00e32cd54bd"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.50/b119/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.51/b120/part-02.bin",
         "bytes": 8388608,
-        "sha256": "425497ae9c8480ee5b8f364b5b10b5765a6018593fc7410571c3bf95ad38509e"
+        "sha256": "5e5bda02b50547e89c2c51e728d33257f4dee7f26c58bbde240ecb268d7ba2e6"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.50/b119/part-03.bin",
-        "bytes": 3330320,
-        "sha256": "621074b4adc4528c6ee39d64e4f45f1ef3dd06628f0fd4ff5f847c6a38b3971a"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.51/b120/part-03.bin",
+        "bytes": 3330653,
+        "sha256": "942fd006da2fabfe730df3e657df63150ed1101a64fdca6d4e69d4650aa73bc4"
       }
     ]
   },
   "companion": {
-    "version": "1.5.50",
+    "version": "1.5.51",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-windows-amd64.exe"
     ],
     "legacy_assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/Herdr-Mobile.apk.bin",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/Herdr-Mobile.apk.bin",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/Herdr-Mobile.apk.bin",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/herdr-mobile-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/herdr-mobile-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/herdr-mobile-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/herdr-mobile-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/herdr-mobile-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/herdr-mobile-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-windows-amd64.exe"
@@ -68,13 +68,13 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.50-b119.apk",
-      "version": "1.5.50",
-      "version_code": 119,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.50/17Vela.apk.bin",
-      "bytes": 28496144,
-      "sha256": "9f05b9bef77320a86059f060ff48b87dcf40d23bc3258c202d1c9cf8e042ac69"
+      "filename": "17Vela-1.5.51-b120.apk",
+      "version": "1.5.51",
+      "version_code": 120,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.51/17Vela.apk.bin",
+      "bytes": 28496477,
+      "sha256": "01b509bf81b7b18c2478b4591b322ef69c82ea564f713f598721fd657867af51"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",

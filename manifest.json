@@ -1,66 +1,66 @@
 {
   "name": "17Vela",
-  "version": "1.5.63",
-  "version_code": 132,
-  "release_title": "17Vela v1.5.63",
-  "release_notes": "v1.5.63：\n1. 收窄 PR/MR 自动扫描范围并去除第三方噪声：全局自动扫描仅保留「活跃 Agent 终端仓库 + 本人名下 GitHub 仓库 + 公司 GitLab 仓库」，跳过未活跃的第三方开源克隆仓（如上游镜像/参考项目）；活跃中的第三方 GitHub 仓库仅查询自己创建的 PR（`--author @me`）。\n2. 并发查询与免子进程预筛：扫描 `ProjectsDir` 时先直读 `.git/config` 预筛远端归属（避免为上百个克隆仓启动子进程），并改用 8 并发 Worker 池查询，大幅压缩无缓存刷新耗时。\n3. 修复私有 GitLab 未登录返回 `404` 时的提示识别：同主机首次失败后探测 `glab auth status`，准确归类为 `unauthenticated` 并提示 `glab auth login` 登录命令，跳过同主机重复请求。\n\nv1.5.62：\n1. 修复 PR/MR 漏检根因：Companion 自动优先纳入所有活跃 Agent 终端的 `cwd`，并支持扫描 `ProjectsDir` 下 2 层子目录（自动覆盖 `~/Projects/Github/*`、`~/Projects/XDF/*` 等仓库）。\n2. 新增「已推送待建 MR/PR」检测（免 `glab` / 零配置生效）：识别已推到远端且领先默认分支、尚未创建 MR/PR 的分支，在移动端首页待办区、`GitSheet` 及双桌面端 `Git / PR` 面板展示 **`待创建`** 卡片，支持一键调用 `glab`/`gh` 创建或直接打开创建页（失败自动兜底跳转浏览器）。\n3. 补齐 GitLab 完整状态与 CI 检测：自动解析自建 GitLab SSH/HTTP 远端（支持读取 `glab` `api_protocol=http` 配置与 `GITLAB_HOST`），通过 `glab mr view` 补全流水线与 `detailed_merge_status`；缺失 CLI 或未登录时返回明确提示横幅。\n4. 新增实时刷新与后台主动推送：Companion 后台每 90s 巡检 PR/MR 与待建分支，新增/状态变更时经 `pushnotify` 主动推送（基线扫描防打扰、遵循静默与策略开关）；移动端首页待办区同步增加 45s 周期刷新。\n\nv1.5.61：\n1. 新增 PR / MR 合并提醒与决策后自动流水线：Companion 自动聚合 GitHub（`gh`）与 GitLab（`glab`）PR/MR 状态（可合并/有冲突/CI 失败/待评审）；移动端首页待办区与 `GitSheet`、macOS/Windows 桌面端 `Git / PR` 面板均支持一键「合并并自动处理」（按顺序执行门禁测试 → 合并 → 清理分支与 Worktree → 自动归档关联交付物，门禁失败立即中止）、派 Agent 修复、Diff 预览与 30 分钟静默。\n2. 新增全局 `AGENTS.md` Workflow Studio：提供 4 大最佳实践模块（Agent / Git / 产品设计 / 交互视觉）、3 套预设（全栈/团队/轻量）与自定义规则管理，基于 `<!-- vela:workflow:start/end -->` 标记块无损合并，完整保留手写规则，并支持一键运行 `~/.agents/sync.sh` 同步至多端 Agent。\n3. 升级全格式交付物资产管理：支持文档/HTML 原型/数据/视觉/安装包 5 类资产、噪声过滤、Markdown 标题解析、搜索筛选、星标（核心资产）/WIP/归档生命周期及跨项目可见性，桌面与移动端均支持一键 `@ 引用` 给 Agent 与关联 PR 归档。",
-  "commit": "00b603d8",
-  "updated_at": "2026-12-27 20:25:35 +0800",
+  "version": "1.5.64",
+  "version_code": 133,
+  "release_title": "17Vela v1.5.64",
+  "release_notes": "v1.5.64：\n1. 整合顶部交付物到统一 History（历史）检索中心：移除移动端首页顶栏独立交付物按钮，并将 macOS / Windows 桌面端 Sidecar 收口为 6 个平铺标签（Git · 文件 · 轨迹 · 历史 · 待办 · AGENTS.md），点击原「交付物资产库 / 查看产物」入口直接定位到 History 的「交付物」标签。\n2. History 升级为四标签统一中心（全部 · 会话 · 交付物 · 提示词）：同一搜索框跨类检索历史会话、全格式交付物资产、所有发给 Agent 的提示词以及已完成待办，各标签实时显示中性匹配计数；「全部」视图分组展示摘要，「查看全部」一键钻取。\n3. 新增跨 6 大 Agent 的全量提示词历史检索（GET /api/sessions/prompts）：覆盖 Antigravity、Claude Code、Codex、OpenCode、Pi、OMP，采用有界流式解析、预过滤、LRU 文件缓存与 20s 单飞索引（本机 4000 条冷索引 516ms、热检索 3ms），支持展开全文、一键复制、插入当前 Agent 与直达原会话；无指定目录时交付物自动扫描最多 5 个活跃工作区并支持服务端 ?q= 预截断过滤。\n\nv1.5.63：\n1. 收窄 PR/MR 自动扫描范围并去除第三方噪声：全局自动扫描仅保留「活跃 Agent 终端仓库 + 本人名下 GitHub 仓库 + 公司 GitLab 仓库」，跳过未活跃的第三方开源克隆仓（如上游镜像/参考项目）；活跃中的第三方 GitHub 仓库仅查询自己创建的 PR（`--author @me`）。\n2. 并发查询与免子进程预筛：扫描 `ProjectsDir` 时先直读 `.git/config` 预筛远端归属（避免为上百个克隆仓启动子进程），并改用 8 并发 Worker 池查询，大幅压缩无缓存刷新耗时。\n3. 修复私有 GitLab 未登录返回 `404` 时的提示识别：同主机首次失败后探测 `glab auth status`，准确归类为 `unauthenticated` 并提示 `glab auth login` 登录命令，跳过同主机重复请求。\n\nv1.5.62：\n1. 修复 PR/MR 漏检根因：Companion 自动优先纳入所有活跃 Agent 终端的 `cwd`，并支持扫描 `ProjectsDir` 下 2 层子目录（自动覆盖 `~/Projects/Github/*`、`~/Projects/XDF/*` 等仓库）。\n2. 新增「已推送待建 MR/PR」检测（免 `glab` / 零配置生效）：识别已推到远端且领先默认分支、尚未创建 MR/PR 的分支，在移动端首页待办区、`GitSheet` 及双桌面端 `Git / PR` 面板展示 **`待创建`** 卡片，支持一键调用 `glab`/`gh` 创建或直接打开创建页（失败自动兜底跳转浏览器）。\n3. 补齐 GitLab 完整状态与 CI 检测：自动解析自建 GitLab SSH/HTTP 远端（支持读取 `glab` `api_protocol=http` 配置与 `GITLAB_HOST`），通过 `glab mr view` 补全流水线与 `detailed_merge_status`；缺失 CLI 或未登录时返回明确提示横幅。\n4. 新增实时刷新与后台主动推送：Companion 后台每 90s 巡检 PR/MR 与待建分支，新增/状态变更时经 `pushnotify` 主动推送（基线扫描防打扰、遵循静默与策略开关）；移动端首页待办区同步增加 45s 周期刷新。",
+  "commit": "108046d2",
+  "updated_at": "2026-12-28 01:30:06 +0800",
   "apk": {
-    "filename": "17Vela-1.5.63-b132.apk",
+    "filename": "17Vela-1.5.64-b133.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28513629,
-    "mib": 27.19,
-    "sha256": "276285512bf691eabbe0bb8f3fcc76aba006c15700a9c6ec6e6820b294323404",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/17Vela.apk.bin",
+    "bytes": 28520646,
+    "mib": 27.2,
+    "sha256": "86ff1daf2d85ac64d7e71d03cce15f3b1cc589045f738c7ea10197e74af426e0",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.63",
-    "release_notes": "v1.5.63：\n1. 收窄 PR/MR 自动扫描范围并去除第三方噪声：全局自动扫描仅保留「活跃 Agent 终端仓库 + 本人名下 GitHub 仓库 + 公司 GitLab 仓库」，跳过未活跃的第三方开源克隆仓（如上游镜像/参考项目）；活跃中的第三方 GitHub 仓库仅查询自己创建的 PR（`--author @me`）。\n2. 并发查询与免子进程预筛：扫描 `ProjectsDir` 时先直读 `.git/config` 预筛远端归属（避免为上百个克隆仓启动子进程），并改用 8 并发 Worker 池查询，大幅压缩无缓存刷新耗时。\n3. 修复私有 GitLab 未登录返回 `404` 时的提示识别：同主机首次失败后探测 `glab auth status`，准确归类为 `unauthenticated` 并提示 `glab auth login` 登录命令，跳过同主机重复请求。\n\nv1.5.62：\n1. 修复 PR/MR 漏检根因：Companion 自动优先纳入所有活跃 Agent 终端的 `cwd`，并支持扫描 `ProjectsDir` 下 2 层子目录（自动覆盖 `~/Projects/Github/*`、`~/Projects/XDF/*` 等仓库）。\n2. 新增「已推送待建 MR/PR」检测（免 `glab` / 零配置生效）：识别已推到远端且领先默认分支、尚未创建 MR/PR 的分支，在移动端首页待办区、`GitSheet` 及双桌面端 `Git / PR` 面板展示 **`待创建`** 卡片，支持一键调用 `glab`/`gh` 创建或直接打开创建页（失败自动兜底跳转浏览器）。\n3. 补齐 GitLab 完整状态与 CI 检测：自动解析自建 GitLab SSH/HTTP 远端（支持读取 `glab` `api_protocol=http` 配置与 `GITLAB_HOST`），通过 `glab mr view` 补全流水线与 `detailed_merge_status`；缺失 CLI 或未登录时返回明确提示横幅。\n4. 新增实时刷新与后台主动推送：Companion 后台每 90s 巡检 PR/MR 与待建分支，新增/状态变更时经 `pushnotify` 主动推送（基线扫描防打扰、遵循静默与策略开关）；移动端首页待办区同步增加 45s 周期刷新。\n\nv1.5.61：\n1. 新增 PR / MR 合并提醒与决策后自动流水线：Companion 自动聚合 GitHub（`gh`）与 GitLab（`glab`）PR/MR 状态（可合并/有冲突/CI 失败/待评审）；移动端首页待办区与 `GitSheet`、macOS/Windows 桌面端 `Git / PR` 面板均支持一键「合并并自动处理」（按顺序执行门禁测试 → 合并 → 清理分支与 Worktree → 自动归档关联交付物，门禁失败立即中止）、派 Agent 修复、Diff 预览与 30 分钟静默。\n2. 新增全局 `AGENTS.md` Workflow Studio：提供 4 大最佳实践模块（Agent / Git / 产品设计 / 交互视觉）、3 套预设（全栈/团队/轻量）与自定义规则管理，基于 `<!-- vela:workflow:start/end -->` 标记块无损合并，完整保留手写规则，并支持一键运行 `~/.agents/sync.sh` 同步至多端 Agent。\n3. 升级全格式交付物资产管理：支持文档/HTML 原型/数据/视觉/安装包 5 类资产、噪声过滤、Markdown 标题解析、搜索筛选、星标（核心资产）/WIP/归档生命周期及跨项目可见性，桌面与移动端均支持一键 `@ 引用` 给 Agent 与关联 PR 归档。",
-    "notes": "v1.5.63：\n1. 收窄 PR/MR 自动扫描范围并去除第三方噪声：全局自动扫描仅保留「活跃 Agent 终端仓库 + 本人名下 GitHub 仓库 + 公司 GitLab 仓库」，跳过未活跃的第三方开源克隆仓（如上游镜像/参考项目）；活跃中的第三方 GitHub 仓库仅查询自己创建的 PR（`--author @me`）。\n2. 并发查询与免子进程预筛：扫描 `ProjectsDir` 时先直读 `.git/config` 预筛远端归属（避免为上百个克隆仓启动子进程），并改用 8 并发 Worker 池查询，大幅压缩无缓存刷新耗时。\n3. 修复私有 GitLab 未登录返回 `404` 时的提示识别：同主机首次失败后探测 `glab auth status`，准确归类为 `unauthenticated` 并提示 `glab auth login` 登录命令，跳过同主机重复请求。",
+    "release_title": "17Vela v1.5.64",
+    "release_notes": "v1.5.64：\n1. 整合顶部交付物到统一 History（历史）检索中心：移除移动端首页顶栏独立交付物按钮，并将 macOS / Windows 桌面端 Sidecar 收口为 6 个平铺标签（Git · 文件 · 轨迹 · 历史 · 待办 · AGENTS.md），点击原「交付物资产库 / 查看产物」入口直接定位到 History 的「交付物」标签。\n2. History 升级为四标签统一中心（全部 · 会话 · 交付物 · 提示词）：同一搜索框跨类检索历史会话、全格式交付物资产、所有发给 Agent 的提示词以及已完成待办，各标签实时显示中性匹配计数；「全部」视图分组展示摘要，「查看全部」一键钻取。\n3. 新增跨 6 大 Agent 的全量提示词历史检索（GET /api/sessions/prompts）：覆盖 Antigravity、Claude Code、Codex、OpenCode、Pi、OMP，采用有界流式解析、预过滤、LRU 文件缓存与 20s 单飞索引（本机 4000 条冷索引 516ms、热检索 3ms），支持展开全文、一键复制、插入当前 Agent 与直达原会话；无指定目录时交付物自动扫描最多 5 个活跃工作区并支持服务端 ?q= 预截断过滤。\n\nv1.5.63：\n1. 收窄 PR/MR 自动扫描范围并去除第三方噪声：全局自动扫描仅保留「活跃 Agent 终端仓库 + 本人名下 GitHub 仓库 + 公司 GitLab 仓库」，跳过未活跃的第三方开源克隆仓（如上游镜像/参考项目）；活跃中的第三方 GitHub 仓库仅查询自己创建的 PR（`--author @me`）。\n2. 并发查询与免子进程预筛：扫描 `ProjectsDir` 时先直读 `.git/config` 预筛远端归属（避免为上百个克隆仓启动子进程），并改用 8 并发 Worker 池查询，大幅压缩无缓存刷新耗时。\n3. 修复私有 GitLab 未登录返回 `404` 时的提示识别：同主机首次失败后探测 `glab auth status`，准确归类为 `unauthenticated` 并提示 `glab auth login` 登录命令，跳过同主机重复请求。\n\nv1.5.62：\n1. 修复 PR/MR 漏检根因：Companion 自动优先纳入所有活跃 Agent 终端的 `cwd`，并支持扫描 `ProjectsDir` 下 2 层子目录（自动覆盖 `~/Projects/Github/*`、`~/Projects/XDF/*` 等仓库）。\n2. 新增「已推送待建 MR/PR」检测（免 `glab` / 零配置生效）：识别已推到远端且领先默认分支、尚未创建 MR/PR 的分支，在移动端首页待办区、`GitSheet` 及双桌面端 `Git / PR` 面板展示 **`待创建`** 卡片，支持一键调用 `glab`/`gh` 创建或直接打开创建页（失败自动兜底跳转浏览器）。\n3. 补齐 GitLab 完整状态与 CI 检测：自动解析自建 GitLab SSH/HTTP 远端（支持读取 `glab` `api_protocol=http` 配置与 `GITLAB_HOST`），通过 `glab mr view` 补全流水线与 `detailed_merge_status`；缺失 CLI 或未登录时返回明确提示横幅。\n4. 新增实时刷新与后台主动推送：Companion 后台每 90s 巡检 PR/MR 与待建分支，新增/状态变更时经 `pushnotify` 主动推送（基线扫描防打扰、遵循静默与策略开关）；移动端首页待办区同步增加 45s 周期刷新。",
+    "notes": "v1.5.64：\n1. 整合顶部交付物到统一 History（历史）检索中心：移除移动端首页顶栏独立交付物按钮，并将 macOS / Windows 桌面端 Sidecar 收口为 6 个平铺标签（Git · 文件 · 轨迹 · 历史 · 待办 · AGENTS.md），点击原「交付物资产库 / 查看产物」入口直接定位到 History 的「交付物」标签。\n2. History 升级为四标签统一中心（全部 · 会话 · 交付物 · 提示词）：同一搜索框跨类检索历史会话、全格式交付物资产、所有发给 Agent 的提示词以及已完成待办，各标签实时显示中性匹配计数；「全部」视图分组展示摘要，「查看全部」一键钻取。\n3. 新增跨 6 大 Agent 的全量提示词历史检索（GET /api/sessions/prompts）：覆盖 Antigravity、Claude Code、Codex、OpenCode、Pi、OMP，采用有界流式解析、预过滤、LRU 文件缓存与 20s 单飞索引（本机 4000 条冷索引 516ms、热检索 3ms），支持展开全文、一键复制、插入当前 Agent 与直达原会话；无指定目录时交付物自动扫描最多 5 个活跃工作区并支持服务端 ?q= 预截断过滤。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.63/b132/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.64/b133/part-00.bin",
         "bytes": 8388608,
         "sha256": "5f2efe2897fbe45936320bcaa6e82f9244470720eecc6fe01bdde4b3ee3e33f9"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.63/b132/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.64/b133/part-01.bin",
         "bytes": 8388608,
         "sha256": "4baa6d78ffb89197e0496f4362b8b8c51b8174e8324bb0db542ddb819880384b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.63/b132/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.64/b133/part-02.bin",
         "bytes": 8388608,
-        "sha256": "0873b23755e0085b3eac2b9db215f547cb6b3fb5bc4d1843327efa0de2917fd3"
+        "sha256": "79a0948b6bed115010bad8e4c351761e6e8c16d6c677bd2cbb0592965611f4d2"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.63/b132/part-03.bin",
-        "bytes": 3347805,
-        "sha256": "a419ecda5aa28689031b17b4edad7313d1bc77560b2d514947a4d501db95fa07"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.64/b133/part-03.bin",
+        "bytes": 3354822,
+        "sha256": "121fa0121d0ee689e3c5f74983fb25a61114e9662847821a579bae2bdc0a71cc"
       }
     ]
   },
   "companion": {
-    "version": "1.5.63",
+    "version": "1.5.64",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17vela-windows-amd64.exe"
     ],
     "legacy_assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/Herdr-Mobile.apk.bin",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/Herdr-Mobile.apk.bin",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/Herdr-Mobile.apk.bin",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/herdr-mobile-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/herdr-mobile-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/herdr-mobile-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/herdr-mobile-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/herdr-mobile-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/herdr-mobile-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/herdr-mobile-windows-amd64.exe"
@@ -68,48 +68,48 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.63-b132.apk",
-      "version": "1.5.63",
-      "version_code": 132,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/17Vela.apk.bin",
-      "bytes": 28513629,
-      "sha256": "276285512bf691eabbe0bb8f3fcc76aba006c15700a9c6ec6e6820b294323404"
+      "filename": "17Vela-1.5.64-b133.apk",
+      "version": "1.5.64",
+      "version_code": 133,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/17Vela.apk.bin",
+      "bytes": 28520646,
+      "sha256": "86ff1daf2d85ac64d7e71d03cce15f3b1cc589045f738c7ea10197e74af426e0"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.63",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.63/17Vela-Desktop.dmg",
+      "version": "1.5.64",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 33334439,
-      "sha256": "c758f960ceed0a86471b18fa5e36ba3feead9100dafff480149734b65f6c0352",
+      "bytes": 33512769,
+      "sha256": "a1c0524ed8105b2400900a0333a6ee6ba6caf657d24a808bfb7bc91c1761f625",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.42",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.42/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.42/17Vela-Windows-Setup.exe",
+      "version": "1.5.64",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/download/v1.5.64/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 16862072,
-      "sha256": "399f5b97faa06cbc03bd49d9d190f7aa1e16a1ce7cdd073d9748b6dae0f3fef4",
+      "bytes": 17037592,
+      "sha256": "40e26d6b94284b67c12a981a7799c46dbc2d9fc2743c4a9dd3445104ffae70d2",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.42/b111/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.64/b133/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "4406f7465830dbe13393318e583dc5cd35774095d85b5eff6a2041f13db8ce71"
+          "sha256": "15cd388bfad2d25e95fc2af131b6ccd3171eca26d3b4de7fc74e1d733b1fc51a"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.42/b111/win-part-01.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.64/b133/win-part-01.bin",
           "bytes": 8388608,
-          "sha256": "21e2d515b06c56958cf1ac72b2d5601ae7215baf98877102551cc21fa212431f"
+          "sha256": "f6c00be2cb17da5d589fac49d143774dd44bfff71d367d063cd8f9134dd2114f"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.42/b111/win-part-02.bin",
-          "bytes": 84856,
-          "sha256": "fc452ea39712a04b9b302daf84c736cf6794ee90b3d070d5893c304153a3684f"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/herdr-mobile/releases/v1.5.64/b133/win-part-02.bin",
+          "bytes": 260376,
+          "sha256": "fba373996662720c8342e4fd39537279eeecc81f6786239de253dbd561e219d8"
         }
       ]
     }

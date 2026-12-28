@@ -1,56 +1,56 @@
 {
   "name": "17Vela",
-  "version": "1.5.77",
-  "version_code": 146,
-  "release_title": "17Vela v1.5.77",
-  "release_notes": "v1.5.77：\n1. 移动端所有底部弹窗（新建、待办、历史、菜单、Git、文件/文本/预览、配置、审计、会话信息等）恢复屏幕左右铺满贴底展示：移除此前左右留白与居中悬浮卡片样式，保留 `20px` 顶部圆角、0ms 即时显隐与顶部留白上限；自动适配底部安全区，键盘弹起时紧贴键盘顶部无多余缝隙。\n2. 强化弹窗与确认框的背景覆层与边缘层次：针对 `vela-graphite`、`frost`、`warm-slate`、`midnight` 四套主题分别校准高对比度暗化遮罩（Android 同步覆盖状态栏）、不透明弹窗底色与 `--hair-2` 顶部高光边框，确保弹窗在底层内容之上清晰突出。\n\nv1.5.76：\n1. 全面切换主分发与遥测路径至 `17vela/` 品牌前缀：停用旧址 `xzqttt/herdr-mobile` GitHub Pages 同步与验收；Android、iOS、macOS、Windows、Companion、遥测与发布/清理脚本统一切换至 TOS `17vela/` 主前缀（`17vela/manifest.json`、`17vela/releases/...`、`17vela/telemetry/config.json`）。\n2. 第一阶段零中断兼容：发布脚本过渡期继续双写 TOS `herdr-mobile/manifest.json` 与 `herdr-mobile/releases/` 兼容别名（通过 `VELA_LEGACY_TOS_PREFIX` 控制，待存量设备升级完毕后可一键停写），确保旧客户端无缝升级至 `v1.5.76`。\n\nv1.5.75：\n1. 桌面端（macOS & Windows/Web）系统提醒通知全面对齐移动端内容密度：不再只显示泛化的 `17Vela Done`；macOS 原生通知支持标题（如 `“会话名”已完成` / `“会话名”在等你`）、副标题（`项目 › 分页` 或 `项目 · 引擎`）与正文摘要（审批操作、菜单问题与选项、`status.msg` 或最新回复 Markdown 清洗摘要），支持后续摘要到达时静默原地更新，并支持点击通知直达对应会话；Windows/Web 同步补齐详情正文、Web Notification 回退与当前聚焦会话免打扰。\n2. 统一全端 `Needs You` 待处理决策语言并支持本地分支透明自动合并：移除 `PR/MR`、`创建 MR`、`打开页` 等技术术语，精简为面向结果的 **`合并发版`** / **`帮我修复`** + **`暂不处理`** 两个决策按钮；Companion 自动识别未推送的本地干净分支/Worktree（仅在工作区干净、非冲突时标为可合并发版，冲突时自动回滚并提示「帮我修复」），本地与远端合并流转由 17Vela 在后台透明完成，合并后自动清理临时分支与 Worktree。",
-  "commit": "a0f81a3a",
-  "updated_at": "2026-12-28 22:18:25 +0800",
+  "version": "1.5.78",
+  "version_code": 147,
+  "release_title": "17Vela v1.5.78",
+  "release_notes": "v1.5.78：\n1. 待处理（Needs You）全面升级为「先审阅后合并」与直达提交窗口体验：\n   - 卡片直接展示源→目标分支、增删行数、检查状态（通过/失败/检查中）及右侧 `›` 可点击提示；点击卡片或「查看并合并 / Review & Merge」不再直接盲点合并，而是打开只读详情面板。\n   - 新增「提交窗口 / Session」直达按钮，按 `worktreePath` → 同仓库同分支 → 同仓库活跃会话三级精准匹配，一键跳回对应 Agent 窗口（无活跃会话时回退打开对应项目/Git 视图）。\n2. 全端（Android、iOS、macOS、Windows/Web）新增 PR/MR 与本地分支详情审阅面板（3 个扁平标签：概览 & 提交 · 变更文件 · 代码 Diff）：\n   - Companion 新增只读 `inspect` 接口（同步支持本地分支 `diff`），展示变更说明、提交记录、文件增删统计、可按单文件筛选的彩色 Diff、合并冲突与主目录/Worktree 未提交改动警示。\n   - 安全防误删保护：合并面板「清理临时分支与 Worktree」改为默认关闭（手动勾选启用，存在未提交改动时自动禁用）；Companion 执行清理前强制校验 `git status --porcelain`，不再对含未提交改动的 Worktree 执行 `--force` 强删。\n\nv1.5.77：\n1. 移动端所有底部弹窗（新建、待办、历史、菜单、Git、文件/文本/预览、配置、审计、会话信息等）恢复屏幕左右铺满贴底展示：移除此前左右留白与居中悬浮卡片样式，保留 `20px` 顶部圆角、0ms 即时显隐与顶部留白上限；自动适配底部安全区，键盘弹起时紧贴键盘顶部无多余缝隙。\n2. 强化弹窗与确认框的背景覆层与边缘层次：针对 `vela-graphite`、`frost`、`warm-slate`、`midnight` 四套主题分别校准高对比度暗化遮罩（Android 同步覆盖状态栏）、不透明弹窗底色与 `--hair-2` 顶部高光边框，确保弹窗在底层内容之上清晰突出。\n\nv1.5.76：\n1. 全面切换主分发与遥测路径至 `17vela/` 品牌前缀：停用旧址 `xzqttt/herdr-mobile` GitHub Pages 同步与验收；Android、iOS、macOS、Windows、Companion、遥测与发布/清理脚本统一切换至 TOS `17vela/` 主前缀（`17vela/manifest.json`、`17vela/releases/...`、`17vela/telemetry/config.json`）。\n2. 第一阶段零中断兼容：发布脚本过渡期继续双写 TOS `herdr-mobile/manifest.json` 与 `herdr-mobile/releases/` 兼容别名（通过 `VELA_LEGACY_TOS_PREFIX` 控制，待存量设备升级完毕后可一键停写），确保旧客户端无缝升级至 `v1.5.76`。",
+  "commit": "66bea3e8",
+  "updated_at": "2026-12-29 05:49:36 +0800",
   "apk": {
-    "filename": "17Vela-1.5.77-b146.apk",
+    "filename": "17Vela-1.5.78-b147.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28524260,
-    "mib": 27.2,
-    "sha256": "bf2eed1fd88a0b782b7dd06c2001357427aa61cc020bb03249567d09ab155677",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/17Vela.apk.bin",
+    "bytes": 28533772,
+    "mib": 27.21,
+    "sha256": "592c804c2ae80039d508cefd308a3865ab714846a640392708bf292a580906a3",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.77",
-    "release_notes": "v1.5.77：\n1. 移动端所有底部弹窗（新建、待办、历史、菜单、Git、文件/文本/预览、配置、审计、会话信息等）恢复屏幕左右铺满贴底展示：移除此前左右留白与居中悬浮卡片样式，保留 `20px` 顶部圆角、0ms 即时显隐与顶部留白上限；自动适配底部安全区，键盘弹起时紧贴键盘顶部无多余缝隙。\n2. 强化弹窗与确认框的背景覆层与边缘层次：针对 `vela-graphite`、`frost`、`warm-slate`、`midnight` 四套主题分别校准高对比度暗化遮罩（Android 同步覆盖状态栏）、不透明弹窗底色与 `--hair-2` 顶部高光边框，确保弹窗在底层内容之上清晰突出。\n\nv1.5.76：\n1. 全面切换主分发与遥测路径至 `17vela/` 品牌前缀：停用旧址 `xzqttt/herdr-mobile` GitHub Pages 同步与验收；Android、iOS、macOS、Windows、Companion、遥测与发布/清理脚本统一切换至 TOS `17vela/` 主前缀（`17vela/manifest.json`、`17vela/releases/...`、`17vela/telemetry/config.json`）。\n2. 第一阶段零中断兼容：发布脚本过渡期继续双写 TOS `herdr-mobile/manifest.json` 与 `herdr-mobile/releases/` 兼容别名（通过 `VELA_LEGACY_TOS_PREFIX` 控制，待存量设备升级完毕后可一键停写），确保旧客户端无缝升级至 `v1.5.76`。\n\nv1.5.75：\n1. 桌面端（macOS & Windows/Web）系统提醒通知全面对齐移动端内容密度：不再只显示泛化的 `17Vela Done`；macOS 原生通知支持标题（如 `“会话名”已完成` / `“会话名”在等你`）、副标题（`项目 › 分页` 或 `项目 · 引擎`）与正文摘要（审批操作、菜单问题与选项、`status.msg` 或最新回复 Markdown 清洗摘要），支持后续摘要到达时静默原地更新，并支持点击通知直达对应会话；Windows/Web 同步补齐详情正文、Web Notification 回退与当前聚焦会话免打扰。\n2. 统一全端 `Needs You` 待处理决策语言并支持本地分支透明自动合并：移除 `PR/MR`、`创建 MR`、`打开页` 等技术术语，精简为面向结果的 **`合并发版`** / **`帮我修复`** + **`暂不处理`** 两个决策按钮；Companion 自动识别未推送的本地干净分支/Worktree（仅在工作区干净、非冲突时标为可合并发版，冲突时自动回滚并提示「帮我修复」），本地与远端合并流转由 17Vela 在后台透明完成，合并后自动清理临时分支与 Worktree。",
-    "notes": "v1.5.77：\n1. 移动端所有底部弹窗（新建、待办、历史、菜单、Git、文件/文本/预览、配置、审计、会话信息等）恢复屏幕左右铺满贴底展示：移除此前左右留白与居中悬浮卡片样式，保留 `20px` 顶部圆角、0ms 即时显隐与顶部留白上限；自动适配底部安全区，键盘弹起时紧贴键盘顶部无多余缝隙。\n2. 强化弹窗与确认框的背景覆层与边缘层次：针对 `vela-graphite`、`frost`、`warm-slate`、`midnight` 四套主题分别校准高对比度暗化遮罩（Android 同步覆盖状态栏）、不透明弹窗底色与 `--hair-2` 顶部高光边框，确保弹窗在底层内容之上清晰突出。",
+    "release_title": "17Vela v1.5.78",
+    "release_notes": "v1.5.78：\n1. 待处理（Needs You）全面升级为「先审阅后合并」与直达提交窗口体验：\n   - 卡片直接展示源→目标分支、增删行数、检查状态（通过/失败/检查中）及右侧 `›` 可点击提示；点击卡片或「查看并合并 / Review & Merge」不再直接盲点合并，而是打开只读详情面板。\n   - 新增「提交窗口 / Session」直达按钮，按 `worktreePath` → 同仓库同分支 → 同仓库活跃会话三级精准匹配，一键跳回对应 Agent 窗口（无活跃会话时回退打开对应项目/Git 视图）。\n2. 全端（Android、iOS、macOS、Windows/Web）新增 PR/MR 与本地分支详情审阅面板（3 个扁平标签：概览 & 提交 · 变更文件 · 代码 Diff）：\n   - Companion 新增只读 `inspect` 接口（同步支持本地分支 `diff`），展示变更说明、提交记录、文件增删统计、可按单文件筛选的彩色 Diff、合并冲突与主目录/Worktree 未提交改动警示。\n   - 安全防误删保护：合并面板「清理临时分支与 Worktree」改为默认关闭（手动勾选启用，存在未提交改动时自动禁用）；Companion 执行清理前强制校验 `git status --porcelain`，不再对含未提交改动的 Worktree 执行 `--force` 强删。\n\nv1.5.77：\n1. 移动端所有底部弹窗（新建、待办、历史、菜单、Git、文件/文本/预览、配置、审计、会话信息等）恢复屏幕左右铺满贴底展示：移除此前左右留白与居中悬浮卡片样式，保留 `20px` 顶部圆角、0ms 即时显隐与顶部留白上限；自动适配底部安全区，键盘弹起时紧贴键盘顶部无多余缝隙。\n2. 强化弹窗与确认框的背景覆层与边缘层次：针对 `vela-graphite`、`frost`、`warm-slate`、`midnight` 四套主题分别校准高对比度暗化遮罩（Android 同步覆盖状态栏）、不透明弹窗底色与 `--hair-2` 顶部高光边框，确保弹窗在底层内容之上清晰突出。\n\nv1.5.76：\n1. 全面切换主分发与遥测路径至 `17vela/` 品牌前缀：停用旧址 `xzqttt/herdr-mobile` GitHub Pages 同步与验收；Android、iOS、macOS、Windows、Companion、遥测与发布/清理脚本统一切换至 TOS `17vela/` 主前缀（`17vela/manifest.json`、`17vela/releases/...`、`17vela/telemetry/config.json`）。\n2. 第一阶段零中断兼容：发布脚本过渡期继续双写 TOS `herdr-mobile/manifest.json` 与 `herdr-mobile/releases/` 兼容别名（通过 `VELA_LEGACY_TOS_PREFIX` 控制，待存量设备升级完毕后可一键停写），确保旧客户端无缝升级至 `v1.5.76`。",
+    "notes": "v1.5.78：\n1. 待处理（Needs You）全面升级为「先审阅后合并」与直达提交窗口体验：\n   - 卡片直接展示源→目标分支、增删行数、检查状态（通过/失败/检查中）及右侧 `›` 可点击提示；点击卡片或「查看并合并 / Review & Merge」不再直接盲点合并，而是打开只读详情面板。\n   - 新增「提交窗口 / Session」直达按钮，按 `worktreePath` → 同仓库同分支 → 同仓库活跃会话三级精准匹配，一键跳回对应 Agent 窗口（无活跃会话时回退打开对应项目/Git 视图）。\n2. 全端（Android、iOS、macOS、Windows/Web）新增 PR/MR 与本地分支详情审阅面板（3 个扁平标签：概览 & 提交 · 变更文件 · 代码 Diff）：\n   - Companion 新增只读 `inspect` 接口（同步支持本地分支 `diff`），展示变更说明、提交记录、文件增删统计、可按单文件筛选的彩色 Diff、合并冲突与主目录/Worktree 未提交改动警示。\n   - 安全防误删保护：合并面板「清理临时分支与 Worktree」改为默认关闭（手动勾选启用，存在未提交改动时自动禁用）；Companion 执行清理前强制校验 `git status --porcelain`，不再对含未提交改动的 Worktree 执行 `-…",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.77/b146/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.78/b147/part-00.bin",
         "bytes": 8388608,
         "sha256": "27da211cbb637304c9851d56888e4782b844e125ecbd26846f0edfc96afad54f"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.77/b146/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.78/b147/part-01.bin",
         "bytes": 8388608,
         "sha256": "ca047eee51e5b8fd4d8926a4b0f0d6b14856ebea2b939e3490f2ebdf8eae20d5"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.77/b146/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.78/b147/part-02.bin",
         "bytes": 8388608,
-        "sha256": "39e26cc03610da330098b009ef2731a5285d0a26b15ead431159ae8fe258bbfe"
+        "sha256": "1bea118f3bad84316e0e97e47aa5951b6e750283b9589ea173bbf386e43dd382"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.77/b146/part-03.bin",
-        "bytes": 3358436,
-        "sha256": "c5089c98aabd5284f42bf0d1f9d282da425167565df52e8fd8f4c433f121f904"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.78/b147/part-03.bin",
+        "bytes": 3367948,
+        "sha256": "541f057452e450cc1a2c1b184cdf10a6a647bf1482c62332811c44a344a73800"
       }
     ]
   },
   "companion": {
-    "version": "1.5.77",
+    "version": "1.5.78",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-windows-amd64.exe"
@@ -59,48 +59,48 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.77-b146.apk",
-      "version": "1.5.77",
-      "version_code": 146,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/17Vela.apk.bin",
-      "bytes": 28524260,
-      "sha256": "bf2eed1fd88a0b782b7dd06c2001357427aa61cc020bb03249567d09ab155677"
+      "filename": "17Vela-1.5.78-b147.apk",
+      "version": "1.5.78",
+      "version_code": 147,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/17Vela.apk.bin",
+      "bytes": 28533772,
+      "sha256": "592c804c2ae80039d508cefd308a3865ab714846a640392708bf292a580906a3"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.77",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/17Vela-Desktop.dmg",
+      "version": "1.5.78",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 33980306,
-      "sha256": "00a81f3cc9103e3807e505724de18a069f0f2a896f0f585eb518c9162f609557",
+      "bytes": 34096270,
+      "sha256": "9816582e07239ff0a22141b5baede73fbd24c448930aea0f35f35ff82081221c",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.77",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.77/17Vela-Windows-Setup.exe",
+      "version": "1.5.78",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.78/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 17104288,
-      "sha256": "452218f263084e3a9d80c7448c8143b5680345eb73e3f6402eab0299703bee59",
+      "bytes": 17114824,
+      "sha256": "1d743d8ab6dc5495c2b5a36c1015171b7e1b9f0700a6f32983215624d6c86280",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.77/b146/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.78/b147/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "5eb3a7fd9b93d6a4113274c1c54f66153a2241e0dcab1dff12a60d4a0bf7fc86"
+          "sha256": "aaa9c6bed37da4bd3b533874a7457820dd98bd508a5ef403ea6f9e625109aab2"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.77/b146/win-part-01.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.78/b147/win-part-01.bin",
           "bytes": 8388608,
-          "sha256": "803041b7a33ba4586f70571e02679c14bd194f0b8906e9016b760ccb898d6d4e"
+          "sha256": "bdc55fcac422313bb3ca0fdb7f74010d3ef8267db8223f4433a2fc430fd978b0"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.77/b146/win-part-02.bin",
-          "bytes": 327072,
-          "sha256": "f6a5917aa71f5ea7cbb4bddb9a13d67fcaffc2e24c60d49710cdddf3240166bc"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.78/b147/win-part-02.bin",
+          "bytes": 337608,
+          "sha256": "f45d882b2dab645146e9bd60189f0ef307cbeae5b98f85736ba7a6d57856c6f6"
         }
       ]
     }

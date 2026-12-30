@@ -1,56 +1,56 @@
 {
   "name": "17Vela",
-  "version": "1.5.93",
-  "version_code": 162,
-  "release_title": "17Vela v1.5.93",
-  "release_notes": "v1.5.93：\n1. 修复桌面端置顶（Pin）不生效与跨端不同步问题（macOS + Windows / Web + SDK）：\n   - macOS 修复 `HcProtocol.terminalLabel` 将 `nil` 编码为 JSON `null` 导致取消/删除标签失败的问题，统一编码为空字符串 `\"\"`。\n   - macOS 与 SDK 统一使用规范标签 `herdr.pinned`（兼容读取旧 `vela.pin` 并在操作时自动迁移清理），取消置顶同步清除 `herdr-mobile.pin-order`，新增乐观更新、失败回滚与错误提示。\n   - macOS `DesktopStore.handleEvent` 补齐 `labels` 事件处理，实现桌面端与移动端双向实时同步置顶状态与排序。\n2. 补齐桌面端 Agent 列表置顶分区与右键菜单操作（macOS + Windows / Web）：\n   - macOS 与 Windows / Web 侧边栏新增可折叠「已置顶」置顶卡片（按移动端 `herdr-mobile.pin-order` 对齐排序并展示所属项目/分支，避免重复展示）。\n   - 单选与多选 Agent 右键菜单新增「置顶 / 取消置顶」（批量置顶/取消置顶）操作；终端标题栏在置顶状态下显示可点击 `pin` 标识。\n\nv1.5.92：\n1. 桌面端新增实时云端 GPU（Colab CU）资源余额与实例监控（macOS + Windows / Web）：\n   - 顶栏资源区新增 `GPU` 额度胶囊（实时显示剩余 CU 余额、活跃绿点、低余额/孤儿卡琥珀红黄告警与悬停摘要）。\n   - 资源弹层补齐 Colab 完整详情（支持点击复制 CU 余额与 Endpoint、消耗速率、预计续航、缓存标记、实例硬件/显存/归属/TTL、排队任务、巡检与一键回收孤儿卡），并在宿主机资源弹层与 `Host -> System` 提供快捷入口。\n   - `Insights` 统计页新增资源余额与云端 GPU 明细（同步修复 Windows / Web 桌面端此前读取旧字段名导致 CU 余额空白的问题）。\n2. 同步包含 v1.5.91 跨端输入框附件取消（`x`）同步修复（覆盖 LAN 与 Noise E2E Relay）。\n\nv1.5.91：\n1. 修复跨端输入框附件取消（点击 `x`）不同步与误复活问题（Companion + SDK + macOS / Windows / 移动端）：\n   - 放开已配对认证连接的草稿与附件同步（覆盖 LAN 与 Noise E2E Relay），修复 TailPocket 切换至中继链路后一端删除附件另一端收不到推送的问题；中继下自动采用更克制的输入防抖（800ms），附件增删与清空仍即时同步。\n   - 三端快照对账不再跳过空内容本地脏删除（移动端 `clearComposerDraft` 同步写入清空时间戳），防止重连/切回前台时旧服务端附件覆盖刚取消的删除操作。\n   - 全端按终端串行化 `POST /api/drafts` 推送并携带显式 `attachments: []` 与本地编辑代次（`draftLocalGen`），彻底消除快速增删竞态与旧回执误清脏标记问题；macOS 远端仅变更附件时同样触发 UI 实时刷新。",
-  "commit": "eee3d109",
-  "updated_at": "2026-12-30 18:37:57 +0800",
+  "version": "1.5.94",
+  "version_code": 163,
+  "release_title": "17Vela v1.5.94",
+  "release_notes": "v1.5.94：\n1. 修复桌面端左上角左侧栏开合按钮启动默认呈“蓝色焦点环 + 绿色选中框”问题（macOS + Windows / Web）：\n   - macOS 为 `TitlebarView`、`ActivityRailView` 及标题栏图标按钮启用 `.focusEffectDisabled()`，并在 `WindowController` 初始化与窗口重新获焦时清理非输入/非终端控件上的系统焦点环（不干扰弹窗或终端输入）。\n   - macOS 与 Windows / Web 左侧栏开合按钮改为平静中性样式（静息透明无选中框/无强调色抢焦，仅悬停反馈并区分展开/收起图标明度与动态提示文案「收起/展开左侧栏」）。\n   - 统一 macOS（顶栏按钮 / 左侧导航 / `⌘B` / 命令面板）与 Windows（顶栏按钮 / `Ctrl+Shift+B` / `⌘B`）切换逻辑：在历史弹窗、总览、专注模式或其他 Hub 下触发时统一返回主工作区并展开左侧栏。\n\nv1.5.93：\n1. 修复桌面端置顶（Pin）不生效与跨端不同步问题（macOS + Windows / Web + SDK）：\n   - macOS 修复 `HcProtocol.terminalLabel` 将 `nil` 编码为 JSON `null` 导致取消/删除标签失败的问题，统一编码为空字符串 `\"\"`。\n   - macOS 与 SDK 统一使用规范标签 `herdr.pinned`（兼容读取旧 `vela.pin` 并在操作时自动迁移清理），取消置顶同步清除 `herdr-mobile.pin-order`，新增乐观更新、失败回滚与错误提示。\n   - macOS `DesktopStore.handleEvent` 补齐 `labels` 事件处理，实现桌面端与移动端双向实时同步置顶状态与排序。\n2. 补齐桌面端 Agent 列表置顶分区与右键菜单操作（macOS + Windows / Web）：\n   - macOS 与 Windows / Web 侧边栏新增可折叠「已置顶」置顶卡片（按移动端 `herdr-mobile.pin-order` 对齐排序并展示所属项目/分支，避免重复展示）。\n   - 单选与多选 Agent 右键菜单新增「置顶 / 取消置顶」（批量置顶/取消置顶）操作；终端标题栏在置顶状态下显示可点击 `pin` 标识。\n\nv1.5.92：\n1. 桌面端新增实时云端 GPU（Colab CU）资源余额与实例监控（macOS + Windows / Web）：\n   - 顶栏资源区新增 `GPU` 额度胶囊（实时显示剩余 CU 余额、活跃绿点、低余额/孤儿卡琥珀红黄告警与悬停摘要）。\n   - 资源弹层补齐 Colab 完整详情（支持点击复制 CU 余额与 Endpoint、消耗速率、预计续航、缓存标记、实例硬件/显存/归属/TTL、排队任务、巡检与一键回收孤儿卡），并在宿主机资源弹层与 `Host -> System` 提供快捷入口。\n   - `Insights` 统计页新增资源余额与云端 GPU 明细（同步修复 Windows / Web 桌面端此前读取旧字段名导致 CU 余额空白的问题）。\n2. 同步包含 v1.5.91 跨端输入框附件取消（`x`）同步修复（覆盖 LAN 与 Noise E2E Relay）。",
+  "commit": "9ad587e6",
+  "updated_at": "2026-12-30 18:50:35 +0800",
   "apk": {
-    "filename": "17Vela-1.5.93-b162.apk",
+    "filename": "17Vela-1.5.94-b163.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28531161,
+    "bytes": 28531155,
     "mib": 27.21,
-    "sha256": "1ff97d7192e58aef8eeec70dcda92db01d4b39c343571b67bcc819d251f8a9da",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.93/17Vela.apk.bin",
+    "sha256": "d33d0e567e8cbc779a174d14cad8cae45095d252046462b7799ab33733cbb2b8",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.94/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.93",
-    "release_notes": "v1.5.93：\n1. 修复桌面端置顶（Pin）不生效与跨端不同步问题（macOS + Windows / Web + SDK）：\n   - macOS 修复 `HcProtocol.terminalLabel` 将 `nil` 编码为 JSON `null` 导致取消/删除标签失败的问题，统一编码为空字符串 `\"\"`。\n   - macOS 与 SDK 统一使用规范标签 `herdr.pinned`（兼容读取旧 `vela.pin` 并在操作时自动迁移清理），取消置顶同步清除 `herdr-mobile.pin-order`，新增乐观更新、失败回滚与错误提示。\n   - macOS `DesktopStore.handleEvent` 补齐 `labels` 事件处理，实现桌面端与移动端双向实时同步置顶状态与排序。\n2. 补齐桌面端 Agent 列表置顶分区与右键菜单操作（macOS + Windows / Web）：\n   - macOS 与 Windows / Web 侧边栏新增可折叠「已置顶」置顶卡片（按移动端 `herdr-mobile.pin-order` 对齐排序并展示所属项目/分支，避免重复展示）。\n   - 单选与多选 Agent 右键菜单新增「置顶 / 取消置顶」（批量置顶/取消置顶）操作；终端标题栏在置顶状态下显示可点击 `pin` 标识。\n\nv1.5.92：\n1. 桌面端新增实时云端 GPU（Colab CU）资源余额与实例监控（macOS + Windows / Web）：\n   - 顶栏资源区新增 `GPU` 额度胶囊（实时显示剩余 CU 余额、活跃绿点、低余额/孤儿卡琥珀红黄告警与悬停摘要）。\n   - 资源弹层补齐 Colab 完整详情（支持点击复制 CU 余额与 Endpoint、消耗速率、预计续航、缓存标记、实例硬件/显存/归属/TTL、排队任务、巡检与一键回收孤儿卡），并在宿主机资源弹层与 `Host -> System` 提供快捷入口。\n   - `Insights` 统计页新增资源余额与云端 GPU 明细（同步修复 Windows / Web 桌面端此前读取旧字段名导致 CU 余额空白的问题）。\n2. 同步包含 v1.5.91 跨端输入框附件取消（`x`）同步修复（覆盖 LAN 与 Noise E2E Relay）。\n\nv1.5.91：\n1. 修复跨端输入框附件取消（点击 `x`）不同步与误复活问题（Companion + SDK + macOS / Windows / 移动端）：\n   - 放开已配对认证连接的草稿与附件同步（覆盖 LAN 与 Noise E2E Relay），修复 TailPocket 切换至中继链路后一端删除附件另一端收不到推送的问题；中继下自动采用更克制的输入防抖（800ms），附件增删与清空仍即时同步。\n   - 三端快照对账不再跳过空内容本地脏删除（移动端 `clearComposerDraft` 同步写入清空时间戳），防止重连/切回前台时旧服务端附件覆盖刚取消的删除操作。\n   - 全端按终端串行化 `POST /api/drafts` 推送并携带显式 `attachments: []` 与本地编辑代次（`draftLocalGen`），彻底消除快速增删竞态与旧回执误清脏标记问题；macOS 远端仅变更附件时同样触发 UI 实时刷新。",
-    "notes": "v1.5.93：\n1. 修复桌面端置顶（Pin）不生效与跨端不同步问题（macOS + Windows / Web + SDK）：\n   - macOS 修复 `HcProtocol.terminalLabel` 将 `nil` 编码为 JSON `null` 导致取消/删除标签失败的问题，统一编码为空字符串 `\"\"`。\n   - macOS 与 SDK 统一使用规范标签 `herdr.pinned`（兼容读取旧 `vela.pin` 并在操作时自动迁移清理），取消置顶同步清除 `herdr-mobile.pin-order`，新增乐观更新、失败回滚与错误提示。\n   - macOS `DesktopStore.handleEvent` 补齐 `labels` 事件处理，实现桌面端与移动端双向实时同步置顶状态与排序。\n2. 补齐桌面端 Agent 列表置顶分区与右键菜单操作（macOS + Windows / Web）：\n   - macOS 与 Windows / Web 侧边栏新增可折叠「已置顶」置顶卡片（按移动端 `herdr-mobile.pin-order` 对齐排序并展示所属项目/分支，避免重复展示）。\n   - 单选与多选 Agent 右键菜单新增「置顶 / 取消置顶」（批量置顶/取消置顶）操作；终端标题栏在置顶状态下显示可点击 `pin` 标识。",
+    "release_title": "17Vela v1.5.94",
+    "release_notes": "v1.5.94：\n1. 修复桌面端左上角左侧栏开合按钮启动默认呈“蓝色焦点环 + 绿色选中框”问题（macOS + Windows / Web）：\n   - macOS 为 `TitlebarView`、`ActivityRailView` 及标题栏图标按钮启用 `.focusEffectDisabled()`，并在 `WindowController` 初始化与窗口重新获焦时清理非输入/非终端控件上的系统焦点环（不干扰弹窗或终端输入）。\n   - macOS 与 Windows / Web 左侧栏开合按钮改为平静中性样式（静息透明无选中框/无强调色抢焦，仅悬停反馈并区分展开/收起图标明度与动态提示文案「收起/展开左侧栏」）。\n   - 统一 macOS（顶栏按钮 / 左侧导航 / `⌘B` / 命令面板）与 Windows（顶栏按钮 / `Ctrl+Shift+B` / `⌘B`）切换逻辑：在历史弹窗、总览、专注模式或其他 Hub 下触发时统一返回主工作区并展开左侧栏。\n\nv1.5.93：\n1. 修复桌面端置顶（Pin）不生效与跨端不同步问题（macOS + Windows / Web + SDK）：\n   - macOS 修复 `HcProtocol.terminalLabel` 将 `nil` 编码为 JSON `null` 导致取消/删除标签失败的问题，统一编码为空字符串 `\"\"`。\n   - macOS 与 SDK 统一使用规范标签 `herdr.pinned`（兼容读取旧 `vela.pin` 并在操作时自动迁移清理），取消置顶同步清除 `herdr-mobile.pin-order`，新增乐观更新、失败回滚与错误提示。\n   - macOS `DesktopStore.handleEvent` 补齐 `labels` 事件处理，实现桌面端与移动端双向实时同步置顶状态与排序。\n2. 补齐桌面端 Agent 列表置顶分区与右键菜单操作（macOS + Windows / Web）：\n   - macOS 与 Windows / Web 侧边栏新增可折叠「已置顶」置顶卡片（按移动端 `herdr-mobile.pin-order` 对齐排序并展示所属项目/分支，避免重复展示）。\n   - 单选与多选 Agent 右键菜单新增「置顶 / 取消置顶」（批量置顶/取消置顶）操作；终端标题栏在置顶状态下显示可点击 `pin` 标识。\n\nv1.5.92：\n1. 桌面端新增实时云端 GPU（Colab CU）资源余额与实例监控（macOS + Windows / Web）：\n   - 顶栏资源区新增 `GPU` 额度胶囊（实时显示剩余 CU 余额、活跃绿点、低余额/孤儿卡琥珀红黄告警与悬停摘要）。\n   - 资源弹层补齐 Colab 完整详情（支持点击复制 CU 余额与 Endpoint、消耗速率、预计续航、缓存标记、实例硬件/显存/归属/TTL、排队任务、巡检与一键回收孤儿卡），并在宿主机资源弹层与 `Host -> System` 提供快捷入口。\n   - `Insights` 统计页新增资源余额与云端 GPU 明细（同步修复 Windows / Web 桌面端此前读取旧字段名导致 CU 余额空白的问题）。\n2. 同步包含 v1.5.91 跨端输入框附件取消（`x`）同步修复（覆盖 LAN 与 Noise E2E Relay）。",
+    "notes": "v1.5.94：\n1. 修复桌面端左上角左侧栏开合按钮启动默认呈“蓝色焦点环 + 绿色选中框”问题（macOS + Windows / Web）：\n   - macOS 为 `TitlebarView`、`ActivityRailView` 及标题栏图标按钮启用 `.focusEffectDisabled()`，并在 `WindowController` 初始化与窗口重新获焦时清理非输入/非终端控件上的系统焦点环（不干扰弹窗或终端输入）。\n   - macOS 与 Windows / Web 左侧栏开合按钮改为平静中性样式（静息透明无选中框/无强调色抢焦，仅悬停反馈并区分展开/收起图标明度与动态提示文案「收起/展开左侧栏」）。\n   - 统一 macOS（顶栏按钮 / 左侧导航 / `⌘B` / 命令面板）与 Windows（顶栏按钮 / `Ctrl+Shift+B` / `⌘B`）切换逻辑：在历史弹窗、总览、专注模式或其他 Hub 下触发时统一返回主工作区并展开左侧栏。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.93/b162/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.94/b163/part-00.bin",
         "bytes": 8388608,
         "sha256": "27da211cbb637304c9851d56888e4782b844e125ecbd26846f0edfc96afad54f"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.93/b162/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.94/b163/part-01.bin",
         "bytes": 8388608,
         "sha256": "ca047eee51e5b8fd4d8926a4b0f0d6b14856ebea2b939e3490f2ebdf8eae20d5"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.93/b162/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.94/b163/part-02.bin",
         "bytes": 8388608,
-        "sha256": "ed935b41c57ae2db45fd5649b57a61e637cb754218a9fecfedcd6b7aecc3b7df"
+        "sha256": "6d32e68a3a9e11a9967cf5cb40e2d0911907d0c4ffe12ed19ca657760a5ec82b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.93/b162/part-03.bin",
-        "bytes": 3365337,
-        "sha256": "d6184156439eb05b51550f7f7c917799cc31ea5ee01d27f8adcec4e957f8a23b"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.94/b163/part-03.bin",
+        "bytes": 3365331,
+        "sha256": "c42e498608fdc964733f00ba54427002c41e66144913a9133b5929c9ed54f2c8"
       }
     ]
   },
   "companion": {
-    "version": "1.5.93",
+    "version": "1.5.94",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.93/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.93/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.94/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.94/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.93/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.93/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.93/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.94/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.94/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.94/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-windows-amd64.exe"
@@ -59,13 +59,13 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.93-b162.apk",
-      "version": "1.5.93",
-      "version_code": 162,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.93/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.93/17Vela.apk.bin",
-      "bytes": 28531161,
-      "sha256": "1ff97d7192e58aef8eeec70dcda92db01d4b39c343571b67bcc819d251f8a9da"
+      "filename": "17Vela-1.5.94-b163.apk",
+      "version": "1.5.94",
+      "version_code": 163,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.94/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.94/17Vela.apk.bin",
+      "bytes": 28531155,
+      "sha256": "d33d0e567e8cbc779a174d14cad8cae45095d252046462b7799ab33733cbb2b8"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",

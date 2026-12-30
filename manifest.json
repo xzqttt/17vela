@@ -1,56 +1,56 @@
 {
   "name": "17Vela",
-  "version": "1.5.98",
-  "version_code": 167,
-  "release_title": "17Vela v1.5.98",
-  "release_notes": "v1.5.98：\n1. 全端（macOS 原生 + Windows/Web + Android + iOS）逐页对齐 Dory Clean Architecture 原型与视觉规范，`check-design-guard.py --audit` 达成 235 个 UI 文件 0 条遗留债务：\n   - **共享设计令牌与基础原语**：升级并修复三端 `--card` / `--secondary` 色阶分离（`#18181C` vs `#24242B`）；清除 macOS Nord 蓝灰行高亮与 Windows 蓝灰光晕/重阴影；新增 macOS `DoryPrimitives.swift` 与 `SidecarEdgeRailView`、Windows/Web `.d-*` 通用类与 `SidecarEdgeRail`；移动端 `Sheet` 默认内置 grabber 与安全区留白，修复 `ring` 语义漏绑与 `alert-banner` 阻塞配色。\n   - **PC Windows / Web 全量 38 视图对齐**：`QuickShellFloat` 修复未定义 `--background` 与浅色主题可读性；`TerminalPane` 去除重复底部状态栏与彩色引擎块、升级居中浮动 `780px` 输入框 + 28px 圆形发送按钮、重写 Dory New Work 空态、顶栏增加 `Approve`/`Handoff` 快捷按钮；`Sidebar`/`Titlebar`/`ActivityRail`/`StatusBar` 去除冗余页脚与套框；`Sidecar` 拍平卡片并补齐 Git 快捷操作与 `AGENTS.md` 12 KB 体积预算条；`Overview` 清除彩虹头像与 `Idle` 徽章；`Insights` 升级为 `Overview | Rhythm | Records` 三下划线子 Tab + `All` + `Wrapped` 弹窗；`MacDeck` 升级为 `196px` 左侧 8 视图导航（含可搜索进程表、磁盘热点、诊断日志）；统一全部 13 个弹窗遮罩至 `--backdrop-dim`，清理 `WelcomeWizard` 死代码与 `GlobalAgentsMd` indigo 色。\n   - **PC macOS 原生全量 38 视图对齐**：清零 `Overview`/`Insights`/`FilesPreview`/`TerminalPane`/`History`/`NewAgent`/`WelcomeWizard`/`ResourcePopover`/`ClipboardConfirm`/`Screenshot` 全部硬编码色、彩虹项目头像与彩色引擎块；移除 `CommandPalette` `· Idle` 文案；`MacDeckView` 升级为 `196pt` 左侧 8 视图导航；`InsightsView` 拆分 `Overview · Rhythm · Records` + `All` + `Wrapped` 弹窗；`AgentsMdTab` 新增 12 KB 体积预算条；`GitDiffTab` 迁移 `DoryButtonStyle`；统一 9 个弹窗遮罩至 `th.backdropDim`；归阶 35 个 SwiftUI 视图全部奇数圆角与小数点字号。\n   - **移动端 Android / iOS 全量对齐**：彻底移除全部 `HexCard`（86+ 处）与 `SpaceBadge` 并迁为 hairline 分割线；重写 `WrappedPosterSheet`（清除 32 处旧蓝黑硬编码色）；统一 `agent-config`/`agents-md`/`audit`/`todos`/`git`/`port-preview` 等 Sheet 的 `bg-popover` 抬升层；修复 `ResourceDock` 读取不存在字段导致的 `undefined Active` 问题；修复 `permissions-guide-sheet` `NightVeil` 渲染异常、`field-card` 多重实心 Mint 按钮、`space.tsx` `#22a99a`、`panes.tsx` `11.8px`、`pane-bar.tsx` `16.5px`、`run-tab` 底部大空白、`radar-panel` 主题绑定与 `snap-markup` 浅色色环。\n   - **Android 真机级模拟器验收**：修复原窗口/WebView 底色、顶栏极简对齐、微声状态条右对齐、筛选条双文本、NeedsYou 纵向堆叠等体验细节（`Pixel_3a_API_34` 复测确认）。\n\nv1.5.97：\n1. 移动端全面追齐 Dory 极简原型（P0 + P1 + P2 全量落地），并同步升级四端默认暗色色板至零色偏中性炭黑：\n   - 四端默认暗色（`vela-graphite`）升级为 Dory 零色偏中性炭黑（画布 `#111114` / 壳层 `#0E0E11` / 表面 `#18181C` / 细线 `#26262C`），完整保留 17Vela Mint（`#14C998`）及其余三套主题。\n   - 移动端首页（Agents Home）全面对齐原型结构：48px 无框顶栏 + 34px 微声状态条（左显运行/待审实时计数，右显精简配额/GPU/CPU，微深 `#0E0E11` 壳层底色）+ 36px 下划线筛选条吸顶固定；移除多余的「置顶 / 空间」Section 标题栏与双行 Worktree 按钮栏；`NeedsYo…",
-  "commit": "f270349e",
-  "updated_at": "2026-12-31 00:35:41 +0800",
+  "version": "1.5.99",
+  "version_code": 168,
+  "release_title": "17Vela v1.5.99",
+  "release_notes": "v1.5.99：\n1. 移动端新建 Agent（`NewSheet`）全面重构为单屏 Dory `New Work` 弹窗，严格对齐 `mobile-dory-redesign.html`：\n   - 点击 `+` 直接打开 42px 顶栏（标题 + 历史 + 关闭）、`spark` 引导标题、最近任务 / 预设灵感胶囊、内联可选 Worktree 分支输入框与路径预览、`--resume` 复选框及一体化 `rounded-[18px]` 输入框（内嵌项目与引擎短码下拉及 Mint「启动会话」按钮），不再强制先跳转目录选择器或堆叠 3 张带编号外框卡片。\n   - 项目目录选择器新增左上返回按钮，引擎/终端/模板与领域专家改为扁平内联抽屉按需展开，完整保留 Worktree 主分支切换/保护拦截、模板启动、历史会话与探针重试能力。\n2. 移除移动端 Agent 界面输入框上方自动弹出的 TUI 快捷胶囊条（`SmartTuiHintBar`），让终端与输入框更干净（保留直接点击 TUI 输出内容交互与 `QuickReplyBar`）。\n\nv1.5.98：\n1. 全端（macOS 原生 + Windows/Web + Android + iOS）逐页对齐 Dory Clean Architecture 原型与视觉规范，`check-design-guard.py --audit` 达成 235 个 UI 文件 0 条遗留债务：\n   - **共享设计令牌与基础原语**：升级并修复三端 `--card` / `--secondary` 色阶分离（`#18181C` vs `#24242B`）；清除 macOS Nord 蓝灰行高亮与 Windows 蓝灰光晕/重阴影；新增 macOS `DoryPrimitives.swift` 与 `SidecarEdgeRailView`、Windows/Web `.d-*` 通用类与 `SidecarEdgeRail`；移动端 `Sheet` 默认内置 grabber 与安全区留白，修复 `ring` 语义漏绑与 `alert-banner` 阻塞配色。\n   - **PC Windows / Web 全量 38 视图对齐**：`QuickShellFloat` 修复未定义 `--background` 与浅色主题可读性；`TerminalPane` 去除重复底部状态栏与彩色引擎块、升级居中浮动 `780px` 输入框 + 28px 圆形发送按钮、重写 Dory New Work 空态、顶栏增加 `Approve`/`Handoff` 快捷按钮；`Sidebar`/`Titlebar`/`ActivityRail`/`StatusBar` 去除冗余页脚与套框；`Sidecar` 拍平卡片并补齐 Git 快捷操作与 `AGENTS.md` 12 KB 体积预算条；`Overview` 清除彩虹头像与 `Idle` 徽章；`Insights` 升级为 `Overview | Rhythm | Records` 三下划线子 Tab + `All` + `Wrapped` 弹窗；`MacDeck` 升级为 `196px` 左侧 8 视图导航（含可搜索进程表、磁盘热点、诊断日志）；统一全部 13 个弹窗遮罩至 `--backdrop-dim`，清理 `WelcomeWizard` 死代码与 `GlobalAgentsMd` indigo 色。\n   - **PC macOS 原生全量 38 视图对齐**：清零 `Overview`/`Insights`/`FilesPreview`/`TerminalPane`/`History`/`NewAgent`/`WelcomeWizard`/`ResourcePopover`/`ClipboardConfirm`/`Screenshot` 全部硬编码色、彩虹项目头像与彩色引擎块；移除 `CommandPalette` `· Idle` 文案；`MacDeckView` 升级为 `196pt` 左侧 8 视图导航；`InsightsView` 拆分 `Overview · Rhythm · Records` + `All` + `Wrapped` 弹窗；`AgentsMdTab` 新增 12 KB 体积预算条；`GitDiffTab` 迁移 `DoryButtonStyle`；统一 9 个弹窗遮罩至 `th.backdropDim`；归阶 35 个 SwiftUI 视图全部奇数圆角与小数点字号。\n   - **移动端 Android / iOS 全量对齐**：彻底移除全部 `HexCard`（86+ 处）与 `SpaceBadge` 并迁为 hairline 分割线；重写 `WrappedPosterSheet`（清除 32 处旧蓝黑硬编码色）；统一 `agent-config`/`agents-md`/`audit`/`todos`/`git`/`port-preview` 等 Sheet 的 `bg-popover` 抬升层；修复 `ResourceDock` 读取不存在字段导致的 `undefined Active` 问题；修复 `permissions-guide-sheet` `NightVeil` 渲染异常、`field-card` 多重实心 Mint 按钮、`space.tsx` `#22a99a`、`panes.tsx` `11.8px`、`pane-bar.tsx` `16.5px`、`run-tab` 底部大空白、`radar-panel` 主题绑定与 `snap-markup` 浅色色环。\n   - **Androi…",
+  "commit": "f23d3275",
+  "updated_at": "2026-12-31 00:59:32 +0800",
   "apk": {
-    "filename": "17Vela-1.5.98-b167.apk",
+    "filename": "17Vela-1.5.99-b168.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28527534,
+    "bytes": 28526800,
     "mib": 27.21,
-    "sha256": "27a5dfab589ca06a28f225529b8a5aa62f22f9833042fa7c4a8dcc2ad88b2f28",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.98/17Vela.apk.bin",
+    "sha256": "a33d8ea27652e48ca9db23d01bc80d90a289bf0f9e146982532497060912b457",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.99/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.98",
-    "release_notes": "v1.5.98：\n1. 全端（macOS 原生 + Windows/Web + Android + iOS）逐页对齐 Dory Clean Architecture 原型与视觉规范，`check-design-guard.py --audit` 达成 235 个 UI 文件 0 条遗留债务：\n   - **共享设计令牌与基础原语**：升级并修复三端 `--card` / `--secondary` 色阶分离（`#18181C` vs `#24242B`）；清除 macOS Nord 蓝灰行高亮与 Windows 蓝灰光晕/重阴影；新增 macOS `DoryPrimitives.swift` 与 `SidecarEdgeRailView`、Windows/Web `.d-*` 通用类与 `SidecarEdgeRail`；移动端 `Sheet` 默认内置 grabber 与安全区留白，修复 `ring` 语义漏绑与 `alert-banner` 阻塞配色。\n   - **PC Windows / Web 全量 38 视图对齐**：`QuickShellFloat` 修复未定义 `--background` 与浅色主题可读性；`TerminalPane` 去除重复底部状态栏与彩色引擎块、升级居中浮动 `780px` 输入框 + 28px 圆形发送按钮、重写 Dory New Work 空态、顶栏增加 `Approve`/`Handoff` 快捷按钮；`Sidebar`/`Titlebar`/`ActivityRail`/`StatusBar` 去除冗余页脚与套框；`Sidecar` 拍平卡片并补齐 Git 快捷操作与 `AGENTS.md` 12 KB 体积预算条；`Overview` 清除彩虹头像与 `Idle` 徽章；`Insights` 升级为 `Overview | Rhythm | Records` 三下划线子 Tab + `All` + `Wrapped` 弹窗；`MacDeck` 升级为 `196px` 左侧 8 视图导航（含可搜索进程表、磁盘热点、诊断日志）；统一全部 13 个弹窗遮罩至 `--backdrop-dim`，清理 `WelcomeWizard` 死代码与 `GlobalAgentsMd` indigo 色。\n   - **PC macOS 原生全量 38 视图对齐**：清零 `Overview`/`Insights`/`FilesPreview`/`TerminalPane`/`History`/`NewAgent`/`WelcomeWizard`/`ResourcePopover`/`ClipboardConfirm`/`Screenshot` 全部硬编码色、彩虹项目头像与彩色引擎块；移除 `CommandPalette` `· Idle` 文案；`MacDeckView` 升级为 `196pt` 左侧 8 视图导航；`InsightsView` 拆分 `Overview · Rhythm · Records` + `All` + `Wrapped` 弹窗；`AgentsMdTab` 新增 12 KB 体积预算条；`GitDiffTab` 迁移 `DoryButtonStyle`；统一 9 个弹窗遮罩至 `th.backdropDim`；归阶 35 个 SwiftUI 视图全部奇数圆角与小数点字号。\n   - **移动端 Android / iOS 全量对齐**：彻底移除全部 `HexCard`（86+ 处）与 `SpaceBadge` 并迁为 hairline 分割线；重写 `WrappedPosterSheet`（清除 32 处旧蓝黑硬编码色）；统一 `agent-config`/`agents-md`/`audit`/`todos`/`git`/`port-preview` 等 Sheet 的 `bg-popover` 抬升层；修复 `ResourceDock` 读取不存在字段导致的 `undefined Active` 问题；修复 `permissions-guide-sheet` `NightVeil` 渲染异常、`field-card` 多重实心 Mint 按钮、`space.tsx` `#22a99a`、`panes.tsx` `11.8px`、`pane-bar.tsx` `16.5px`、`run-tab` 底部大空白、`radar-panel` 主题绑定与 `snap-markup` 浅色色环。\n   - **Android 真机级模拟器验收**：修复原窗口/WebView 底色、顶栏极简对齐、微声状态条右对齐、筛选条双文本、NeedsYou 纵向堆叠等体验细节（`Pixel_3a_API_34` 复测确认）。\n\nv1.5.97：\n1. 移动端全面追齐 Dory 极简原型（P0 + P1 + P2 全量落地），并同步升级四端默认暗色色板至零色偏中性炭黑：\n   - 四端默认暗色（`vela-graphite`）升级为 Dory 零色偏中性炭黑（画布 `#111114` / 壳层 `#0E0E11` / 表面 `#18181C` / 细线 `#26262C`），完整保留 17Vela Mint（`#14C998`）及其余三套主题。\n   - 移动端首页（Agents Home）全面对齐原型结构：48px 无框顶栏 + 34px 微声状态条（左显运行/待审实时计数，右显精简配额/GPU/CPU，微深 `#0E0E11` 壳层底色）+ 36px 下划线筛选条吸顶固定；移除多余的「置顶 / 空间」Section 标题栏与双行 Worktree 按钮栏；`NeedsYo…",
-    "notes": "v1.5.98：\n1. 全端（macOS 原生 + Windows/Web + Android + iOS）逐页对齐 Dory Clean Architecture 原型与视觉规范，`check-design-guard.py --audit` 达成 235 个 UI 文件 0 条遗留债务：\n   - **共享设计令牌与基础原语**：升级并修复三端 `--card` / `--secondary` 色阶分离（`#18181C` vs `#24242B`）；清除 macOS Nord 蓝灰行高亮与 Windows 蓝灰光晕/重阴影；新增 macOS `DoryPrimitives.swift` 与 `SidecarEdgeRailView`、Windows/Web `.d-*` 通用类与 `SidecarEdgeRail`；移动端 `Sheet` 默认内置 grabber 与安全区留白，修复 `ring` 语义漏绑与 `alert-banner` 阻塞配色。\n   - **PC Windows / Web 全量 38 视图对齐**：`QuickShellFloat` 修复未定义 `--background` 与浅色主题可读性；`TerminalPane` 去除重复底部状态栏与彩色引擎块、升级居中浮动 `780px` 输入框 + 28px 圆形发送按钮、重写 Dory New Wor…",
+    "release_title": "17Vela v1.5.99",
+    "release_notes": "v1.5.99：\n1. 移动端新建 Agent（`NewSheet`）全面重构为单屏 Dory `New Work` 弹窗，严格对齐 `mobile-dory-redesign.html`：\n   - 点击 `+` 直接打开 42px 顶栏（标题 + 历史 + 关闭）、`spark` 引导标题、最近任务 / 预设灵感胶囊、内联可选 Worktree 分支输入框与路径预览、`--resume` 复选框及一体化 `rounded-[18px]` 输入框（内嵌项目与引擎短码下拉及 Mint「启动会话」按钮），不再强制先跳转目录选择器或堆叠 3 张带编号外框卡片。\n   - 项目目录选择器新增左上返回按钮，引擎/终端/模板与领域专家改为扁平内联抽屉按需展开，完整保留 Worktree 主分支切换/保护拦截、模板启动、历史会话与探针重试能力。\n2. 移除移动端 Agent 界面输入框上方自动弹出的 TUI 快捷胶囊条（`SmartTuiHintBar`），让终端与输入框更干净（保留直接点击 TUI 输出内容交互与 `QuickReplyBar`）。\n\nv1.5.98：\n1. 全端（macOS 原生 + Windows/Web + Android + iOS）逐页对齐 Dory Clean Architecture 原型与视觉规范，`check-design-guard.py --audit` 达成 235 个 UI 文件 0 条遗留债务：\n   - **共享设计令牌与基础原语**：升级并修复三端 `--card` / `--secondary` 色阶分离（`#18181C` vs `#24242B`）；清除 macOS Nord 蓝灰行高亮与 Windows 蓝灰光晕/重阴影；新增 macOS `DoryPrimitives.swift` 与 `SidecarEdgeRailView`、Windows/Web `.d-*` 通用类与 `SidecarEdgeRail`；移动端 `Sheet` 默认内置 grabber 与安全区留白，修复 `ring` 语义漏绑与 `alert-banner` 阻塞配色。\n   - **PC Windows / Web 全量 38 视图对齐**：`QuickShellFloat` 修复未定义 `--background` 与浅色主题可读性；`TerminalPane` 去除重复底部状态栏与彩色引擎块、升级居中浮动 `780px` 输入框 + 28px 圆形发送按钮、重写 Dory New Work 空态、顶栏增加 `Approve`/`Handoff` 快捷按钮；`Sidebar`/`Titlebar`/`ActivityRail`/`StatusBar` 去除冗余页脚与套框；`Sidecar` 拍平卡片并补齐 Git 快捷操作与 `AGENTS.md` 12 KB 体积预算条；`Overview` 清除彩虹头像与 `Idle` 徽章；`Insights` 升级为 `Overview | Rhythm | Records` 三下划线子 Tab + `All` + `Wrapped` 弹窗；`MacDeck` 升级为 `196px` 左侧 8 视图导航（含可搜索进程表、磁盘热点、诊断日志）；统一全部 13 个弹窗遮罩至 `--backdrop-dim`，清理 `WelcomeWizard` 死代码与 `GlobalAgentsMd` indigo 色。\n   - **PC macOS 原生全量 38 视图对齐**：清零 `Overview`/`Insights`/`FilesPreview`/`TerminalPane`/`History`/`NewAgent`/`WelcomeWizard`/`ResourcePopover`/`ClipboardConfirm`/`Screenshot` 全部硬编码色、彩虹项目头像与彩色引擎块；移除 `CommandPalette` `· Idle` 文案；`MacDeckView` 升级为 `196pt` 左侧 8 视图导航；`InsightsView` 拆分 `Overview · Rhythm · Records` + `All` + `Wrapped` 弹窗；`AgentsMdTab` 新增 12 KB 体积预算条；`GitDiffTab` 迁移 `DoryButtonStyle`；统一 9 个弹窗遮罩至 `th.backdropDim`；归阶 35 个 SwiftUI 视图全部奇数圆角与小数点字号。\n   - **移动端 Android / iOS 全量对齐**：彻底移除全部 `HexCard`（86+ 处）与 `SpaceBadge` 并迁为 hairline 分割线；重写 `WrappedPosterSheet`（清除 32 处旧蓝黑硬编码色）；统一 `agent-config`/`agents-md`/`audit`/`todos`/`git`/`port-preview` 等 Sheet 的 `bg-popover` 抬升层；修复 `ResourceDock` 读取不存在字段导致的 `undefined Active` 问题；修复 `permissions-guide-sheet` `NightVeil` 渲染异常、`field-card` 多重实心 Mint 按钮、`space.tsx` `#22a99a`、`panes.tsx` `11.8px`、`pane-bar.tsx` `16.5px`、`run-tab` 底部大空白、`radar-panel` 主题绑定与 `snap-markup` 浅色色环。\n   - **Androi…",
+    "notes": "v1.5.99：\n1. 移动端新建 Agent（`NewSheet`）全面重构为单屏 Dory `New Work` 弹窗，严格对齐 `mobile-dory-redesign.html`：\n   - 点击 `+` 直接打开 42px 顶栏（标题 + 历史 + 关闭）、`spark` 引导标题、最近任务 / 预设灵感胶囊、内联可选 Worktree 分支输入框与路径预览、`--resume` 复选框及一体化 `rounded-[18px]` 输入框（内嵌项目与引擎短码下拉及 Mint「启动会话」按钮），不再强制先跳转目录选择器或堆叠 3 张带编号外框卡片。\n   - 项目目录选择器新增左上返回按钮，引擎/终端/模板与领域专家改为扁平内联抽屉按需展开，完整保留 Worktree 主分支切换/保护拦截、模板启动、历史会话与探针重试能力。\n2. 移除移动端 Agent 界面输入框上方自动弹出的 TUI 快捷胶囊条（`SmartTuiHintBar`），让终端与输入框更干净（保留直接点击 TUI 输出内容交互与 `QuickReplyBar`）。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.98/b167/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.99/b168/part-00.bin",
         "bytes": 8388608,
         "sha256": "25fd3edb0cea644775ccd530b72ad751e261976b3ef5a43fdd815d6010508554"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.98/b167/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.99/b168/part-01.bin",
         "bytes": 8388608,
         "sha256": "c114b8c1e1bb7dd975b7c689b50feac5d75b274e57b7c3771ebc286db6aeca3a"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.98/b167/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.99/b168/part-02.bin",
         "bytes": 8388608,
-        "sha256": "d8c18f7aece84b5127d42914f544ca0e4cd8190ee7b4839a50fc29dc29148531"
+        "sha256": "ed895c00e1f1c6e532f48bfbb748c5040d5b34b1211c6805c8509c4f1287213b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.98/b167/part-03.bin",
-        "bytes": 3361710,
-        "sha256": "4e129fdc3e87e4bcf567627bad85cbe88fc7407ab80987c30d112a0be54bfd1b"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.99/b168/part-03.bin",
+        "bytes": 3360976,
+        "sha256": "db624d8bf4f98f89cd504c65422a5666092d0a55eaf04bf844af49661d1c0996"
       }
     ]
   },
   "companion": {
-    "version": "1.5.98",
+    "version": "1.5.99",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.98/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.98/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.99/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.99/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.98/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.98/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.98/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.99/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.99/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.99/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-windows-amd64.exe"
@@ -59,13 +59,13 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.98-b167.apk",
-      "version": "1.5.98",
-      "version_code": 167,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.98/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.98/17Vela.apk.bin",
-      "bytes": 28527534,
-      "sha256": "27a5dfab589ca06a28f225529b8a5aa62f22f9833042fa7c4a8dcc2ad88b2f28"
+      "filename": "17Vela-1.5.99-b168.apk",
+      "version": "1.5.99",
+      "version_code": 168,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.99/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.99/17Vela.apk.bin",
+      "bytes": 28526800,
+      "sha256": "a33d8ea27652e48ca9db23d01bc80d90a289bf0f9e146982532497060912b457"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",

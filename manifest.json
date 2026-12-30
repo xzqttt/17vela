@@ -1,56 +1,56 @@
 {
   "name": "17Vela",
-  "version": "1.5.101",
-  "version_code": 170,
-  "release_title": "17Vela v1.5.101",
-  "release_notes": "v1.5.101：\n1. 三端补齐 Host 全局 `AGENTS.md` 与项目 `AGENTS.md` 一键查看/编辑入口：\n   - 移动端：主机顶栏与总览卡片新增全局 `AGENTS.md` 直达入口；修复 `AgentsMdSheet` 全局模式隐藏失效的 `Project` 切换改为可复制路径；首页项目行、项目家族头、项目/Agent 长按菜单及对话顶栏均新增项目 `AGENTS.md` 一键入口；清理 `ResourceDock` 冗余死 prop。\n   - Desktop（Windows/Web）：主机中心左侧导航与总览页新增全局 `AGENTS.md` 入口；左侧栏项目头新增项目 `AGENTS.md` 按钮，支持 `agentsMdOverrideCwd` 直接打开任意项目规则（切回 Agent 时自动复位）。\n   - macOS 原生：主机中心左侧导航与总览页新增全局 `AGENTS.md` 入口；左侧栏项目头与右键菜单新增项目 `AGENTS.md` 入口，支持跨项目直达并在打开时自动切至项目规则视图。\n2. 移动端通知统一为唯一大卡片并极简设置：\n   - 移除 `AlertWakeActivity`、`USE_FULL_SCREEN_INTENT`、`DISABLE_KEYGUARD` 与静默留底通道；Android 跨应用亮屏、更新安装后与熄屏场景全部改为严格互斥单卡（开启悬浮窗时仅显示置顶大卡片并取消同 tag 旧系统通知，否则仅发 1 条系统通知）。\n   - 应用内大卡片 `AlertBanner` 阻塞态内嵌一键「批准 / 驳回」按钮；通知设置页拍平移除折叠通道抽屉与冗余后台弹窗引导，权限引导仅保留「通知 / 后台无限制 / 顶部大卡片」3 项核心权限。\n3. 移动端 Agent 对话输入框优化：\n   - 软键盘收起且输入框为空时自动失焦收回到一行（有草稿或附件仍保持多行展开）；一行状态下左侧固定 `@ / ⌨ ⑂ +` 五个按钮位置不动，输入框紧跟加号右侧并保持单一 `Input` 不丢焦点。\n\nv1.5.100：\n1. 全能 AI 助手品牌升级（`Your all-in-one AI assistant, anywhere.` / 你的全能 AI 助手 · 目标、研究、编程、创作与实证），并移除四端终端的只读/可写锁（保留文件与文档只读预览）。\n2. 统计分享战报升级为 3 套隐私脱敏炫耀卡（「算力狂飙 / AI 舰队 / 全能节律」：等级称号、API 等值算力、书籍/论文/长文换算类比、输入输出缓存占比条、主力模型与多 Agent 并行杠杆），彻底隐去项目名、路径与主机名，修复弹窗显示不全并强化 17Vela · by 17Flare 品牌展示。\n3. 移动端深度打磨：\n   - `New Work` 重构为 prompt-first 极简启动页，项目/分支/Worktree 与引擎收归底栏；移除 `QuickReplyBar`。\n   - Agent 对话页切换为 `TUI` / `Chat` 并扩大核心内容区，补齐 Chat 对话流、历史翻页、APK 直接下载、「↓ 最新」一键回底、TUI/Chat 双模式菜单搜索；去除顶栏百分比胶囊与 Host 顶栏双省略号。\n   - 底部输入框支持非输入态单行收缩 / 输入态多行展开（单实例不丢焦点），进入已有草稿的会话自动将光标定位至草稿末尾，点击发送后自动失焦收起软键盘。\n   - Agent 列表 `working` 状态升级为显式旋转弧线 + 3 柱脉冲胶囊，顶栏配额图标化，Host 总览接入实时遥测，统一消除 22 个底部弹窗顶部白边并居中挂载 `NightVeil`，设置与通知/权限引导页去重精简。\n4. macOS 原生与 Windows/Web 桌面端同步对齐 L2/L3 Dory 原型、对话流轮询与工具步骤展开、配额图标化、全能 Slogan 及 3 套隐私脱敏炫耀战报卡。\n\nv1.5.99：\n1. 移动端新建 Agent（`NewSheet`）全面重构为单屏 Dory `New Work` 弹窗，严格对齐 `mobile-dory-redesign.html`：\n   - 点击 `+` 直接打开 42px 顶栏（标题 + 历史 + 关闭）、`spark` 引导标题、最近任务 / 预设灵感胶囊、内联可选 Worktree 分支输入框与路径预览、`--resume` 复选框及一体化 `rounded-[18px]` 输入框（内嵌项目与引擎短码下拉及 Mint「启动会话」按钮），不再强制先跳转目录选择器或堆叠 3 张带编号外框卡片。\n   - 项目目录选择器新增左上返回按钮，引擎/终端/模板与领域专家改为扁平内联抽屉按需展开，完整保留 Worktree 主分支切换/保护拦截、模板启动、历史会话与探针重试能力。\n2. 移除移动端 Agent 界面输入框上方自动弹出的 TUI 快捷胶囊条（`SmartTuiHintBar`），让终端与输入框更干净（保留直接点击 TUI 输出内容交互与 `QuickReplyBar`）。",
-  "commit": "c41a577a",
-  "updated_at": "2026-12-31 06:18:53 +0800",
+  "version": "1.5.102",
+  "version_code": 171,
+  "release_title": "17Vela v1.5.102",
+  "release_notes": "v1.5.102：\n1. 移动端 Agent 列表去重：移除右侧重复的动态 `Working` 胶囊，仅保留左侧旋转状态环（`status-working`）。\n2. 移动端对话模式记忆与顶栏减法扩容：\n   - 按终端地址自动持久化上次退出前的 `TUI` / `Chat` 模式（LRU 200 条），下次进入自动恢复。\n   - 移除顶栏右侧重复的叹号信息按钮，点击会话标题即可直接打开详情；`TUI` / `Chat` 合并为单个 28px 图标按钮，腾出空间显示实时上下文百分比 / Token 统计胶囊，方便判断是否需要压缩或交接。\n3. Session Info 弹窗精简：顶部卡片完整多行显示标题并点击即可复制，移除无用的 `Copy ID` 与保活开关，增强上下文进度条；移除无关全局 `Todos` 标签页并按场景裁剪 Tab；底部仅对 Agent 显示「压缩 / 总结交接 / 新开对话」。\n4. 移动端 `AGENTS.md` 编辑器增强：升级为贴合键盘的高屏面板，新增撤销/重做、未保存标记、还原、可视化 12 KB 预算条、Markdown 快捷插入工具条、文件内查找替换、章节大纲与无损按节编辑（同时修复 Agent 长按菜单缺失 `doryText` 导入导致的报错）。\n\nv1.5.101：\n1. 三端补齐 Host 全局 `AGENTS.md` 与项目 `AGENTS.md` 一键查看/编辑入口：\n   - 移动端：主机顶栏与总览卡片新增全局 `AGENTS.md` 直达入口；修复 `AgentsMdSheet` 全局模式隐藏失效的 `Project` 切换改为可复制路径；首页项目行、项目家族头、项目/Agent 长按菜单及对话顶栏均新增项目 `AGENTS.md` 一键入口；清理 `ResourceDock` 冗余死 prop。\n   - Desktop（Windows/Web）：主机中心左侧导航与总览页新增全局 `AGENTS.md` 入口；左侧栏项目头新增项目 `AGENTS.md` 按钮，支持 `agentsMdOverrideCwd` 直接打开任意项目规则（切回 Agent 时自动复位）。\n   - macOS 原生：主机中心左侧导航与总览页新增全局 `AGENTS.md` 入口；左侧栏项目头与右键菜单新增项目 `AGENTS.md` 入口，支持跨项目直达并在打开时自动切至项目规则视图。\n2. 移动端通知统一为唯一大卡片并极简设置：\n   - 移除 `AlertWakeActivity`、`USE_FULL_SCREEN_INTENT`、`DISABLE_KEYGUARD` 与静默留底通道；Android 跨应用亮屏、更新安装后与熄屏场景全部改为严格互斥单卡（开启悬浮窗时仅显示置顶大卡片并取消同 tag 旧系统通知，否则仅发 1 条系统通知）。\n   - 应用内大卡片 `AlertBanner` 阻塞态内嵌一键「批准 / 驳回」按钮；通知设置页拍平移除折叠通道抽屉与冗余后台弹窗引导，权限引导仅保留「通知 / 后台无限制 / 顶部大卡片」3 项核心权限。\n3. 移动端 Agent 对话输入框优化：\n   - 软键盘收起且输入框为空时自动失焦收回到一行（有草稿或附件仍保持多行展开）；一行状态下左侧固定 `@ / ⌨ ⑂ +` 五个按钮位置不动，输入框紧跟加号右侧并保持单一 `Input` 不丢焦点。\n\nv1.5.100：\n1. 全能 AI 助手品牌升级（`Your all-in-one AI assistant, anywhere.` / 你的全能 AI 助手 · 目标、研究、编程、创作与实证），并移除四端终端的只读/可写锁（保留文件与文档只读预览）。\n2. 统计分享战报升级为 3 套隐私脱敏炫耀卡（「算力狂飙 / AI 舰队 / 全能节律」：等级称号、API 等值算力、书籍/论文/长文换算类比、输入输出缓存占比条、主力模型与多 Agent 并行杠杆），彻底隐去项目名、路径与主机名，修复弹窗显示不全并强化 17Vela · by 17Flare 品牌展示。\n3. 移动端深度打磨：\n   - `New Work` 重构为 prompt-first 极简启动页，项目/分支/Worktree 与引擎收归底栏；移除 `QuickReplyBar`。\n   - Agent 对话页切换为 `TUI` / `Chat` 并扩大核心内容区，补齐 Chat 对话流、历史翻页、APK 直接下载、「↓ 最新」一键回底、TUI/Chat 双模式菜单搜索；去除顶栏百分比胶囊与 Host 顶栏双省略号。\n   - 底部输入框支持非输入态单行收缩 / 输入态多行展开（单实例不丢焦点），进入已有草稿的会话自动将光标定位至草稿末尾，点击发送后自动失焦收起软键盘。\n   - Agent 列表 `working` 状态升级为显式旋转弧线 + 3 柱脉冲胶囊，顶栏配额图标化，Host 总览接入实时遥测，统一消除 22 个底部弹窗顶部白边并居中挂载 `NightVeil`，设置与通知/权限引导页去重精简。\n4. macOS 原生与 Windows/Web 桌面端同步对齐 L2/L3 Dory 原型、对话流轮询与工具步骤展开、配额图标化、全能 Slogan 及 3 套隐私脱敏炫耀战报卡。",
+  "commit": "8db7334b",
+  "updated_at": "2026-12-31 06:44:42 +0800",
   "apk": {
-    "filename": "17Vela-1.5.101-b170.apk",
+    "filename": "17Vela-1.5.102-b171.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28547837,
+    "bytes": 28555172,
     "mib": 27.23,
-    "sha256": "7e082e72460b85947fff47a0cc770ef368c45c5d8e94b8e6a34a65b3bb20e1ad",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/17Vela.apk.bin",
+    "sha256": "1c387460a422d939769bd494f3ce0b0bf76ee6de5a29ad7d4329224e341c0800",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.101",
-    "release_notes": "v1.5.101：\n1. 三端补齐 Host 全局 `AGENTS.md` 与项目 `AGENTS.md` 一键查看/编辑入口：\n   - 移动端：主机顶栏与总览卡片新增全局 `AGENTS.md` 直达入口；修复 `AgentsMdSheet` 全局模式隐藏失效的 `Project` 切换改为可复制路径；首页项目行、项目家族头、项目/Agent 长按菜单及对话顶栏均新增项目 `AGENTS.md` 一键入口；清理 `ResourceDock` 冗余死 prop。\n   - Desktop（Windows/Web）：主机中心左侧导航与总览页新增全局 `AGENTS.md` 入口；左侧栏项目头新增项目 `AGENTS.md` 按钮，支持 `agentsMdOverrideCwd` 直接打开任意项目规则（切回 Agent 时自动复位）。\n   - macOS 原生：主机中心左侧导航与总览页新增全局 `AGENTS.md` 入口；左侧栏项目头与右键菜单新增项目 `AGENTS.md` 入口，支持跨项目直达并在打开时自动切至项目规则视图。\n2. 移动端通知统一为唯一大卡片并极简设置：\n   - 移除 `AlertWakeActivity`、`USE_FULL_SCREEN_INTENT`、`DISABLE_KEYGUARD` 与静默留底通道；Android 跨应用亮屏、更新安装后与熄屏场景全部改为严格互斥单卡（开启悬浮窗时仅显示置顶大卡片并取消同 tag 旧系统通知，否则仅发 1 条系统通知）。\n   - 应用内大卡片 `AlertBanner` 阻塞态内嵌一键「批准 / 驳回」按钮；通知设置页拍平移除折叠通道抽屉与冗余后台弹窗引导，权限引导仅保留「通知 / 后台无限制 / 顶部大卡片」3 项核心权限。\n3. 移动端 Agent 对话输入框优化：\n   - 软键盘收起且输入框为空时自动失焦收回到一行（有草稿或附件仍保持多行展开）；一行状态下左侧固定 `@ / ⌨ ⑂ +` 五个按钮位置不动，输入框紧跟加号右侧并保持单一 `Input` 不丢焦点。\n\nv1.5.100：\n1. 全能 AI 助手品牌升级（`Your all-in-one AI assistant, anywhere.` / 你的全能 AI 助手 · 目标、研究、编程、创作与实证），并移除四端终端的只读/可写锁（保留文件与文档只读预览）。\n2. 统计分享战报升级为 3 套隐私脱敏炫耀卡（「算力狂飙 / AI 舰队 / 全能节律」：等级称号、API 等值算力、书籍/论文/长文换算类比、输入输出缓存占比条、主力模型与多 Agent 并行杠杆），彻底隐去项目名、路径与主机名，修复弹窗显示不全并强化 17Vela · by 17Flare 品牌展示。\n3. 移动端深度打磨：\n   - `New Work` 重构为 prompt-first 极简启动页，项目/分支/Worktree 与引擎收归底栏；移除 `QuickReplyBar`。\n   - Agent 对话页切换为 `TUI` / `Chat` 并扩大核心内容区，补齐 Chat 对话流、历史翻页、APK 直接下载、「↓ 最新」一键回底、TUI/Chat 双模式菜单搜索；去除顶栏百分比胶囊与 Host 顶栏双省略号。\n   - 底部输入框支持非输入态单行收缩 / 输入态多行展开（单实例不丢焦点），进入已有草稿的会话自动将光标定位至草稿末尾，点击发送后自动失焦收起软键盘。\n   - Agent 列表 `working` 状态升级为显式旋转弧线 + 3 柱脉冲胶囊，顶栏配额图标化，Host 总览接入实时遥测，统一消除 22 个底部弹窗顶部白边并居中挂载 `NightVeil`，设置与通知/权限引导页去重精简。\n4. macOS 原生与 Windows/Web 桌面端同步对齐 L2/L3 Dory 原型、对话流轮询与工具步骤展开、配额图标化、全能 Slogan 及 3 套隐私脱敏炫耀战报卡。\n\nv1.5.99：\n1. 移动端新建 Agent（`NewSheet`）全面重构为单屏 Dory `New Work` 弹窗，严格对齐 `mobile-dory-redesign.html`：\n   - 点击 `+` 直接打开 42px 顶栏（标题 + 历史 + 关闭）、`spark` 引导标题、最近任务 / 预设灵感胶囊、内联可选 Worktree 分支输入框与路径预览、`--resume` 复选框及一体化 `rounded-[18px]` 输入框（内嵌项目与引擎短码下拉及 Mint「启动会话」按钮），不再强制先跳转目录选择器或堆叠 3 张带编号外框卡片。\n   - 项目目录选择器新增左上返回按钮，引擎/终端/模板与领域专家改为扁平内联抽屉按需展开，完整保留 Worktree 主分支切换/保护拦截、模板启动、历史会话与探针重试能力。\n2. 移除移动端 Agent 界面输入框上方自动弹出的 TUI 快捷胶囊条（`SmartTuiHintBar`），让终端与输入框更干净（保留直接点击 TUI 输出内容交互与 `QuickReplyBar`）。",
-    "notes": "v1.5.101：\n1. 三端补齐 Host 全局 `AGENTS.md` 与项目 `AGENTS.md` 一键查看/编辑入口：\n   - 移动端：主机顶栏与总览卡片新增全局 `AGENTS.md` 直达入口；修复 `AgentsMdSheet` 全局模式隐藏失效的 `Project` 切换改为可复制路径；首页项目行、项目家族头、项目/Agent 长按菜单及对话顶栏均新增项目 `AGENTS.md` 一键入口；清理 `ResourceDock` 冗余死 prop。\n   - Desktop（Windows/Web）：主机中心左侧导航与总览页新增全局 `AGENTS.md` 入口；左侧栏项目头新增项目 `AGENTS.md` 按钮，支持 `agentsMdOverrideCwd` 直接打开任意项目规则（切回 Agent 时自动复位）。\n   - macOS 原生：主机中心左侧导航与总览页新增全局 `AGENTS.md` 入口；左侧栏项目头与右键菜单新增项目 `AGENTS.md` 入口，支持跨项目直达并在打开时自动切至项目规则视图。\n2. 移动端通知统一为唯一大卡片并极简设置：\n   - 移除 `AlertWakeActivity`、`USE_FULL_SCREEN_INTENT`、`DISABLE_KEYGUARD` 与静默留底通道；Android 跨应用亮屏、更新安装后与熄屏场…",
+    "release_title": "17Vela v1.5.102",
+    "release_notes": "v1.5.102：\n1. 移动端 Agent 列表去重：移除右侧重复的动态 `Working` 胶囊，仅保留左侧旋转状态环（`status-working`）。\n2. 移动端对话模式记忆与顶栏减法扩容：\n   - 按终端地址自动持久化上次退出前的 `TUI` / `Chat` 模式（LRU 200 条），下次进入自动恢复。\n   - 移除顶栏右侧重复的叹号信息按钮，点击会话标题即可直接打开详情；`TUI` / `Chat` 合并为单个 28px 图标按钮，腾出空间显示实时上下文百分比 / Token 统计胶囊，方便判断是否需要压缩或交接。\n3. Session Info 弹窗精简：顶部卡片完整多行显示标题并点击即可复制，移除无用的 `Copy ID` 与保活开关，增强上下文进度条；移除无关全局 `Todos` 标签页并按场景裁剪 Tab；底部仅对 Agent 显示「压缩 / 总结交接 / 新开对话」。\n4. 移动端 `AGENTS.md` 编辑器增强：升级为贴合键盘的高屏面板，新增撤销/重做、未保存标记、还原、可视化 12 KB 预算条、Markdown 快捷插入工具条、文件内查找替换、章节大纲与无损按节编辑（同时修复 Agent 长按菜单缺失 `doryText` 导入导致的报错）。\n\nv1.5.101：\n1. 三端补齐 Host 全局 `AGENTS.md` 与项目 `AGENTS.md` 一键查看/编辑入口：\n   - 移动端：主机顶栏与总览卡片新增全局 `AGENTS.md` 直达入口；修复 `AgentsMdSheet` 全局模式隐藏失效的 `Project` 切换改为可复制路径；首页项目行、项目家族头、项目/Agent 长按菜单及对话顶栏均新增项目 `AGENTS.md` 一键入口；清理 `ResourceDock` 冗余死 prop。\n   - Desktop（Windows/Web）：主机中心左侧导航与总览页新增全局 `AGENTS.md` 入口；左侧栏项目头新增项目 `AGENTS.md` 按钮，支持 `agentsMdOverrideCwd` 直接打开任意项目规则（切回 Agent 时自动复位）。\n   - macOS 原生：主机中心左侧导航与总览页新增全局 `AGENTS.md` 入口；左侧栏项目头与右键菜单新增项目 `AGENTS.md` 入口，支持跨项目直达并在打开时自动切至项目规则视图。\n2. 移动端通知统一为唯一大卡片并极简设置：\n   - 移除 `AlertWakeActivity`、`USE_FULL_SCREEN_INTENT`、`DISABLE_KEYGUARD` 与静默留底通道；Android 跨应用亮屏、更新安装后与熄屏场景全部改为严格互斥单卡（开启悬浮窗时仅显示置顶大卡片并取消同 tag 旧系统通知，否则仅发 1 条系统通知）。\n   - 应用内大卡片 `AlertBanner` 阻塞态内嵌一键「批准 / 驳回」按钮；通知设置页拍平移除折叠通道抽屉与冗余后台弹窗引导，权限引导仅保留「通知 / 后台无限制 / 顶部大卡片」3 项核心权限。\n3. 移动端 Agent 对话输入框优化：\n   - 软键盘收起且输入框为空时自动失焦收回到一行（有草稿或附件仍保持多行展开）；一行状态下左侧固定 `@ / ⌨ ⑂ +` 五个按钮位置不动，输入框紧跟加号右侧并保持单一 `Input` 不丢焦点。\n\nv1.5.100：\n1. 全能 AI 助手品牌升级（`Your all-in-one AI assistant, anywhere.` / 你的全能 AI 助手 · 目标、研究、编程、创作与实证），并移除四端终端的只读/可写锁（保留文件与文档只读预览）。\n2. 统计分享战报升级为 3 套隐私脱敏炫耀卡（「算力狂飙 / AI 舰队 / 全能节律」：等级称号、API 等值算力、书籍/论文/长文换算类比、输入输出缓存占比条、主力模型与多 Agent 并行杠杆），彻底隐去项目名、路径与主机名，修复弹窗显示不全并强化 17Vela · by 17Flare 品牌展示。\n3. 移动端深度打磨：\n   - `New Work` 重构为 prompt-first 极简启动页，项目/分支/Worktree 与引擎收归底栏；移除 `QuickReplyBar`。\n   - Agent 对话页切换为 `TUI` / `Chat` 并扩大核心内容区，补齐 Chat 对话流、历史翻页、APK 直接下载、「↓ 最新」一键回底、TUI/Chat 双模式菜单搜索；去除顶栏百分比胶囊与 Host 顶栏双省略号。\n   - 底部输入框支持非输入态单行收缩 / 输入态多行展开（单实例不丢焦点），进入已有草稿的会话自动将光标定位至草稿末尾，点击发送后自动失焦收起软键盘。\n   - Agent 列表 `working` 状态升级为显式旋转弧线 + 3 柱脉冲胶囊，顶栏配额图标化，Host 总览接入实时遥测，统一消除 22 个底部弹窗顶部白边并居中挂载 `NightVeil`，设置与通知/权限引导页去重精简。\n4. macOS 原生与 Windows/Web 桌面端同步对齐 L2/L3 Dory 原型、对话流轮询与工具步骤展开、配额图标化、全能 Slogan 及 3 套隐私脱敏炫耀战报卡。",
+    "notes": "v1.5.102：\n1. 移动端 Agent 列表去重：移除右侧重复的动态 `Working` 胶囊，仅保留左侧旋转状态环（`status-working`）。\n2. 移动端对话模式记忆与顶栏减法扩容：\n   - 按终端地址自动持久化上次退出前的 `TUI` / `Chat` 模式（LRU 200 条），下次进入自动恢复。\n   - 移除顶栏右侧重复的叹号信息按钮，点击会话标题即可直接打开详情；`TUI` / `Chat` 合并为单个 28px 图标按钮，腾出空间显示实时上下文百分比 / Token 统计胶囊，方便判断是否需要压缩或交接。\n3. Session Info 弹窗精简：顶部卡片完整多行显示标题并点击即可复制，移除无用的 `Copy ID` 与保活开关，增强上下文进度条；移除无关全局 `Todos` 标签页并按场景裁剪 Tab；底部仅对 Agent 显示「压缩 / 总结交接 / 新开对话」。\n4. 移动端 `AGENTS.md` 编辑器增强：升级为贴合键盘的高屏面板，新增撤销/重做、未保存标记、还原、可视化 12 KB 预算条、Markdown 快捷插入工具条、文件内查找替换、章节大纲与无损按节编辑（同时修复 Agent 长按菜单缺失 `doryText` 导入导致的报错）。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.101/b170/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.102/b171/part-00.bin",
         "bytes": 8388608,
         "sha256": "e60c8004f6ec128f46fd5fb495c7945501c92a58c77732433dff4178a23ee14b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.101/b170/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.102/b171/part-01.bin",
         "bytes": 8388608,
         "sha256": "bfd3bb455eadb6a2efaa0eaf0e1f69a9c1ff307b529a4d5846027cb1f70dcd1e"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.101/b170/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.102/b171/part-02.bin",
         "bytes": 8388608,
-        "sha256": "87582010b8a80d6e06cd3b8ddbbd3c244edcc75cd0d02dea3c1d767452372a94"
+        "sha256": "b0bcfbf95b9a0e14bf9af0ba9709c20a02771017946f43ecf52f68edb9fae1f1"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.101/b170/part-03.bin",
-        "bytes": 3382013,
-        "sha256": "3f9ca665db70136037eff34ef3cfaa23f1dcef3e8b93b3bc4456b46f7d881067"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.102/b171/part-03.bin",
+        "bytes": 3389348,
+        "sha256": "2bf327fecb20229cb95239ed216d8cc323b5edfbf437735aa856c1dbf3740af4"
       }
     ]
   },
   "companion": {
-    "version": "1.5.101",
+    "version": "1.5.102",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-windows-amd64.exe"
@@ -59,48 +59,48 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.101-b170.apk",
-      "version": "1.5.101",
-      "version_code": 170,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/17Vela.apk.bin",
-      "bytes": 28547837,
-      "sha256": "7e082e72460b85947fff47a0cc770ef368c45c5d8e94b8e6a34a65b3bb20e1ad"
+      "filename": "17Vela-1.5.102-b171.apk",
+      "version": "1.5.102",
+      "version_code": 171,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/17Vela.apk.bin",
+      "bytes": 28555172,
+      "sha256": "1c387460a422d939769bd494f3ce0b0bf76ee6de5a29ad7d4329224e341c0800"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.101",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/17Vela-Desktop.dmg",
+      "version": "1.5.102",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 36236228,
-      "sha256": "05a9172d8d89a2ceb2e44ced17a1c3e0bee3f0c0c12e76bf6e4bae20e224ba1d",
+      "bytes": 36236235,
+      "sha256": "fdbb273ce889f103b3430ca6f22d061636f6d3bd52f909d0bfe19b801822e113",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.101",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.101/17Vela-Windows-Setup.exe",
+      "version": "1.5.102",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.102/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 17275072,
-      "sha256": "954f345e8e5f43fb183dc1b390c647f33924ce4664943ccc7ec921d1e7048d71",
+      "bytes": 17275176,
+      "sha256": "a1fea096ea4bff892002216868226a1c8fa421c565f21142387c23a16c69ac68",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.101/b170/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.102/b171/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "a9b87fbe6a66b980be582d3ab72d52bb00535f731cb40fbad7f8e6399a7d716d"
+          "sha256": "b005dcbf713f8332b9d4e554d840a32be0f4adfd01a1f9353092fd52057b22d1"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.101/b170/win-part-01.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.102/b171/win-part-01.bin",
           "bytes": 8388608,
-          "sha256": "cf35354c07bf4a2a39054e4917cb80846093b05af7942dcbfb893ca426ae766b"
+          "sha256": "a2a956a30783df0d7e46c170cf10d52b10c72ab4ee68f71acb0d8f9eb6e42685"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.101/b170/win-part-02.bin",
-          "bytes": 497856,
-          "sha256": "b3c875c81da1e9c9a943a1bacf736a86d347b5ee6b0a7d6a9cdb9e7187f650a1"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.102/b171/win-part-02.bin",
+          "bytes": 497960,
+          "sha256": "7ec1a5ead89815d4b01f571d5014f3d001fd1e5187cef47394e8c5cf3e80368d"
         }
       ]
     }

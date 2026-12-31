@@ -87,7 +87,7 @@ function applyOsRecommendations(data) {
   }
   for (const [key, card] of Object.entries(cards)) {
     if (!card) continue
-    const match = key === os
+    const match = key === os || (key === 'android' && os === 'ios')
     card.dataset.recommended = match ? 'true' : 'false'
     const badge = card.querySelector('.rec-badge')
     if (badge) badge.hidden = !match
@@ -101,8 +101,11 @@ function applyOsRecommendations(data) {
 
   primary.onclick = null
   primary.removeAttribute('download')
+  primary.removeAttribute('target')
+  primary.removeAttribute('rel')
   const mac = data?.platforms?.macos
   const win = data?.platforms?.windows
+  const iosLink = $('#download-ios')?.getAttribute('href') || ''
 
   if (os === 'macos' && mac?.url && safeUrlRe.test(mac.url) && mac.bytes) {
     primary.href = mac.url
@@ -115,6 +118,13 @@ function applyOsRecommendations(data) {
     primary.setAttribute('download', '')
     label.textContent = localize('Download for Windows', '下载 Windows 安装包')
     if (verEl) verEl.textContent = 'v' + (win.version || data.version) + ' · ' + (win.bytes / 1048576).toFixed(1) + ' MiB'
+    if (allLink) allLink.hidden = false
+  } else if (os === 'ios' && /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/.test(iosLink)) {
+    primary.href = iosLink
+    primary.setAttribute('target', '_blank')
+    primary.setAttribute('rel', 'noopener')
+    label.textContent = localize('Install iOS (TestFlight)', '通过 TestFlight 安装 iOS 版')
+    if (verEl && data?.version) verEl.textContent = 'v' + data.version
     if (allLink) allLink.hidden = false
   } else if (os === 'android') {
     primary.href = '#android-card'

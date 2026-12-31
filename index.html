@@ -532,10 +532,11 @@
           <h3><span lang="en">1. Install mobile (Android / iOS / Web)</span><span lang="zh">1. 安装移动端（Android / iOS / Web）</span></h3>
           <span class="rec-badge" hidden><span lang="en">Recommended</span><span lang="zh">适合当前设备</span></span>
         </div>
-        <p>Android 9+ · ARM64 <span id="meta"></span></p>
+        <p>Android 9+ · iOS 16+ (TestFlight) <span id="meta"></span></p>
         <div class="android-download-row">
           <div class="android-download-main">
             <button class="button primary" id="download" disabled><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Download APK</span><span lang="zh">下载 APK</span></button>
+            <a class="button outline" id="download-ios" href="https://testflight.apple.com/join/5by2KfBJ" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Install iOS (TestFlight)</span><span lang="zh">安装 iOS 版 (TestFlight)</span></a>
             <progress hidden value="0" max="100"></progress>
             <div id="status" role="status"></div>
           </div>
@@ -546,7 +547,7 @@
         </div>
         <details id="hash" hidden><summary>SHA-256</summary><code></code></details>
         <details id="release-notes" hidden><summary><span lang="en">Latest release notes (manifest)</span><span lang="zh">最新更新日志（来自发布清单）</span></summary><div id="release-notes-body"></div></details>
-        <p><span lang="en">Open the APK on Android, or tap “Try it” on the welcome screen to explore offline before pairing. iOS builds install directly to paired devices, and Web access works via your paired computer.</span><span lang="zh">下载完成后直接在 Android 打开 APK 安装；想先体验界面可点「试一试」。iOS 版支持直装到已授权设备，也可通过电脑端开启 Web 访问。</span></p>
+        <p><span lang="en">Open the APK on Android, or install iOS via Apple TestFlight for automatic beta updates. Tap “Try it” on the welcome screen to explore offline before pairing, or use Web access via your paired computer.</span><span lang="zh">Android 下载后直接打开 APK 安装；iOS 通过 Apple TestFlight 安装并自动接收测试更新。想先体验界面可点「试一试」，也可通过电脑端开启 Web 访问。</span></p>
       </article>
       <article id="macos-card">
         <div class="card-head">

@@ -19,6 +19,7 @@
   <script defer src="site.js"></script>
 </head>
 <body id="top">
+<div id="wechat-tip" class="wechat-tip" hidden><span lang="en">In WeChat, tap “···” in the top right and choose “Open in Browser” to download the APK or open TestFlight.</span><span lang="zh">微信内无法直接下载或跳起 TestFlight：请点右上角「···」→「在浏览器中打开」后再操作。</span></div>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
@@ -32,6 +33,7 @@
       <a href="#features"><span lang="en">Features</span><span lang="zh">功能指南</span></a>
       <a href="#demo"><span lang="en">Demo</span><span lang="zh">演示</span></a>
       <a href="#setup"><span lang="en">Setup</span><span lang="zh">安装指南</span></a>
+      <button type="button" class="scan-launch" aria-haspopup="dialog" aria-controls="scan-sheet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3m-7 4h3m4-1v1"/></svg><span lang="en">Scan to install</span><span lang="zh">扫码安装</span></button>
       <a href="#faq"><span lang="en">FAQ</span><span lang="zh">常见问题</span></a>
     </nav>
     <div class="bar-actions">
@@ -56,10 +58,24 @@
         <div class="badge"><i></i><span id="version">17Vela</span><b></b>macOS · Windows · Android · iOS · Web</div>
         <h1><span lang="en">Your all-in-one AI assistant,<br><em>anywhere.</em></span><span lang="zh">你的全能 AI 助手，<br><em>随时随地掌控全局。</em></span></h1>
         <p><span lang="en">Run 17Vela Desktop on macOS or Windows and pair iOS, Android, or Web in seconds. Unify projects, goals, research, coding, creation, and proof in one calm workspace—with live sessions, approvals, token insights, and local previews over end-to-end encryption.</span><span lang="zh">在 macOS 或 Windows 运行桌面端工作台，秒连 iOS、Android 与 Web。将项目、目标、研究、编程、创作与实证融为一体，实时查看会话、审批决策、追踪 Token 算力并预览本地文件与服务，全链路端到端加密、零云端账号。</span></p>
-        <div class="actions">
-          <a href="#setup" class="button primary" id="hero-primary"><svg aria-hidden="true"><use href="#arrow"/></svg><span id="hero-primary-label"><span lang="en">Get 17Vela</span><span lang="zh">获取 17Vela</span></span><small id="hero-version"></small></a>
-          <a href="#demo" class="button outline" id="watch"><svg aria-hidden="true"><use href="#play"/></svg><span lang="en">Watch demo</span><span lang="zh">观看演示</span><small>0:24</small></a>
-          <a href="#setup" class="inline" id="hero-all-platforms" hidden><span lang="en">All platforms</span><span lang="zh">全部平台</span></a>
+        <div class="dl-box" id="download-box">
+          <div class="os-tabs" role="group" aria-label="Select platform">
+            <button type="button" class="os-tab" data-os="macos" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19h20"/></svg>macOS</button>
+            <button type="button" class="os-tab" data-os="windows" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5 11 4.2V11H3zM13 3.9 21 2.8V11h-8zM3 13h8v6.8L3 18.5zM13 13h8v8.2L13 20.1z"/></svg>Windows</button>
+            <button type="button" class="os-tab" data-os="ios" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>iOS</button>
+            <button type="button" class="os-tab" data-os="android" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 11a6 6 0 0 1 12 0v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM8 6 6.5 4M16 6l1.5-2M9.5 9.5h.01M14.5 9.5h.01"/></svg>Android</button>
+          </div>
+          <div class="actions">
+            <a href="#setup" class="button primary" id="hero-primary"><svg aria-hidden="true"><use href="#arrow"/></svg><span id="hero-primary-label"><span lang="en">Get 17Vela</span><span lang="zh">获取 17Vela</span></span><small id="hero-version"></small></a>
+            <a href="#demo" class="button outline" id="watch"><svg aria-hidden="true"><use href="#play"/></svg><span lang="en">Watch demo</span><span lang="zh">观看演示</span><small>0:24</small></a>
+            <a href="#setup" class="inline" id="hero-all-platforms" hidden><span lang="en">All platforms</span><span lang="zh">全部平台</span></a>
+          </div>
+          <p class="dl-meta" id="hero-meta"></p>
+          <button type="button" class="scan-open" id="hero-scan-open" aria-haspopup="dialog" aria-controls="scan-sheet">
+            <span class="scan-code"><img src="assets/qr-android.svg" width="58" height="58" alt="">Android</span>
+            <span class="scan-code"><img src="assets/qr-ios.svg" width="58" height="58" alt="">iOS · TestFlight</span>
+            <span class="scan-open-copy"><span lang="en">Scan on phone to install</span><span lang="zh">手机扫码安装</span><small><span lang="en">Android APK &amp; iOS TestFlight · Click to enlarge ↗</span><span lang="zh">Android APK 与 iOS TestFlight · 点击放大二维码 ↗</span></small></span>
+          </button>
         </div>
         <div class="telemetry-strip" aria-label="Live session telemetry sample">
           <span class="tel-item"><span class="tel-dot"></span><span class="tel-val">LAN</span><span>E2EE</span></span>
@@ -529,29 +545,48 @@
     <div class="rows">
       <article id="android-card">
         <div class="card-head">
-          <h3><span lang="en">1. Install mobile (Android / iOS / Web)</span><span lang="zh">1. 安装移动端（Android / iOS / Web）</span></h3>
+          <h3><span lang="en">1. Install on Android</span><span lang="zh">1. 安装 Android 客户端</span></h3>
           <span class="rec-badge" hidden><span lang="en">Recommended</span><span lang="zh">适合当前设备</span></span>
         </div>
-        <p>Android 9+ · iOS 16+ (TestFlight) <span id="meta"></span></p>
+        <p>Android 9+ <span id="meta"></span></p>
         <div class="android-download-row">
           <div class="android-download-main">
             <button class="button primary" id="download" disabled><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Download APK</span><span lang="zh">下载 APK</span></button>
-            <a class="button outline" id="download-ios" href="https://testflight.apple.com/join/5by2KfBJ" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Install iOS (TestFlight)</span><span lang="zh">安装 iOS 版 (TestFlight)</span></a>
             <progress hidden value="0" max="100"></progress>
             <div id="status" role="status"></div>
           </div>
-          <div class="mobile-qr-box" id="mobile-qr-box">
-            <div class="mobile-qr-frame" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#11151B" d="M1 1.5h7m2 0h2m3 0h1m1 0h5m1 0h7M1 2.5h1m5 0h1m3 0h1m1 0h1m1 0h2m2 0h1m3 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m2 0h2m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h5m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m4 0h3m4 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m6 0h2m2 0h1M1 9.5h1m1 0h5m5 0h1m2 0h1m1 0h2m3 0h5M1 10.5h1m1 0h2m1 0h1m2 0h3m1 0h2m2 0h5m1 0h3m3 0h1M6 11.5h5m3 0h5m2 0h1m3 0h1M1 12.5h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m6 0h2m1 0h3m1 0h1M2 13.5h1m1 0h4m3 0h3m1 0h5m1 0h1m2 0h1m1 0h2M3 14.5h2m3 0h1m3 0h1m4 0h1m2 0h2m1 0h3m3 0h1M1 15.5h2m1 0h1m1 0h3m4 0h1m2 0h2m1 0h1m4 0h4M1 16.5h1m1 0h4m5 0h1m2 0h1m6 0h1m2 0h1m2 0h1M1 17.5h1m1 0h2m2 0h3m2 0h1m3 0h1m1 0h3m1 0h1m1 0h1m1 0h2M1 18.5h1m3 0h1m3 0h2m3 0h2m4 0h6m1 0h1m1 0h1M1 19.5h1m2 0h4m1 0h2m1 0h1m1 0h5m4 0h1m3 0h1M1 20.5h1m1 0h1m1 0h1m3 0h2m3 0h1m2 0h1m3 0h3m4 0h1M1 21.5h1m1 0h5m1 0h1m2 0h2m1 0h1m2 0h1m2 0h5m1 0h3M9 22.5h1m2 0h1m7 0h2m3 0h5M1 23.5h7m3 0h1m4 0h3m1 0h2m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h3m3 0h2m2 0h3m3 0h1m2 0h2M1 25.5h1m1 0h3m1 0h1m1 0h1m6 0h1m1 0h1m2 0h5m1 0h1M1 26.5h1m1 0h3m1 0h1m1 0h1m4 0h2m1 0h1m1 0h2m3 0h1m1 0h4M1 27.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m4 0h8M1 28.5h1m5 0h1m2 0h2m2 0h1m1 0h2m3 0h1m3 0h2m1 0h1M1 29.5h7m1 0h4m2 0h1m2 0h1m1 0h1m2 0h1m2 0h2"/></svg></div>
-            <span><span lang="en">Scan on phone to open download page</span><span lang="zh">手机扫码直达下载页</span></span>
-          </div>
+          <button type="button" class="mobile-qr-box" id="mobile-qr-box" aria-haspopup="dialog" aria-controls="scan-sheet">
+            <div class="mobile-qr-frame"><img src="assets/qr-android.svg" width="100" height="100" alt=""></div>
+            <span><span lang="en">Scan on phone for Android</span><span lang="zh">手机扫码下载 Android</span></span>
+          </button>
         </div>
         <details id="hash" hidden><summary>SHA-256</summary><code></code></details>
         <details id="release-notes" hidden><summary><span lang="en">Latest release notes (manifest)</span><span lang="zh">最新更新日志（来自发布清单）</span></summary><div id="release-notes-body"></div></details>
-        <p><span lang="en">Open the APK on Android, or install iOS via Apple TestFlight for automatic beta updates. Tap “Try it” on the welcome screen to explore offline before pairing, or use Web access via your paired computer.</span><span lang="zh">Android 下载后直接打开 APK 安装；iOS 通过 Apple TestFlight 安装并自动接收测试更新。想先体验界面可点「试一试」，也可通过电脑端开启 Web 访问。</span></p>
+        <p><span lang="en">Open the APK directly on Android with automatic SHA-256 chunk verification. Tap “Try it” on the welcome screen to explore offline before pairing, or use Web access via your paired computer.</span><span lang="zh">Android 下载后直接打开 APK 安装，支持自动分片 SHA-256 校验与端内自更新。想先体验界面可点「试一试」，也可通过电脑端开启 Web 访问。</span></p>
+      </article>
+      <article id="ios-card">
+        <div class="card-head">
+          <h3><span lang="en">2. Install on iOS (TestFlight)</span><span lang="zh">2. 安装 iOS 客户端（TestFlight）</span></h3>
+          <span class="rec-badge" hidden><span lang="en">Recommended</span><span lang="zh">适合当前设备</span></span>
+        </div>
+        <p>iOS 16+ · iPhone &amp; iPad <span id="ios-meta"></span></p>
+        <div class="android-download-row">
+          <div class="android-download-main">
+            <div class="btn-row">
+              <a class="button primary" id="download-ios" href="https://testflight.apple.com/join/5by2KfBJ" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#arrow"/></svg><span lang="en">Install via TestFlight</span><span lang="zh">通过 TestFlight 安装</span></a>
+              <button type="button" class="button outline" id="copy-ios"><span lang="en">Copy link</span><span lang="zh">复制邀请链接</span></button>
+            </div>
+          </div>
+          <button type="button" class="mobile-qr-box" id="ios-qr-box" aria-haspopup="dialog" aria-controls="scan-sheet">
+            <div class="mobile-qr-frame"><img src="assets/qr-ios.svg" width="100" height="100" alt=""></div>
+            <span><span lang="en">Scan to open TestFlight</span><span lang="zh">手机扫码直达 TestFlight</span></span>
+          </button>
+        </div>
+        <p><span lang="en">Install Apple’s free TestFlight app from the App Store first, then tap the button above or scan the QR code to join the public beta (<code class="ios-url-code">https://testflight.apple.com/join/5by2KfBJ</code>) and receive automatic updates. Tap “Try it” to explore offline before pairing.</span><span lang="zh">请先在 App Store 免费安装 TestFlight，再点击上方按钮或手机扫码加入公开测试（<code class="ios-url-code">https://testflight.apple.com/join/5by2KfBJ</code>），后续新版本会自动推送更新。免配对即可点「试一试」体验内置示例。</span></p>
       </article>
       <article id="macos-card">
         <div class="card-head">
-          <h3><span lang="en">2. Install 17Vela Desktop on Mac</span><span lang="zh">2. 安装 17Vela Desktop (macOS)</span></h3>
+          <h3><span lang="en">3. Install 17Vela Desktop on Mac</span><span lang="zh">3. 安装 17Vela Desktop (macOS)</span></h3>
           <span class="rec-badge" hidden><span lang="en">Recommended</span><span lang="zh">适合当前设备</span></span>
         </div>
         <p>macOS 14+ · Apple Silicon <span id="macos-meta"></span></p>
@@ -561,7 +596,7 @@
       </article>
       <article id="windows-card">
         <div class="card-head">
-          <h3><span lang="en">3. Install 17Vela Desktop on Windows</span><span lang="zh">3. 安装 17Vela Desktop (Windows)</span></h3>
+          <h3><span lang="en">4. Install 17Vela Desktop on Windows</span><span lang="zh">4. 安装 17Vela Desktop (Windows)</span></h3>
           <span class="rec-badge" hidden><span lang="en">Recommended</span><span lang="zh">适合当前设备</span></span>
         </div>
         <p>Windows 10/11 · x64 <span id="windows-meta"></span></p>
@@ -574,7 +609,7 @@
         </div>
       </article>
       <article>
-        <h3><span lang="en">4. Or install headless CLI on Mac</span><span lang="zh">4. 或在 Mac 安装命令行后台服务</span></h3>
+        <h3><span lang="en">5. Or install headless CLI on Mac</span><span lang="zh">5. 或在 Mac 安装命令行后台服务</span></h3>
         <p><span lang="en">Need a headless Mac host without the desktop app? Run the snippet below in Terminal to install the local host service for Apple silicon or Intel and enable login startup.</span><span lang="zh">无需桌面界面时，可在终端执行以下命令自动匹配 Apple 芯片或 Intel 版本，安装本机后台服务并开启自启动与扫码配对。</span></p>
         <a class="inline" href="https://herdr.dev/core/"><span lang="en">Get herdr-core ↗</span><span lang="zh">安装 herdr-core ↗</span></a>
         <div class="shell">
@@ -583,7 +618,7 @@
         </div>
       </article>
       <article>
-        <h3><span lang="en">5. Scan QR code and confirm</span><span lang="zh">5. 扫码核对并连接</span></h3>
+        <h3><span lang="en">6. Scan QR code and confirm</span><span lang="zh">6. 扫码核对并连接</span></h3>
         <p><span lang="en">Tap “Scan QR code” on Android or iOS—add another computer directly without unpairing existing hosts. Verify the four matching symbols on both screens before confirming on your Mac or Windows PC.</span><span lang="zh">在 Android 或 iOS 端点击「扫描二维码」，无需先解绑现有电脑即可直接添加新主机。确认两端显示的四个表情一致后完成配对，即可管理项目与智能体。</span></p>
       </article>
     </div>
@@ -615,5 +650,24 @@
   <a href="manifest.json"><span lang="en">Release manifest</span><span lang="zh">版本清单</span></a>
   <span style="font-size:12px;opacity:.72">by 17Flare · Built on herdr-core (Apache-2.0)</span>
 </footer>
+<dialog id="scan-sheet" aria-labelledby="scan-heading">
+  <div class="scan-sheet-head">
+    <strong id="scan-heading"><span lang="en">Scan to install 17Vela Mobile</span><span lang="zh">扫码安装 17Vela 移动端</span></strong>
+    <button type="button" class="scan-close" id="scan-close" aria-label="Close QR code">×</button>
+  </div>
+  <div class="scan-pair">
+    <a id="scan-android-link" href="?os=android#android-card">
+      <img src="assets/qr-android.svg" width="220" height="220" alt="Android QR">
+      <strong>Android</strong>
+      <span><span lang="en">Scan to open page &amp; download APK</span><span lang="zh">扫码打开官网并下载 APK</span></span>
+    </a>
+    <a href="https://testflight.apple.com/join/5by2KfBJ" target="_blank" rel="noopener noreferrer">
+      <img src="assets/qr-ios.svg" width="220" height="220" alt="iOS TestFlight QR">
+      <strong>iPhone / iPad · TestFlight</strong>
+      <span><span lang="en">Scan to join via Apple TestFlight</span><span lang="zh">扫码直达 Apple TestFlight 加入公测</span></span>
+    </a>
+  </div>
+  <p class="scan-sheet-note"><span lang="en">iOS users: install Apple’s free TestFlight app from the App Store first, then scan above or open </span><span lang="zh">iOS 用户请先在 App Store 免费安装 TestFlight，再扫码或打开 </span><a href="https://testflight.apple.com/join/5by2KfBJ" target="_blank" rel="noopener noreferrer"><code>https://testflight.apple.com/join/5by2KfBJ</code></a><span lang="en">.</span><span lang="zh"> 加入公测。</span></p>
+</dialog>
 </body>
 </html>

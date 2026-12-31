@@ -50,18 +50,31 @@ video.ontimeupdate = () => {
   }
 }
 
+const wechatTip = $('#wechat-tip')
+if (wechatTip && /MicroMessenger/i.test(navigator.userAgent)) {
+  wechatTip.hidden = false
+}
+
 const download = $('#download')
 const progress = $('progress')
 const statusLine = $('#status')
 const copyBtn = $('#copy')
 const copyWinBtn = $('#copy-win')
+const copyIosBtn = $('#copy-ios')
+const osTabs = [...document.querySelectorAll('.os-tab')]
+
+const IOS_TESTFLIGHT_URL = 'https://testflight.apple.com/join/5by2KfBJ'
+const VALID_OS = new Set(['macos', 'windows', 'ios', 'android'])
+const testflightRe = /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/
 
 let apk
 let releaseData
 let copyState = 'idle'
 let copyWinState = 'idle'
+let copyIosState = 'idle'
 let copyTimer = 0
 let copyWinTimer = 0
+let copyIosTimer = 0
 let statusState = { kind: 'empty', pct: 0, speed: '0.0' }
 const safeUrlRe = /^https:\/\/[a-z0-9.-]+\/[a-zA-Z0-9_./-]+$/
 
@@ -75,27 +88,31 @@ function detectVisitorOS() {
   return 'other'
 }
 
-function applyOsRecommendations(data) {
-  const os = detectVisitorOS()
-  const qrBox = $('#mobile-qr-box')
-  if (qrBox) qrBox.hidden = os === 'android' || os === 'ios'
+function getInitialOs() {
+  try {
+    const param = new URLSearchParams(location.search).get('os')?.toLowerCase()
+    if (param && VALID_OS.has(param)) return param
+  } catch {}
+  const detected = detectVisitorOS()
+  return VALID_OS.has(detected) ? detected : 'macos'
+}
 
-  const cards = {
-    android: $('#android-card'),
-    macos: $('#macos-card'),
-    windows: $('#windows-card'),
-  }
-  for (const [key, card] of Object.entries(cards)) {
-    if (!card) continue
-    const match = key === os || (key === 'android' && os === 'ios')
-    card.dataset.recommended = match ? 'true' : 'false'
-    const badge = card.querySelector('.rec-badge')
-    if (badge) badge.hidden = !match
+let selectedOs = getInitialOs()
+
+function getIosLink() {
+  const href = $('#download-ios')?.getAttribute('href') || ''
+  return testflightRe.test(href) ? href : IOS_TESTFLIGHT_URL
+}
+
+function applyHeroOs(data) {
+  for (const tab of osTabs) {
+    tab.setAttribute('aria-pressed', String(tab.dataset.os === selectedOs))
   }
 
   const primary = $('#hero-primary')
   const label = $('#hero-primary-label')
   const verEl = $('#hero-version')
+  const metaEl = $('#hero-meta')
   const allLink = $('#hero-all-platforms')
   if (!primary || !label) return
 
@@ -103,45 +120,115 @@ function applyOsRecommendations(data) {
   primary.removeAttribute('download')
   primary.removeAttribute('target')
   primary.removeAttribute('rel')
+  if (verEl) verEl.textContent = ''
+  if (metaEl) metaEl.textContent = ''
+
   const mac = data?.platforms?.macos
   const win = data?.platforms?.windows
-  const iosLink = $('#download-ios')?.getAttribute('href') || ''
+  const iosLink = getIosLink()
 
-  if (os === 'macos' && mac?.url && safeUrlRe.test(mac.url) && mac.bytes) {
-    primary.href = mac.url
-    primary.setAttribute('download', '')
-    label.textContent = localize('Download for macOS', '下载 macOS 桌面端')
-    if (verEl) verEl.textContent = 'v' + (mac.version || data.version) + ' · ' + (mac.bytes / 1048576).toFixed(1) + ' MiB'
+  if (selectedOs === 'macos') {
+    if (mac?.url && safeUrlRe.test(mac.url) && mac.bytes) {
+      primary.href = mac.url
+      primary.setAttribute('download', '')
+      label.textContent = localize('Download for macOS', '下载 macOS 桌面端')
+      const macVer = mac.version || data.version
+      if (verEl && macVer) verEl.textContent = 'v' + macVer
+      if (metaEl) {
+        metaEl.textContent = 'v' + macVer + ' · ' + (mac.bytes / 1048576).toFixed(1) + ' MiB · macOS 14+ · Apple Silicon'
+      }
+    } else {
+      primary.href = '#macos-card'
+      label.textContent = localize('Get macOS desktop', '获取 macOS 桌面端')
+      if (metaEl) metaEl.textContent = 'macOS 14+ · Apple Silicon'
+    }
     if (allLink) allLink.hidden = false
-  } else if (os === 'windows' && win?.url && safeUrlRe.test(win.url) && win.bytes) {
-    primary.href = win.url
-    primary.setAttribute('download', '')
-    label.textContent = localize('Download for Windows', '下载 Windows 安装包')
-    if (verEl) verEl.textContent = 'v' + (win.version || data.version) + ' · ' + (win.bytes / 1048576).toFixed(1) + ' MiB'
+  } else if (selectedOs === 'windows') {
+    if (win?.url && safeUrlRe.test(win.url) && win.bytes) {
+      primary.href = win.url
+      primary.setAttribute('download', '')
+      label.textContent = localize('Download for Windows', '下载 Windows 安装包')
+      const winVer = win.version || data.version
+      if (verEl && winVer) verEl.textContent = 'v' + winVer
+      if (metaEl) {
+        metaEl.textContent = 'v' + winVer + ' · ' + (win.bytes / 1048576).toFixed(1) + ' MiB · Windows 10/11 · x64'
+      }
+    } else {
+      primary.href = '#windows-card'
+      label.textContent = localize('Get Windows installer', '获取 Windows 安装包')
+      if (metaEl) metaEl.textContent = 'Windows 10/11 · x64'
+    }
     if (allLink) allLink.hidden = false
-  } else if (os === 'ios' && /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/.test(iosLink)) {
+  } else if (selectedOs === 'ios') {
     primary.href = iosLink
     primary.setAttribute('target', '_blank')
-    primary.setAttribute('rel', 'noopener')
-    label.textContent = localize('Install iOS (TestFlight)', '通过 TestFlight 安装 iOS 版')
+    primary.setAttribute('rel', 'noopener noreferrer')
+    label.textContent = localize('Install via TestFlight', '通过 TestFlight 安装')
     if (verEl && data?.version) verEl.textContent = 'v' + data.version
+    if (metaEl) {
+      const prefix = data?.version
+        ? 'v' + data.version + (data.version_code ? ' (Build ' + data.version_code + ')' : '') + ' · '
+        : ''
+      metaEl.textContent = prefix + localize(
+        'iPhone & iPad · iOS 16+ · Apple TestFlight',
+        'iPhone 与 iPad · iOS 16+ · Apple TestFlight 公测'
+      )
+    }
     if (allLink) allLink.hidden = false
-  } else if (os === 'android') {
+  } else if (selectedOs === 'android') {
     primary.href = '#android-card'
     label.textContent = localize('Download Android APK', '下载 Android APK')
     if (verEl && data?.version) verEl.textContent = 'v' + data.version
+    if (metaEl) {
+      const prefix = data?.version && apk?.bytes
+        ? 'v' + data.version + (data.version_code ? ' (' + data.version_code + ')' : '') + ' · ' + (apk.bytes / 1048576).toFixed(1) + ' MiB · '
+        : ''
+      metaEl.textContent = prefix + localize(
+        'Android 9+ · SHA-256 verified',
+        'Android 9+ · 分片校验下载'
+      )
+    }
     if (allLink) allLink.hidden = false
     primary.onclick = event => {
       event.preventDefault()
-      cards.android?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      if (!download.disabled) download.click()
+      $('#android-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      if (!download.disabled && apk) download.click()
     }
-  } else {
-    primary.href = '#setup'
-    label.textContent = localize('Get 17Vela', '获取 17Vela')
-    if (verEl && data?.version) verEl.textContent = 'v' + data.version
-    if (allLink) allLink.hidden = true
   }
+}
+
+function selectHeroOs(os) {
+  if (!VALID_OS.has(os)) return
+  selectedOs = os
+  applyHeroOs(releaseData)
+}
+
+for (const tab of osTabs) {
+  tab.onclick = () => selectHeroOs(tab.dataset.os)
+}
+
+function applyOsRecommendations(data) {
+  const visitorOs = detectVisitorOS()
+  const hideQr = visitorOs === 'android' || visitorOs === 'ios'
+  for (const el of [$('#hero-scan-open'), $('#mobile-qr-box'), $('#ios-qr-box')]) {
+    if (el) el.hidden = hideQr
+  }
+
+  const cards = {
+    android: $('#android-card'),
+    ios: $('#ios-card'),
+    macos: $('#macos-card'),
+    windows: $('#windows-card'),
+  }
+  for (const [key, card] of Object.entries(cards)) {
+    if (!card) continue
+    const match = key === visitorOs
+    card.dataset.recommended = match ? 'true' : 'false'
+    const badge = card.querySelector('.rec-badge')
+    if (badge) badge.hidden = !match
+  }
+
+  applyHeroOs(data)
 }
 
 function renderCopyButton() {
@@ -152,6 +239,11 @@ function renderCopyButton() {
     if (copyWinState === 'copied') copyWinBtn.textContent = localize('Copied', '已复制')
     else if (copyWinState === 'manual') copyWinBtn.textContent = localize('Select & copy', '请手动复制')
     else copyWinBtn.textContent = localize('Copy', '复制')
+  }
+  if (copyIosBtn) {
+    if (copyIosState === 'copied') copyIosBtn.textContent = localize('Copied', '已复制')
+    else if (copyIosState === 'manual') copyIosBtn.textContent = localize('Select & copy', '请手动复制')
+    else copyIosBtn.textContent = localize('Copy link', '复制邀请链接')
   }
 }
 
@@ -245,6 +337,8 @@ async function loadRelease() {
     releaseData = data
     $('#version').textContent = 'v' + data.version
     $('#meta').textContent = '· v' + data.version + ' (' + data.version_code + ') · ' + (apk.bytes / 1048576).toFixed(1) + ' MiB'
+    const iosMeta = $('#ios-meta')
+    if (iosMeta) iosMeta.textContent = '· v' + data.version + ' (Build ' + data.version_code + ') · Apple TestFlight'
     const heroVer = $('#hero-version')
     if (heroVer) heroVer.textContent = 'v' + data.version
     $('#hash code').textContent = apk.sha256
@@ -320,6 +414,25 @@ async function loadRelease() {
   }
 }
 
+if (copyIosBtn) {
+  copyIosBtn.onclick = async () => {
+    clearTimeout(copyIosTimer)
+    const link = getIosLink()
+    try {
+      await navigator.clipboard.writeText(link)
+      copyIosState = 'copied'
+    } catch {
+      const target = $(`[lang="${language}"] .ios-url-code`) || $('.ios-url-code')
+      if (target) window.getSelection()?.selectAllChildren(target)
+      copyIosState = 'manual'
+    }
+    renderCopyButton()
+    copyIosTimer = setTimeout(() => {
+      copyIosState = 'idle'
+      renderCopyButton()
+    }, 2200)
+  }
+}
 copyBtn.disabled = true
 if (copyWinBtn) {
   copyWinBtn.disabled = true
@@ -435,7 +548,36 @@ download.onclick = async () => {
   }
 }
 
+applyOsRecommendations(null)
 loadRelease()
+
+const scanSheet = $('#scan-sheet')
+const scanClose = $('#scan-close')
+const scanAndroidLink = $('#scan-android-link')
+if (scanSheet) {
+  for (const button of document.querySelectorAll('[aria-controls="scan-sheet"]')) {
+    button.onclick = () => {
+      setMenu(false)
+      if (!scanSheet.open) scanSheet.showModal()
+    }
+  }
+  if (scanClose) scanClose.onclick = () => scanSheet.close()
+  scanSheet.onclick = event => {
+    if (event.target !== scanSheet) return
+    const box = scanSheet.getBoundingClientRect()
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
+      scanSheet.close()
+    }
+  }
+  if (scanAndroidLink) {
+    scanAndroidLink.onclick = event => {
+      event.preventDefault()
+      scanSheet.close()
+      selectHeroOs('android')
+      $('#android-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }
+}
 
 // Keep the guide usable as native disclosure panels without JavaScript.
 const search = $('#find-feature')
@@ -498,6 +640,9 @@ window.addEventListener('hashchange', showLinkedFeature)
 
 document.addEventListener('locale', () => {
   menu.setAttribute('aria-label', localize('Menu', '导航菜单'))
+  const tabsWrap = $('.os-tabs')
+  if (tabsWrap) tabsWrap.setAttribute('aria-label', localize('Select platform', '选择平台'))
+  if (scanClose) scanClose.setAttribute('aria-label', localize('Close QR code', '关闭二维码'))
   for (const track of video.textTracks) track.mode = track.language === language ? 'showing' : 'disabled'
   video.setAttribute('aria-label', localize('Android sample workspace demo', 'Android 示例工作区演示'))
   $('.phone img').alt = localize('17Vela mobile showing Claude Code approval and Codex running', '17Vela 移动端：Claude Code 等待授权，Codex 正在运行')
@@ -505,7 +650,7 @@ document.addEventListener('locale', () => {
   search.setAttribute('aria-label', localize('Search all features', '搜索全部功能'))
   renderCopyButton()
   renderStatus()
-  if (releaseData) applyOsRecommendations(releaseData)
+  applyOsRecommendations(releaseData)
   const opened = groups.filter(({ panel }) => panel.open)
   filterFeatures()
   for (const { panel } of opened) panel.open = true

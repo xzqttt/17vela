@@ -1,56 +1,56 @@
 {
   "name": "17Vela",
-  "version": "1.5.110",
-  "version_code": 179,
-  "release_title": "17Vela v1.5.110",
-  "release_notes": "v1.5.110：\n1. 桌面端（macOS 原生 + Windows/Web）左侧主导航栏重设计：\n   - 移除「新建工作 / New Work」按钮，统一由顶部 History 右侧「+ 新建 Agent」创建。\n   - 导航栏宽度扩展至 `60px`，主导航与底部工具项统一升级为「图标 + 单行文字」。\n   - 点击及再次点击主导航项可直接开关左侧侧边栏（在非工作台中心页时自动切回工作台并展开侧栏；⌘1–⌘4 行为完全对齐）。\n2. 移动端首页余额统计迁移至 Host → Overview：\n   - 移除 Agents 列表顶部的余额与宿主机统计条，释放首屏空间；引擎配额与 Colab GPU 余额条统一置于 Host → Overview 顶部 3 列 KPI 下方，消除重复宿主机指标条并保留点击详情弹层、孤儿 GPU 回收与低额度跳转免费模型入口。\n3. 移动端 Agents 列表草稿状态优化：\n   - 将原无文字草稿小圆点升级为清晰琥珀色「草稿 / Draft」状态徽标，空闲/完成态副行直接预览未发草稿与附件数量摘要。\n\nv1.5.109：\n1. 双桌面端（macOS 原生 + Windows/Web）Agent 对话界面 `TUI / Chat` 重构与全面对齐移动端：\n   - 顶栏模式切换由 `Terminal / Stream` 统一更名为 **`TUI / Chat`**，按 Agent 地址独立持久化上次退出模式（LRU 200 条，自动迁移旧值），并接入静默缓存预热实现秒切（macOS 底层 Metal 表面仅置 `opacity=0` 冻结尺寸不触发 PTY resize）。\n   - 修复 Chat 模式宽度未自适应问题：移除固定 `760px / 820px` 窄栏限制，随窗口与分屏宽度实时铺开（专注模式适当居中留白），代码块与表格容器支持横向滚动防撑破。\n   - 修复 Chat 模式未渲染完整输出内容问题：渲染全部非空轮次（含无 `reply` 的进行中/工具/问询轮次），补齐富文本 Markdown（标题/列表/引用/表格/代码块一键复制）、每轮内联工具步骤与展开 `chatStepDetail`（红绿 Diff、命令退出码与等宽输出、文件读取行号）、可点击文件卡片、互动 `ask` 选项按钮、「加载更早消息」、自动滚底与浮动「↓ 最新」及 `⌘F / Ctrl+F` Chat 内搜索。\n2. 桌面端其余移动端对齐项：\n   - macOS 侧边栏 `Working` 状态升级为持续线性旋转动画，不再显示静态圆弧。\n   - 双桌面端底部状态栏补齐宿主机 `Disk %`（`CPU · RAM · Disk`）。\n   - 双桌面端会话顶栏上下文胶囊对齐移动端高密度口径（存储告警显示 MB，1M 级窗口显示 K 绝对值，200K 级显示 `%`）。\n   - macOS 切换至已有草稿的会话时自动将光标定位到草稿末尾。\n   - 修复双桌面端窄侧边栏 History 视图中作用域切换行（Repo + Worktrees / This folder / All projects）与子页签栏折行问题，改为单行禁止折行并支持横向滚动，窄模式路径独立置下截断。\n3. 移动端前景通知去重：移除与顶部「需要你」大卡片重复叠加且易堆积的顶部窄版浮动通知条（AlertBanner），保留大卡片、底栏红点、前景声音/震动提示及后台单卡片推送。\n\nv1.5.108：\n1. 全端 `AGENTS.md` 彩色双态专属图标：\n   - 已有文件态（及全局规则）：皇家蓝宝石实心渐变规约页 + 冰蓝折角 + 纯白粗体 `A` + 暖金琥珀 6 齿齿轮徽章，辨识度与重要性一目了然。\n   - 缺失新建态：半透蓝图虚线框 + 蓝宝石 `A` + 翡翠绿实心 `+` 新建徽章，一眼识别当前项目尚无 `AGENTS.md` 并引导创建。\n2. 批量探测与全链路同步：Companion 新增 `POST /api/project/agents-md/batch`（并发 4、根目录命中零 `git` 子进程快路径，旧版自动降级单接口），打通移动端（首页项目头、Worktree 家族头、长按菜单、会话顶栏、上下文条、Info 弹窗与编辑横幅）、Windows/Web 与 macOS（侧边栏常驻轻显、右侧边栏），新建保存后图标立即翻转为蓝金齿轮态。",
-  "commit": "89117811",
-  "updated_at": "2026-12-31 12:51:10 +0800",
+  "version": "1.5.111",
+  "version_code": 180,
+  "release_title": "17Vela v1.5.111",
+  "release_notes": "v1.5.111：\n1. 智能内存管理（全端 + Companion）：\n   - 移除双桌面端设置页中手动「8GB 省内存」开关，自动忽略并迁移旧版手动低内存预设。\n   - 根据宿主机实时内存占用/可用空间与各活跃 Coding Agent 实际 RSS 内存动态计算压力等级（宽松 / 正常 / 偏紧 / 高压）、Agent 内存预算及并发上限，自动执行四阶段调控：0-turn 空闲终端直接清理（不留休眠占位）→ 动态 idle 超时休眠 → 偏紧/高压按 RSS 最大优先回收 → 动态 `maxLive` LRU 兜底，并自动清理超过 14 天或超出 128 条的陈旧休眠记录。\n   - 双桌面端设置页透明展示宿主机 RAM%、Agent 占用/预算、当前压力策略与生效上限/空闲时间。\n2. 移动端 Agents 列表顶栏主机延迟胶囊：\n   - Companion 新增低开销 `GET /api/ping`（旧版自动降级 `/api/info`），移动端在 Host 名称后实时展示手机到主机 RTT 与网络类型（直连 / 中继 / 较慢 / 超时 / 重连中 / 离线），点击可立即重测（仅在首页可见且活跃时每 12s 探测）。\n\nv1.5.110：\n1. 桌面端（macOS 原生 + Windows/Web）左侧主导航栏重设计：\n   - 移除「新建工作 / New Work」按钮，统一由顶部 History 右侧「+ 新建 Agent」创建。\n   - 导航栏宽度扩展至 `60px`，主导航与底部工具项统一升级为「图标 + 单行文字」。\n   - 点击及再次点击主导航项可直接开关左侧侧边栏（在非工作台中心页时自动切回工作台并展开侧栏；⌘1–⌘4 行为完全对齐）。\n2. 移动端首页余额统计迁移至 Host → Overview：\n   - 移除 Agents 列表顶部的余额与宿主机统计条，释放首屏空间；引擎配额与 Colab GPU 余额条统一置于 Host → Overview 顶部 3 列 KPI 下方，消除重复宿主机指标条并保留点击详情弹层、孤儿 GPU 回收与低额度跳转免费模型入口。\n3. 移动端 Agents 列表草稿状态优化：\n   - 将原无文字草稿小圆点升级为清晰琥珀色「草稿 / Draft」状态徽标，空闲/完成态副行直接预览未发草稿与附件数量摘要。\n\nv1.5.109：\n1. 双桌面端（macOS 原生 + Windows/Web）Agent 对话界面 `TUI / Chat` 重构与全面对齐移动端：\n   - 顶栏模式切换由 `Terminal / Stream` 统一更名为 **`TUI / Chat`**，按 Agent 地址独立持久化上次退出模式（LRU 200 条，自动迁移旧值），并接入静默缓存预热实现秒切（macOS 底层 Metal 表面仅置 `opacity=0` 冻结尺寸不触发 PTY resize）。\n   - 修复 Chat 模式宽度未自适应问题：移除固定 `760px / 820px` 窄栏限制，随窗口与分屏宽度实时铺开（专注模式适当居中留白），代码块与表格容器支持横向滚动防撑破。\n   - 修复 Chat 模式未渲染完整输出内容问题：渲染全部非空轮次（含无 `reply` 的进行中/工具/问询轮次），补齐富文本 Markdown（标题/列表/引用/表格/代码块一键复制）、每轮内联工具步骤与展开 `chatStepDetail`（红绿 Diff、命令退出码与等宽输出、文件读取行号）、可点击文件卡片、互动 `ask` 选项按钮、「加载更早消息」、自动滚底与浮动「↓ 最新」及 `⌘F / Ctrl+F` Chat 内搜索。\n2. 桌面端其余移动端对齐项：\n   - macOS 侧边栏 `Working` 状态升级为持续线性旋转动画，不再显示静态圆弧。\n   - 双桌面端底部状态栏补齐宿主机 `Disk %`（`CPU · RAM · Disk`）。\n   - 双桌面端会话顶栏上下文胶囊对齐移动端高密度口径（存储告警显示 MB，1M 级窗口显示 K 绝对值，200K 级显示 `%`）。\n   - macOS 切换至已有草稿的会话时自动将光标定位到草稿末尾。\n   - 修复双桌面端窄侧边栏 History 视图中作用域切换行（Repo + Worktrees / This folder / All projects）与子页签栏折行问题，改为单行禁止折行并支持横向滚动，窄模式路径独立置下截断。\n3. 移动端前景通知去重：移除与顶部「需要你」大卡片重复叠加且易堆积的顶部窄版浮动通知条（AlertBanner），保留大卡片、底栏红点、前景声音/震动提示及后台单卡片推送。",
+  "commit": "3dafec78",
+  "updated_at": "2026-12-31 13:18:07 +0800",
   "apk": {
-    "filename": "17Vela-1.5.110-b179.apk",
+    "filename": "17Vela-1.5.111-b180.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28566941,
-    "mib": 27.24,
-    "sha256": "25390252647d1f6b0a70532bc54c6a4311b53e84fe18a604af8635a562f54306",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/17Vela.apk.bin",
+    "bytes": 28568487,
+    "mib": 27.25,
+    "sha256": "99684550e50df93618ed18bba36be0ad44f5f250e69c5c22b97433a333b42905",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.110",
-    "release_notes": "v1.5.110：\n1. 桌面端（macOS 原生 + Windows/Web）左侧主导航栏重设计：\n   - 移除「新建工作 / New Work」按钮，统一由顶部 History 右侧「+ 新建 Agent」创建。\n   - 导航栏宽度扩展至 `60px`，主导航与底部工具项统一升级为「图标 + 单行文字」。\n   - 点击及再次点击主导航项可直接开关左侧侧边栏（在非工作台中心页时自动切回工作台并展开侧栏；⌘1–⌘4 行为完全对齐）。\n2. 移动端首页余额统计迁移至 Host → Overview：\n   - 移除 Agents 列表顶部的余额与宿主机统计条，释放首屏空间；引擎配额与 Colab GPU 余额条统一置于 Host → Overview 顶部 3 列 KPI 下方，消除重复宿主机指标条并保留点击详情弹层、孤儿 GPU 回收与低额度跳转免费模型入口。\n3. 移动端 Agents 列表草稿状态优化：\n   - 将原无文字草稿小圆点升级为清晰琥珀色「草稿 / Draft」状态徽标，空闲/完成态副行直接预览未发草稿与附件数量摘要。\n\nv1.5.109：\n1. 双桌面端（macOS 原生 + Windows/Web）Agent 对话界面 `TUI / Chat` 重构与全面对齐移动端：\n   - 顶栏模式切换由 `Terminal / Stream` 统一更名为 **`TUI / Chat`**，按 Agent 地址独立持久化上次退出模式（LRU 200 条，自动迁移旧值），并接入静默缓存预热实现秒切（macOS 底层 Metal 表面仅置 `opacity=0` 冻结尺寸不触发 PTY resize）。\n   - 修复 Chat 模式宽度未自适应问题：移除固定 `760px / 820px` 窄栏限制，随窗口与分屏宽度实时铺开（专注模式适当居中留白），代码块与表格容器支持横向滚动防撑破。\n   - 修复 Chat 模式未渲染完整输出内容问题：渲染全部非空轮次（含无 `reply` 的进行中/工具/问询轮次），补齐富文本 Markdown（标题/列表/引用/表格/代码块一键复制）、每轮内联工具步骤与展开 `chatStepDetail`（红绿 Diff、命令退出码与等宽输出、文件读取行号）、可点击文件卡片、互动 `ask` 选项按钮、「加载更早消息」、自动滚底与浮动「↓ 最新」及 `⌘F / Ctrl+F` Chat 内搜索。\n2. 桌面端其余移动端对齐项：\n   - macOS 侧边栏 `Working` 状态升级为持续线性旋转动画，不再显示静态圆弧。\n   - 双桌面端底部状态栏补齐宿主机 `Disk %`（`CPU · RAM · Disk`）。\n   - 双桌面端会话顶栏上下文胶囊对齐移动端高密度口径（存储告警显示 MB，1M 级窗口显示 K 绝对值，200K 级显示 `%`）。\n   - macOS 切换至已有草稿的会话时自动将光标定位到草稿末尾。\n   - 修复双桌面端窄侧边栏 History 视图中作用域切换行（Repo + Worktrees / This folder / All projects）与子页签栏折行问题，改为单行禁止折行并支持横向滚动，窄模式路径独立置下截断。\n3. 移动端前景通知去重：移除与顶部「需要你」大卡片重复叠加且易堆积的顶部窄版浮动通知条（AlertBanner），保留大卡片、底栏红点、前景声音/震动提示及后台单卡片推送。\n\nv1.5.108：\n1. 全端 `AGENTS.md` 彩色双态专属图标：\n   - 已有文件态（及全局规则）：皇家蓝宝石实心渐变规约页 + 冰蓝折角 + 纯白粗体 `A` + 暖金琥珀 6 齿齿轮徽章，辨识度与重要性一目了然。\n   - 缺失新建态：半透蓝图虚线框 + 蓝宝石 `A` + 翡翠绿实心 `+` 新建徽章，一眼识别当前项目尚无 `AGENTS.md` 并引导创建。\n2. 批量探测与全链路同步：Companion 新增 `POST /api/project/agents-md/batch`（并发 4、根目录命中零 `git` 子进程快路径，旧版自动降级单接口），打通移动端（首页项目头、Worktree 家族头、长按菜单、会话顶栏、上下文条、Info 弹窗与编辑横幅）、Windows/Web 与 macOS（侧边栏常驻轻显、右侧边栏），新建保存后图标立即翻转为蓝金齿轮态。",
-    "notes": "v1.5.110：\n1. 桌面端（macOS 原生 + Windows/Web）左侧主导航栏重设计：\n   - 移除「新建工作 / New Work」按钮，统一由顶部 History 右侧「+ 新建 Agent」创建。\n   - 导航栏宽度扩展至 `60px`，主导航与底部工具项统一升级为「图标 + 单行文字」。\n   - 点击及再次点击主导航项可直接开关左侧侧边栏（在非工作台中心页时自动切回工作台并展开侧栏；⌘1–⌘4 行为完全对齐）。\n2. 移动端首页余额统计迁移至 Host → Overview：\n   - 移除 Agents 列表顶部的余额与宿主机统计条，释放首屏空间；引擎配额与 Colab GPU 余额条统一置于 Host → Overview 顶部 3 列 KPI 下方，消除重复宿主机指标条并保留点击详情弹层、孤儿 GPU 回收与低额度跳转免费模型入口。\n3. 移动端 Agents 列表草稿状态优化：\n   - 将原无文字草稿小圆点升级为清晰琥珀色「草稿 / Draft」状态徽标，空闲/完成态副行直接预览未发草稿与附件数量摘要。",
+    "release_title": "17Vela v1.5.111",
+    "release_notes": "v1.5.111：\n1. 智能内存管理（全端 + Companion）：\n   - 移除双桌面端设置页中手动「8GB 省内存」开关，自动忽略并迁移旧版手动低内存预设。\n   - 根据宿主机实时内存占用/可用空间与各活跃 Coding Agent 实际 RSS 内存动态计算压力等级（宽松 / 正常 / 偏紧 / 高压）、Agent 内存预算及并发上限，自动执行四阶段调控：0-turn 空闲终端直接清理（不留休眠占位）→ 动态 idle 超时休眠 → 偏紧/高压按 RSS 最大优先回收 → 动态 `maxLive` LRU 兜底，并自动清理超过 14 天或超出 128 条的陈旧休眠记录。\n   - 双桌面端设置页透明展示宿主机 RAM%、Agent 占用/预算、当前压力策略与生效上限/空闲时间。\n2. 移动端 Agents 列表顶栏主机延迟胶囊：\n   - Companion 新增低开销 `GET /api/ping`（旧版自动降级 `/api/info`），移动端在 Host 名称后实时展示手机到主机 RTT 与网络类型（直连 / 中继 / 较慢 / 超时 / 重连中 / 离线），点击可立即重测（仅在首页可见且活跃时每 12s 探测）。\n\nv1.5.110：\n1. 桌面端（macOS 原生 + Windows/Web）左侧主导航栏重设计：\n   - 移除「新建工作 / New Work」按钮，统一由顶部 History 右侧「+ 新建 Agent」创建。\n   - 导航栏宽度扩展至 `60px`，主导航与底部工具项统一升级为「图标 + 单行文字」。\n   - 点击及再次点击主导航项可直接开关左侧侧边栏（在非工作台中心页时自动切回工作台并展开侧栏；⌘1–⌘4 行为完全对齐）。\n2. 移动端首页余额统计迁移至 Host → Overview：\n   - 移除 Agents 列表顶部的余额与宿主机统计条，释放首屏空间；引擎配额与 Colab GPU 余额条统一置于 Host → Overview 顶部 3 列 KPI 下方，消除重复宿主机指标条并保留点击详情弹层、孤儿 GPU 回收与低额度跳转免费模型入口。\n3. 移动端 Agents 列表草稿状态优化：\n   - 将原无文字草稿小圆点升级为清晰琥珀色「草稿 / Draft」状态徽标，空闲/完成态副行直接预览未发草稿与附件数量摘要。\n\nv1.5.109：\n1. 双桌面端（macOS 原生 + Windows/Web）Agent 对话界面 `TUI / Chat` 重构与全面对齐移动端：\n   - 顶栏模式切换由 `Terminal / Stream` 统一更名为 **`TUI / Chat`**，按 Agent 地址独立持久化上次退出模式（LRU 200 条，自动迁移旧值），并接入静默缓存预热实现秒切（macOS 底层 Metal 表面仅置 `opacity=0` 冻结尺寸不触发 PTY resize）。\n   - 修复 Chat 模式宽度未自适应问题：移除固定 `760px / 820px` 窄栏限制，随窗口与分屏宽度实时铺开（专注模式适当居中留白），代码块与表格容器支持横向滚动防撑破。\n   - 修复 Chat 模式未渲染完整输出内容问题：渲染全部非空轮次（含无 `reply` 的进行中/工具/问询轮次），补齐富文本 Markdown（标题/列表/引用/表格/代码块一键复制）、每轮内联工具步骤与展开 `chatStepDetail`（红绿 Diff、命令退出码与等宽输出、文件读取行号）、可点击文件卡片、互动 `ask` 选项按钮、「加载更早消息」、自动滚底与浮动「↓ 最新」及 `⌘F / Ctrl+F` Chat 内搜索。\n2. 桌面端其余移动端对齐项：\n   - macOS 侧边栏 `Working` 状态升级为持续线性旋转动画，不再显示静态圆弧。\n   - 双桌面端底部状态栏补齐宿主机 `Disk %`（`CPU · RAM · Disk`）。\n   - 双桌面端会话顶栏上下文胶囊对齐移动端高密度口径（存储告警显示 MB，1M 级窗口显示 K 绝对值，200K 级显示 `%`）。\n   - macOS 切换至已有草稿的会话时自动将光标定位到草稿末尾。\n   - 修复双桌面端窄侧边栏 History 视图中作用域切换行（Repo + Worktrees / This folder / All projects）与子页签栏折行问题，改为单行禁止折行并支持横向滚动，窄模式路径独立置下截断。\n3. 移动端前景通知去重：移除与顶部「需要你」大卡片重复叠加且易堆积的顶部窄版浮动通知条（AlertBanner），保留大卡片、底栏红点、前景声音/震动提示及后台单卡片推送。",
+    "notes": "v1.5.111：\n1. 智能内存管理（全端 + Companion）：\n   - 移除双桌面端设置页中手动「8GB 省内存」开关，自动忽略并迁移旧版手动低内存预设。\n   - 根据宿主机实时内存占用/可用空间与各活跃 Coding Agent 实际 RSS 内存动态计算压力等级（宽松 / 正常 / 偏紧 / 高压）、Agent 内存预算及并发上限，自动执行四阶段调控：0-turn 空闲终端直接清理（不留休眠占位）→ 动态 idle 超时休眠 → 偏紧/高压按 RSS 最大优先回收 → 动态 `maxLive` LRU 兜底，并自动清理超过 14 天或超出 128 条的陈旧休眠记录。\n   - 双桌面端设置页透明展示宿主机 RAM%、Agent 占用/预算、当前压力策略与生效上限/空闲时间。\n2. 移动端 Agents 列表顶栏主机延迟胶囊：\n   - Companion 新增低开销 `GET /api/ping`（旧版自动降级 `/api/info`），移动端在 Host 名称后实时展示手机到主机 RTT 与网络类型（直连 / 中继 / 较慢 / 超时 / 重连中 / 离线），点击可立即重测（仅在首页可见且活跃时每 12s 探测）。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.110/b179/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.111/b180/part-00.bin",
         "bytes": 8388608,
         "sha256": "e60c8004f6ec128f46fd5fb495c7945501c92a58c77732433dff4178a23ee14b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.110/b179/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.111/b180/part-01.bin",
         "bytes": 8388608,
         "sha256": "bfd3bb455eadb6a2efaa0eaf0e1f69a9c1ff307b529a4d5846027cb1f70dcd1e"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.110/b179/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.111/b180/part-02.bin",
         "bytes": 8388608,
-        "sha256": "4c1997439170946b5124231f66454233af459c64aa45cd13496823904659b362"
+        "sha256": "8bef0eb5be9989722c7d5485e30c8314b2fdf046d4a49bb7ac01bd63f973b73d"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.110/b179/part-03.bin",
-        "bytes": 3401117,
-        "sha256": "960abf86aa8a8be8ad00f76340618d3d48652bc4a2d2d9e4dea097dff2d8cc56"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.111/b180/part-03.bin",
+        "bytes": 3402663,
+        "sha256": "2652a720a3943a8b6af8588aba3a88bf861543514e58897a9820036a65332bad"
       }
     ]
   },
   "companion": {
-    "version": "1.5.110",
+    "version": "1.5.111",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-windows-amd64.exe"
@@ -59,48 +59,48 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.110-b179.apk",
-      "version": "1.5.110",
-      "version_code": 179,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/17Vela.apk.bin",
-      "bytes": 28566941,
-      "sha256": "25390252647d1f6b0a70532bc54c6a4311b53e84fe18a604af8635a562f54306"
+      "filename": "17Vela-1.5.111-b180.apk",
+      "version": "1.5.111",
+      "version_code": 180,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/17Vela.apk.bin",
+      "bytes": 28568487,
+      "sha256": "99684550e50df93618ed18bba36be0ad44f5f250e69c5c22b97433a333b42905"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.110",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/17Vela-Desktop.dmg",
+      "version": "1.5.111",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 36769869,
-      "sha256": "f432b4a5c81298e52227f4ff889c5460ea3432798ce11269ebfe11ec9c36f337",
+      "bytes": 36806350,
+      "sha256": "c200c588538cd10aa0e0d12af4648bd68e23cf7cf04605899fecd0c372419fd1",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.110",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.110/17Vela-Windows-Setup.exe",
+      "version": "1.5.111",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.111/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 17286680,
-      "sha256": "2138134defa6a7ec330b34a292ca77976913cf0070f7b8ce2c47ec5d9a8a5362",
+      "bytes": 17295776,
+      "sha256": "049542e49be30d662b4b760d5d25a1d6e33a0d96ac5894d2f5582beac31730eb",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.110/b179/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.111/b180/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "85ebd500a4fd01a8a9524806997d812a616039cc395cb54025b3e9e87c38a3a9"
+          "sha256": "fb85c9ecafb7d053fd5f9a8fde99d3993a5fbc3fa8af6dd21730a44a95d086d3"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.110/b179/win-part-01.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.111/b180/win-part-01.bin",
           "bytes": 8388608,
-          "sha256": "95983b37e0e8e1e5f81dd4795a6dddc1929b9b0c769f680dd6c18071c514e6a2"
+          "sha256": "9a828e9982d923f0714881a142b051bb84a2966264bd9e642934f21d46ebe548"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.110/b179/win-part-02.bin",
-          "bytes": 509464,
-          "sha256": "35afc745329ed0063810800990c7bb493b7bcd348b8d50e78bd01d8b6677f9cf"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.111/b180/win-part-02.bin",
+          "bytes": 518560,
+          "sha256": "92e0e9fe27d49bf3a2d80d8d432bcc5ff3030e61a5744c5cf09c16c52f15a9a0"
         }
       ]
     }

@@ -10,8 +10,11 @@
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://xzqttt.github.io/17vela/">
   <meta property="og:image" content="https://xzqttt.github.io/17vela/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="17Vela all-in-one AI assistant workspace on desktop and mobile">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xzqttt.github.io/17vela/assets/share.jpg">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/geist.woff2">
   <link rel="stylesheet" href="site.css">
@@ -19,6 +22,7 @@
   <script defer src="site.js"></script>
 </head>
 <body id="top">
+<a class="skip-link" href="#main-content"><span lang="en">Skip to main content</span><span lang="zh">跳至正文内容</span></a>
 <div id="wechat-tip" class="wechat-tip" hidden><span lang="en">In WeChat, tap “···” in the top right and choose “Open in Browser” to download the APK or open TestFlight.</span><span lang="zh">微信内无法直接下载或跳起 TestFlight：请点右上角「···」→「在浏览器中打开」后再操作。</span></div>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
@@ -46,12 +50,12 @@
         <span lang="en">中文</span><span lang="zh">English</span>
       </button>
       <button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu">
-        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
   <section class="hero">
     <div class="wrap split">
       <div class="intro">
@@ -67,7 +71,7 @@
           </div>
           <div class="actions">
             <a href="#setup" class="button primary" id="hero-primary"><svg aria-hidden="true"><use href="#arrow"/></svg><span id="hero-primary-label"><span lang="en">Get 17Vela</span><span lang="zh">获取 17Vela</span></span><small id="hero-version"></small></a>
-            <a href="#demo" class="button outline" id="watch"><svg aria-hidden="true"><use href="#play"/></svg><span lang="en">Watch demo</span><span lang="zh">观看演示</span><small>0:24</small></a>
+            <a href="#demo" class="button outline" id="watch"><svg aria-hidden="true"><use href="#play"/></svg><span lang="en">Watch demo</span><span lang="zh">观看演示</span><small>0:30</small></a>
             <a href="#setup" class="inline" id="hero-all-platforms" hidden><span lang="en">All platforms</span><span lang="zh">全部平台</span></a>
           </div>
           <p class="dl-meta" id="hero-meta"></p>
@@ -516,20 +520,21 @@
   <section id="demo">
     <div class="wrap block two tour">
       <div class="film">
-        <video controls playsinline preload="none" poster="assets/screen.webp" aria-label="17Vela demo" src="assets/demo.mp4">
+        <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/demo-poster.jpg" aria-label="17Vela 30-second product walkthrough across desktop and mobile" src="assets/demo.mp4">
           <track kind="captions" srclang="en" label="English" src="assets/en.vtt">
           <track kind="captions" srclang="zh" label="简体中文" src="assets/zh.vtt">
         </video>
       </div>
       <div>
-        <div class="label"><span lang="en">Product demo</span><span lang="zh">操作演示</span></div>
-        <h2><span lang="en">From prompt to approval.</span><span lang="zh">处理一次修改请求。</span></h2>
-        <p><span lang="en">Follow a login fix inside the Android app—from opening the offline sample workspace to approving an edit and jumping to the next alert. Silent capture recorded in the built-in sandbox.</span><span lang="zh">跟着录屏在 Android 端完成一次登录修复——从免配对进入内置沙盒示例、审批修改请求，到跳转下一条提醒（无声演示录制）。</span></p>
+        <div class="label"><span lang="en">Product demo</span><span lang="zh">产品演示</span></div>
+        <h2><span lang="en">Desktop to pocket in 30 seconds.</span><span lang="zh">30 秒看懂桌面到移动端全链路。</span></h2>
+        <p><span lang="en">Walk through 17Vela’s native desktop workbench, instant E2EE QR pairing, lock-screen approvals, live six-engine telemetry, and TestFlight / APK setup.</span><span lang="zh">快速了解 17Vela 原生桌面工作台、端到端加密扫码配对、锁屏快捷审批、六大引擎实时算力监控及 TestFlight / APK 安装方式。</span></p>
         <div class="chapters">
-          <button data-time="0"><time>00:00</time><span lang="en">Open “Try it” without pairing</span><span lang="zh">点「试一试」，无需配对</span></button>
-          <button data-time="4"><time>00:04</time><span lang="en">Review the login.ts request</span><span lang="zh">查看 login.ts 的修改请求</span></button>
-          <button data-time="7"><time>00:07</time><span lang="en">Approve once and check progress</span><span lang="zh">允许这一次，跟进执行进度</span></button>
-          <button data-time="15"><time>00:15</time><span lang="en">See the next alert and revisit the edit</span><span lang="zh">查看新提醒，回看刚才的编辑</span></button>
+          <button type="button" data-time="0"><time>00:00</time><span lang="en">Multi-pane native desktop workbench</span><span lang="zh">原生多窗口桌面工作台</span></button>
+          <button type="button" data-time="6"><time>00:06</time><span lang="en">Instant E2EE QR pairing (4-symbol SAS)</span><span lang="zh">扫码直连与四表情核验</span></button>
+          <button type="button" data-time="12"><time>00:12</time><span lang="en">Lock-screen Approve / Reject actions</span><span lang="zh">锁屏通知一键审批决策</span></button>
+          <button type="button" data-time="18"><time>00:18</time><span lang="en">6 engines, token cost &amp; cache insights</span><span lang="zh">六大引擎与 Token 实时统计</span></button>
+          <button type="button" data-time="24"><time>00:24</time><span lang="en">Install via TestFlight, APK &amp; Desktop</span><span lang="zh">TestFlight、APK 与桌面端获取</span></button>
         </div>
         <a class="inline" href="assets/demo.mp4" download><span lang="en">Download video (MP4)</span><span lang="zh">下载视频 (MP4)</span></a>
       </div>
@@ -648,7 +653,7 @@
   <a href="#top" class="brand"><img src="assets/icon.svg" alt="" width="24" height="24">17Vela</a>
   <a href="privacy.html"><span lang="en">Privacy</span><span lang="zh">隐私说明</span></a>
   <a href="manifest.json"><span lang="en">Release manifest</span><span lang="zh">版本清单</span></a>
-  <span style="font-size:12px;opacity:.72">by 17Flare · Built on herdr-core (Apache-2.0)</span>
+  <span class="footer-credit">by 17Flare · Built on herdr-core (Apache-2.0)</span>
 </footer>
 <dialog id="scan-sheet" aria-labelledby="scan-heading">
   <div class="scan-sheet-head">

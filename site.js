@@ -27,10 +27,13 @@ document.addEventListener('keydown', event => {
 const video = $('video')
 const chapters = [...document.querySelectorAll('[data-time]')]
 
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+const scrollBehavior = () => (reducedMotionQuery.matches ? 'auto' : 'smooth')
+
 function playAt(time) {
   video.currentTime = time
   video.play().catch(() => { /* Native controls and the MP4 link remain available. */ })
-  video.scrollIntoView({ block: 'center' })
+  video.scrollIntoView({ behavior: scrollBehavior(), block: 'center' })
 }
 
 $('#watch').onclick = event => {
@@ -191,7 +194,7 @@ function applyHeroOs(data) {
     if (allLink) allLink.hidden = false
     primary.onclick = event => {
       event.preventDefault()
-      $('#android-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      $('#android-card')?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' })
       if (!download.disabled && apk) download.click()
     }
   }
@@ -554,13 +557,23 @@ loadRelease()
 const scanSheet = $('#scan-sheet')
 const scanClose = $('#scan-close')
 const scanAndroidLink = $('#scan-android-link')
+let lastScanTrigger = null
+let skipScanFocusRestore = false
 if (scanSheet) {
   for (const button of document.querySelectorAll('[aria-controls="scan-sheet"]')) {
     button.onclick = () => {
+      lastScanTrigger = button
+      skipScanFocusRestore = false
       setMenu(false)
       if (!scanSheet.open) scanSheet.showModal()
     }
   }
+  scanSheet.addEventListener('close', () => {
+    if (!skipScanFocusRestore && lastScanTrigger && typeof lastScanTrigger.focus === 'function') {
+      lastScanTrigger.focus()
+    }
+    skipScanFocusRestore = false
+  })
   if (scanClose) scanClose.onclick = () => scanSheet.close()
   scanSheet.onclick = event => {
     if (event.target !== scanSheet) return
@@ -572,9 +585,11 @@ if (scanSheet) {
   if (scanAndroidLink) {
     scanAndroidLink.onclick = event => {
       event.preventDefault()
+      skipScanFocusRestore = true
       scanSheet.close()
       selectHeroOs('android')
-      $('#android-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      $('#android-card')?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' })
+      if (!download.disabled) download.focus({ preventScroll: true })
     }
   }
 }
@@ -644,7 +659,7 @@ document.addEventListener('locale', () => {
   if (tabsWrap) tabsWrap.setAttribute('aria-label', localize('Select platform', '选择平台'))
   if (scanClose) scanClose.setAttribute('aria-label', localize('Close QR code', '关闭二维码'))
   for (const track of video.textTracks) track.mode = track.language === language ? 'showing' : 'disabled'
-  video.setAttribute('aria-label', localize('Android sample workspace demo', 'Android 示例工作区演示'))
+  video.setAttribute('aria-label', localize('17Vela 30-second product walkthrough across desktop and mobile', '17Vela 桌面端与移动端 30 秒产品演示'))
   $('.phone img').alt = localize('17Vela mobile showing Claude Code approval and Codex running', '17Vela 移动端：Claude Code 等待授权，Codex 正在运行')
   search.placeholder = localize('Search Git, screenshots, tokens…', '搜索 Git、截图、额度…')
   search.setAttribute('aria-label', localize('Search all features', '搜索全部功能'))

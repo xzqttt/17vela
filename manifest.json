@@ -1,56 +1,56 @@
 {
   "name": "17Vela",
-  "version": "1.5.113",
-  "version_code": 182,
-  "release_title": "17Vela v1.5.113",
-  "release_notes": "v1.5.113：\n1. TODO 图标静默态修复与主题色数量角标：移除移动端顶栏 TODO 按钮在存在待办时长期保持选中高亮的 `active` 状态，恢复与历史/设置一致的静默态；全端（移动端 + macOS + Windows/Web）TODO 数量角标数字切换为当前主题主色并保留不透明底色防描边透出。\n2. 主导航 Agents 新增 `done` 任务数量徽标：全端主导航 `Agents` 新增已完成任务计数徽标（`done` 状态含置顶与未置顶），与需要处理的 `needsYou` 红点并存时自动分置左右两侧防重叠。\n\nv1.5.112：\n1. 移动端 Agents 顶栏延迟胶囊精简：仅保留 RTT 时间（如 `12ms` / `1.5s`），移除 `Relay / LAN / Slow` 文字前缀节省顶栏空间；正常延迟态统一使用当前主题主色。\n2. 移动端 Agent 对话框顶栏与底部输入框重排：将 TUI/Chat 切换键下移至底部输入框并整合按钮（折叠态精简为切换键/快捷键盘/+ 菜单，Git 收入 + 菜单，展开态保留 @ 与 / 快捷入口）；顶栏腾出空间升级为高辨识度「AGENTS.md / + AGENTS.md」文件名胶囊。\n\nv1.5.111：\n1. 智能内存管理（全端 + Companion）：\n   - 移除双桌面端设置页中手动「8GB 省内存」开关，自动忽略并迁移旧版手动低内存预设。\n   - 根据宿主机实时内存占用/可用空间与各活跃 Coding Agent 实际 RSS 内存动态计算压力等级（宽松 / 正常 / 偏紧 / 高压）、Agent 内存预算及并发上限，自动执行四阶段调控：0-turn 空闲终端直接清理（不留休眠占位）→ 动态 idle 超时休眠 → 偏紧/高压按 RSS 最大优先回收 → 动态 `maxLive` LRU 兜底，并自动清理超过 14 天或超出 128 条的陈旧休眠记录。\n   - 双桌面端设置页透明展示宿主机 RAM%、Agent 占用/预算、当前压力策略与生效上限/空闲时间。\n2. 移动端 Agents 列表顶栏主机延迟胶囊：\n   - Companion 新增低开销 `GET /api/ping`（旧版自动降级 `/api/info`），移动端在 Host 名称后实时展示手机到主机 RTT 与网络类型（直连 / 中继 / 较慢 / 超时 / 重连中 / 离线），点击可立即重测（仅在首页可见且活跃时每 12s 探测）。",
-  "commit": "a2181bd9",
-  "updated_at": "2026-12-31 13:46:45 +0800",
+  "version": "1.5.114",
+  "version_code": 183,
+  "release_title": "17Vela v1.5.114",
+  "release_notes": "v1.5.114：\n1. 移动端 Host → Overview 按 Linear Stream 原型彻底重构：\n   - 去除 Box-itis 浮层圆角卡片（Caffeinate 与全局 AGENTS.md 改为通栏发丝线行），移除底部 4 个冗余快捷命令（`git status` / `colab audit` / `Sleep host` / `Device Controls`）及隐藏设备控制抽屉。\n   - 顶部 3 列通栏 KPI（CPU / RAM / Disk）与 tab 底线齐平并补齐实时 3px 进度条（每 5s 自动刷新），Host 顶栏同步显示实时主机延迟胶囊。\n   - 将 AI 订阅额度与云端 GPU（Colab CU 余额、消耗速率、孤儿卡状态）升级为内联通栏进度条列表，低额度直接呈现免费模型跳转入口。\n   - 新增「主机状态与信息」通栏区块（在线可用状态/直连或中继/RTT 延迟点击重测、系统环境/核心/负载/版本、活跃智能体分类计数、可用内存与 Swap 摘要、Caffeinate 防休眠开关、全局 AGENTS.md 直达入口）与独立的「磁盘占用热点」比例条列表（支持点击目录钻取与文件复制路径）。\n\nv1.5.113：\n1. TODO 图标静默态修复与主题色数量角标：移除移动端顶栏 TODO 按钮在存在待办时长期保持选中高亮的 `active` 状态，恢复与历史/设置一致的静默态；全端（移动端 + macOS + Windows/Web）TODO 数量角标数字切换为当前主题主色并保留不透明底色防描边透出。\n2. 主导航 Agents 新增 `done` 任务数量徽标：全端主导航 `Agents` 新增已完成任务计数徽标（`done` 状态含置顶与未置顶），与需要处理的 `needsYou` 红点并存时自动分置左右两侧防重叠。\n\nv1.5.112：\n1. 移动端 Agents 顶栏延迟胶囊精简：仅保留 RTT 时间（如 `12ms` / `1.5s`），移除 `Relay / LAN / Slow` 文字前缀节省顶栏空间；正常延迟态统一使用当前主题主色。\n2. 移动端 Agent 对话框顶栏与底部输入框重排：将 TUI/Chat 切换键下移至底部输入框并整合按钮（折叠态精简为切换键/快捷键盘/+ 菜单，Git 收入 + 菜单，展开态保留 @ 与 / 快捷入口）；顶栏腾出空间升级为高辨识度「AGENTS.md / + AGENTS.md」文件名胶囊。",
+  "commit": "d8041968",
+  "updated_at": "2026-12-31 15:12:20 +0800",
   "apk": {
-    "filename": "17Vela-1.5.113-b182.apk",
+    "filename": "17Vela-1.5.114-b183.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28568713,
+    "bytes": 28572674,
     "mib": 27.25,
-    "sha256": "16ae5aa10d5a57cb8fd492573ac311fdda9b77e8a76b0ccfa33a38fd66ff3033",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/17Vela.apk.bin",
+    "sha256": "a5533fd81a37f7d8dfd24a7147e316c55515db3fde48b17831b8dfd0b812bd9f",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.113",
-    "release_notes": "v1.5.113：\n1. TODO 图标静默态修复与主题色数量角标：移除移动端顶栏 TODO 按钮在存在待办时长期保持选中高亮的 `active` 状态，恢复与历史/设置一致的静默态；全端（移动端 + macOS + Windows/Web）TODO 数量角标数字切换为当前主题主色并保留不透明底色防描边透出。\n2. 主导航 Agents 新增 `done` 任务数量徽标：全端主导航 `Agents` 新增已完成任务计数徽标（`done` 状态含置顶与未置顶），与需要处理的 `needsYou` 红点并存时自动分置左右两侧防重叠。\n\nv1.5.112：\n1. 移动端 Agents 顶栏延迟胶囊精简：仅保留 RTT 时间（如 `12ms` / `1.5s`），移除 `Relay / LAN / Slow` 文字前缀节省顶栏空间；正常延迟态统一使用当前主题主色。\n2. 移动端 Agent 对话框顶栏与底部输入框重排：将 TUI/Chat 切换键下移至底部输入框并整合按钮（折叠态精简为切换键/快捷键盘/+ 菜单，Git 收入 + 菜单，展开态保留 @ 与 / 快捷入口）；顶栏腾出空间升级为高辨识度「AGENTS.md / + AGENTS.md」文件名胶囊。\n\nv1.5.111：\n1. 智能内存管理（全端 + Companion）：\n   - 移除双桌面端设置页中手动「8GB 省内存」开关，自动忽略并迁移旧版手动低内存预设。\n   - 根据宿主机实时内存占用/可用空间与各活跃 Coding Agent 实际 RSS 内存动态计算压力等级（宽松 / 正常 / 偏紧 / 高压）、Agent 内存预算及并发上限，自动执行四阶段调控：0-turn 空闲终端直接清理（不留休眠占位）→ 动态 idle 超时休眠 → 偏紧/高压按 RSS 最大优先回收 → 动态 `maxLive` LRU 兜底，并自动清理超过 14 天或超出 128 条的陈旧休眠记录。\n   - 双桌面端设置页透明展示宿主机 RAM%、Agent 占用/预算、当前压力策略与生效上限/空闲时间。\n2. 移动端 Agents 列表顶栏主机延迟胶囊：\n   - Companion 新增低开销 `GET /api/ping`（旧版自动降级 `/api/info`），移动端在 Host 名称后实时展示手机到主机 RTT 与网络类型（直连 / 中继 / 较慢 / 超时 / 重连中 / 离线），点击可立即重测（仅在首页可见且活跃时每 12s 探测）。",
-    "notes": "v1.5.113：\n1. TODO 图标静默态修复与主题色数量角标：移除移动端顶栏 TODO 按钮在存在待办时长期保持选中高亮的 `active` 状态，恢复与历史/设置一致的静默态；全端（移动端 + macOS + Windows/Web）TODO 数量角标数字切换为当前主题主色并保留不透明底色防描边透出。\n2. 主导航 Agents 新增 `done` 任务数量徽标：全端主导航 `Agents` 新增已完成任务计数徽标（`done` 状态含置顶与未置顶），与需要处理的 `needsYou` 红点并存时自动分置左右两侧防重叠。",
+    "release_title": "17Vela v1.5.114",
+    "release_notes": "v1.5.114：\n1. 移动端 Host → Overview 按 Linear Stream 原型彻底重构：\n   - 去除 Box-itis 浮层圆角卡片（Caffeinate 与全局 AGENTS.md 改为通栏发丝线行），移除底部 4 个冗余快捷命令（`git status` / `colab audit` / `Sleep host` / `Device Controls`）及隐藏设备控制抽屉。\n   - 顶部 3 列通栏 KPI（CPU / RAM / Disk）与 tab 底线齐平并补齐实时 3px 进度条（每 5s 自动刷新），Host 顶栏同步显示实时主机延迟胶囊。\n   - 将 AI 订阅额度与云端 GPU（Colab CU 余额、消耗速率、孤儿卡状态）升级为内联通栏进度条列表，低额度直接呈现免费模型跳转入口。\n   - 新增「主机状态与信息」通栏区块（在线可用状态/直连或中继/RTT 延迟点击重测、系统环境/核心/负载/版本、活跃智能体分类计数、可用内存与 Swap 摘要、Caffeinate 防休眠开关、全局 AGENTS.md 直达入口）与独立的「磁盘占用热点」比例条列表（支持点击目录钻取与文件复制路径）。\n\nv1.5.113：\n1. TODO 图标静默态修复与主题色数量角标：移除移动端顶栏 TODO 按钮在存在待办时长期保持选中高亮的 `active` 状态，恢复与历史/设置一致的静默态；全端（移动端 + macOS + Windows/Web）TODO 数量角标数字切换为当前主题主色并保留不透明底色防描边透出。\n2. 主导航 Agents 新增 `done` 任务数量徽标：全端主导航 `Agents` 新增已完成任务计数徽标（`done` 状态含置顶与未置顶），与需要处理的 `needsYou` 红点并存时自动分置左右两侧防重叠。\n\nv1.5.112：\n1. 移动端 Agents 顶栏延迟胶囊精简：仅保留 RTT 时间（如 `12ms` / `1.5s`），移除 `Relay / LAN / Slow` 文字前缀节省顶栏空间；正常延迟态统一使用当前主题主色。\n2. 移动端 Agent 对话框顶栏与底部输入框重排：将 TUI/Chat 切换键下移至底部输入框并整合按钮（折叠态精简为切换键/快捷键盘/+ 菜单，Git 收入 + 菜单，展开态保留 @ 与 / 快捷入口）；顶栏腾出空间升级为高辨识度「AGENTS.md / + AGENTS.md」文件名胶囊。",
+    "notes": "v1.5.114：\n1. 移动端 Host → Overview 按 Linear Stream 原型彻底重构：\n   - 去除 Box-itis 浮层圆角卡片（Caffeinate 与全局 AGENTS.md 改为通栏发丝线行），移除底部 4 个冗余快捷命令（`git status` / `colab audit` / `Sleep host` / `Device Controls`）及隐藏设备控制抽屉。\n   - 顶部 3 列通栏 KPI（CPU / RAM / Disk）与 tab 底线齐平并补齐实时 3px 进度条（每 5s 自动刷新），Host 顶栏同步显示实时主机延迟胶囊。\n   - 将 AI 订阅额度与云端 GPU（Colab CU 余额、消耗速率、孤儿卡状态）升级为内联通栏进度条列表，低额度直接呈现免费模型跳转入口。\n   - 新增「主机状态与信息」通栏区块（在线可用状态/直连或中继/RTT 延迟点击重测、系统环境/核心/负载/版本、活跃智能体分类计数、可用内存与 Swap 摘要、Caffeinate 防休眠开关、全局 AGENTS.md 直达入口）与独立的「磁盘占用热点」比例条列表（支持点击目录钻取与文件复制路径）。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.113/b182/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.114/b183/part-00.bin",
         "bytes": 8388608,
         "sha256": "e60c8004f6ec128f46fd5fb495c7945501c92a58c77732433dff4178a23ee14b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.113/b182/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.114/b183/part-01.bin",
         "bytes": 8388608,
         "sha256": "bfd3bb455eadb6a2efaa0eaf0e1f69a9c1ff307b529a4d5846027cb1f70dcd1e"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.113/b182/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.114/b183/part-02.bin",
         "bytes": 8388608,
-        "sha256": "407b82c83a6325d494eeb6b0ac3e9f18b95a3b1eb817e792c02163244d17138f"
+        "sha256": "3df199d55e655aa56d6b2dfd905899534fb6728c3af1ccbe56261ce3ca600156"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.113/b182/part-03.bin",
-        "bytes": 3402889,
-        "sha256": "e10ca37549926316b6d016a97fd057c2b8f442665b6386bdaab9d1d78fe0c518"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.114/b183/part-03.bin",
+        "bytes": 3406850,
+        "sha256": "928c069553f0eb1bddfc27c15763acc6f6bd343f31ae2db6ae69c6395c7d86b3"
       }
     ]
   },
   "companion": {
-    "version": "1.5.113",
+    "version": "1.5.114",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-windows-amd64.exe"
@@ -59,48 +59,48 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.113-b182.apk",
-      "version": "1.5.113",
-      "version_code": 182,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/17Vela.apk.bin",
-      "bytes": 28568713,
-      "sha256": "16ae5aa10d5a57cb8fd492573ac311fdda9b77e8a76b0ccfa33a38fd66ff3033"
+      "filename": "17Vela-1.5.114-b183.apk",
+      "version": "1.5.114",
+      "version_code": 183,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/17Vela.apk.bin",
+      "bytes": 28572674,
+      "sha256": "a5533fd81a37f7d8dfd24a7147e316c55515db3fde48b17831b8dfd0b812bd9f"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.113",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/17Vela-Desktop.dmg",
+      "version": "1.5.114",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 36781014,
-      "sha256": "4cb2a8659f77c4a1aa7dc70f1424d43a70b29b177f2f3ca82a22c717dbccc7dd",
+      "bytes": 36781002,
+      "sha256": "03a6e911d398884050bbbc9639a340d5d572e3d85143ec845ea2caccb6728b29",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.113",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.113/17Vela-Windows-Setup.exe",
+      "version": "1.5.114",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.114/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 17295808,
-      "sha256": "2c66234155a608b57cbf4068b0d5ff039ecb948c17282a3244b205ae984775ca",
+      "bytes": 17295800,
+      "sha256": "58591a55009a07f4ca5e48e8c2b3e89a6f267208a91ad2fd12f0268b54f2b34b",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.113/b182/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.114/b183/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "0ce01df9040eebd7fa3c71f5ee403098a474f6918eaecf2f83dd01cb0dd88f85"
+          "sha256": "01a6c2ac03110b5612eb1d7caf6d9f51a034bf8b2f5699d20a257727f03ef711"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.113/b182/win-part-01.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.114/b183/win-part-01.bin",
           "bytes": 8388608,
-          "sha256": "e76b75663bd7c4ccf1cb0240da699f87fda8669ff44de49751950988f4e3fa5e"
+          "sha256": "cf95f6eea786d3a2e2b33269f0da8a2be44c5b6d9d633d6ac56012625ef1173b"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.113/b182/win-part-02.bin",
-          "bytes": 518592,
-          "sha256": "808a73aef166fcdff236fa0ad2aa099558d407434cbd4a9648641eb9e92d3f53"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.114/b183/win-part-02.bin",
+          "bytes": 518584,
+          "sha256": "2aa8e47db021311b20a9a89e8f43ccf898ee6a1f8cbb32d1f95cbfd553ae9b90"
         }
       ]
     }

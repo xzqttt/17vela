@@ -1,56 +1,56 @@
 {
   "name": "17Vela",
-  "version": "1.5.120",
-  "version_code": 191,
-  "release_title": "17Vela v1.5.120",
-  "release_notes": "v1.5.120：\n1. iOS 端通知体验追齐 Android：支持「批准 / 驳回」可操作通知按钮与启动期决策队列回放（`page.flushQuickDecisions`）、区分任务完成与待处理提示音及打断等级、补齐前台触感提示（`page.alertCue`）并在「设置 › 通知」开放 5 秒系统通知自测与直达系统设置入口。\n2. iOS 文件传输与视觉护眼追齐 Android：新增实时取消下载（`page.cancelFile`）与流式单文件落盘（避免大文件整包常驻内存，补齐节流进度与速度），校准深色启动/容器底色为 Linear Stream `#0E1013` 并同步窗口外观，同时接入护眼暗光档位硬件背光调节（切后台自动恢复系统亮度）。\n3. iOS 更新引导切至 Apple TestFlight：过期提示与「设置 › 关于」新增 TestFlight 公测通道行，点击直达公开邀请链接 `https://testflight.apple.com/join/5by2KfBJ`。\n4. 移除移动端 Agents 顶部、设置「关于」及推送中的桌面端更新提示：电脑端更新统一交由桌面端自身完成静默下载与升级，移动端不再弹出无法直接执行的桌面端更新横幅。\n5. 回退全端 Stats 与 Host 看板微图表改版（撤销 v1.5.119 样式变更），恢复此前更简洁直观的统计与主机视图及 DESIGN.md 规范。\n6. 彻底清除 `bogon` 占位主机名泄漏：Companion 网关首行清洗 `herdr-core` 返回的 `result.core.name` 并优先回退 macOS `scutil` 真实主机名，同步在统计服务、TailPocket 与移动端全入口（含 Agents 分组头、顶栏、Host 与设置）防御性过滤占位主机名。\n\nv1.5.119：\n1. 全端 Stats 与 Host 看板视觉精修（Linear Stream 四主题原生微图表）：引入零依赖细刻度峰值条（Tick Spark）、5 行点阵活跃图（Dot Matrix）与头名高亮进度条，仅高亮峰值/最新/头名项，其余保持中性灰，扫读层次更清晰。\n2. 放大核心 KPI 数字对比度（桌面端 24px / 移动端 20–22px，全量启用 tabular-nums 等宽对齐）；Windows/Web Stats 总览补齐 4 列发丝线 KPI 条；Host 总览在采集 ≥2 组真实轮询样本后实时显示 CPU/RAM 走势微图，统一极简空态。\n3. 固化 DESIGN.md §4.9 焦点微图表规范与 §9.2 数据清单逐层审查验收清单（保留全部真实数据口径、testID 与交互）。\n\nv1.5.118：\n1. 桌面端升级为两段式无感自动更新（macOS 原生 + Windows / Tauri，默认开启）：后台定时/唤醒/切回前台检测到新版本后自动静默下载、校验 SHA-256 与代码签名并提前解包预置（不阻塞主线程、不弹窗打断操作）。\n2. 退出自动生效 + 一键秒重启：正常退出桌面端（⌘Q / 关闭应用）时自动在后台完成原子替换（macOS 按需重启新版 Companion；Windows 通过静默 `/S /NOLAUNCH` 替换），下次打开即最新版；就绪后顶栏胶囊直接显示「重启 vX.Y.Z」，单击 1 秒瞬切重启，无需跳转设置或等待下载。\n3. 补齐启动期陈旧暂存包清理与 TOCTOU 二次验签/哈希保护，并保持 macOS DMG/AppTranslocation 及无写入权限目录的安全回退。",
-  "commit": "1177a2da",
-  "updated_at": "2026-12-31 22:37:08 +0800",
+  "version": "1.5.121",
+  "version_code": 192,
+  "release_title": "17Vela v1.5.121",
+  "release_notes": "v1.5.121：\n1. 精简移动端 Agents 列表界面：移除 All / Active / Idle 分类筛选栏下方重复显示的主机名称分组头，主机名统一只在顶部栏展示，列表首屏更清爽。\n2. 修复 macOS DMG 公证打包时偶发挂起问题（提交公证前自动清理 DMG 扩展属性）。\n\nv1.5.120：\n1. iOS 端通知体验追齐 Android：支持「批准 / 驳回」可操作通知按钮与启动期决策队列回放（`page.flushQuickDecisions`）、区分任务完成与待处理提示音及打断等级、补齐前台触感提示（`page.alertCue`）并在「设置 › 通知」开放 5 秒系统通知自测与直达系统设置入口。\n2. iOS 文件传输与视觉护眼追齐 Android：新增实时取消下载（`page.cancelFile`）与流式单文件落盘（避免大文件整包常驻内存，补齐节流进度与速度），校准深色启动/容器底色为 Linear Stream `#0E1013` 并同步窗口外观，同时接入护眼暗光档位硬件背光调节（切后台自动恢复系统亮度）。\n3. iOS 更新引导切至 Apple TestFlight：过期提示与「设置 › 关于」新增 TestFlight 公测通道行，点击直达公开邀请链接 `https://testflight.apple.com/join/5by2KfBJ`。\n4. 移除移动端 Agents 顶部、设置「关于」及推送中的桌面端更新提示：电脑端更新统一交由桌面端自身完成静默下载与升级，移动端不再弹出无法直接执行的桌面端更新横幅。\n5. 回退全端 Stats 与 Host 看板微图表改版（撤销 v1.5.119 样式变更），恢复此前更简洁直观的统计与主机视图及 DESIGN.md 规范。\n6. 彻底清除 `bogon` 占位主机名泄漏：Companion 网关首行清洗 `herdr-core` 返回的 `result.core.name` 并优先回退 macOS `scutil` 真实主机名，同步在统计服务、TailPocket 与移动端全入口（含 Agents 分组头、顶栏、Host 与设置）防御性过滤占位主机名。\n\nv1.5.119：\n1. 全端 Stats 与 Host 看板视觉精修（Linear Stream 四主题原生微图表）：引入零依赖细刻度峰值条（Tick Spark）、5 行点阵活跃图（Dot Matrix）与头名高亮进度条，仅高亮峰值/最新/头名项，其余保持中性灰，扫读层次更清晰。\n2. 放大核心 KPI 数字对比度（桌面端 24px / 移动端 20–22px，全量启用 tabular-nums 等宽对齐）；Windows/Web Stats 总览补齐 4 列发丝线 KPI 条；Host 总览在采集 ≥2 组真实轮询样本后实时显示 CPU/RAM 走势微图，统一极简空态。\n3. 固化 DESIGN.md §4.9 焦点微图表规范与 §9.2 数据清单逐层审查验收清单（保留全部真实数据口径、testID 与交互）。",
+  "commit": "d389fe31",
+  "updated_at": "2026-12-31 22:53:33 +0800",
   "apk": {
-    "filename": "17Vela-1.5.120-b191.apk",
+    "filename": "17Vela-1.5.121-b192.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28578179,
+    "bytes": 28577975,
     "mib": 27.25,
-    "sha256": "b7866caf7954ff22af6b91482f43460d0f118b4ca27fd729fab1d7ef710b547b",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/17Vela.apk.bin",
+    "sha256": "8e5fd66f517237db6a0b213137ac7315f34da7f1cf3dbfe1da432f03346ee953",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.120",
-    "release_notes": "v1.5.120：\n1. iOS 端通知体验追齐 Android：支持「批准 / 驳回」可操作通知按钮与启动期决策队列回放（`page.flushQuickDecisions`）、区分任务完成与待处理提示音及打断等级、补齐前台触感提示（`page.alertCue`）并在「设置 › 通知」开放 5 秒系统通知自测与直达系统设置入口。\n2. iOS 文件传输与视觉护眼追齐 Android：新增实时取消下载（`page.cancelFile`）与流式单文件落盘（避免大文件整包常驻内存，补齐节流进度与速度），校准深色启动/容器底色为 Linear Stream `#0E1013` 并同步窗口外观，同时接入护眼暗光档位硬件背光调节（切后台自动恢复系统亮度）。\n3. iOS 更新引导切至 Apple TestFlight：过期提示与「设置 › 关于」新增 TestFlight 公测通道行，点击直达公开邀请链接 `https://testflight.apple.com/join/5by2KfBJ`。\n4. 移除移动端 Agents 顶部、设置「关于」及推送中的桌面端更新提示：电脑端更新统一交由桌面端自身完成静默下载与升级，移动端不再弹出无法直接执行的桌面端更新横幅。\n5. 回退全端 Stats 与 Host 看板微图表改版（撤销 v1.5.119 样式变更），恢复此前更简洁直观的统计与主机视图及 DESIGN.md 规范。\n6. 彻底清除 `bogon` 占位主机名泄漏：Companion 网关首行清洗 `herdr-core` 返回的 `result.core.name` 并优先回退 macOS `scutil` 真实主机名，同步在统计服务、TailPocket 与移动端全入口（含 Agents 分组头、顶栏、Host 与设置）防御性过滤占位主机名。\n\nv1.5.119：\n1. 全端 Stats 与 Host 看板视觉精修（Linear Stream 四主题原生微图表）：引入零依赖细刻度峰值条（Tick Spark）、5 行点阵活跃图（Dot Matrix）与头名高亮进度条，仅高亮峰值/最新/头名项，其余保持中性灰，扫读层次更清晰。\n2. 放大核心 KPI 数字对比度（桌面端 24px / 移动端 20–22px，全量启用 tabular-nums 等宽对齐）；Windows/Web Stats 总览补齐 4 列发丝线 KPI 条；Host 总览在采集 ≥2 组真实轮询样本后实时显示 CPU/RAM 走势微图，统一极简空态。\n3. 固化 DESIGN.md §4.9 焦点微图表规范与 §9.2 数据清单逐层审查验收清单（保留全部真实数据口径、testID 与交互）。\n\nv1.5.118：\n1. 桌面端升级为两段式无感自动更新（macOS 原生 + Windows / Tauri，默认开启）：后台定时/唤醒/切回前台检测到新版本后自动静默下载、校验 SHA-256 与代码签名并提前解包预置（不阻塞主线程、不弹窗打断操作）。\n2. 退出自动生效 + 一键秒重启：正常退出桌面端（⌘Q / 关闭应用）时自动在后台完成原子替换（macOS 按需重启新版 Companion；Windows 通过静默 `/S /NOLAUNCH` 替换），下次打开即最新版；就绪后顶栏胶囊直接显示「重启 vX.Y.Z」，单击 1 秒瞬切重启，无需跳转设置或等待下载。\n3. 补齐启动期陈旧暂存包清理与 TOCTOU 二次验签/哈希保护，并保持 macOS DMG/AppTranslocation 及无写入权限目录的安全回退。",
-    "notes": "v1.5.120：\n1. iOS 端通知体验追齐 Android：支持「批准 / 驳回」可操作通知按钮与启动期决策队列回放（`page.flushQuickDecisions`）、区分任务完成与待处理提示音及打断等级、补齐前台触感提示（`page.alertCue`）并在「设置 › 通知」开放 5 秒系统通知自测与直达系统设置入口。\n2. iOS 文件传输与视觉护眼追齐 Android：新增实时取消下载（`page.cancelFile`）与流式单文件落盘（避免大文件整包常驻内存，补齐节流进度与速度），校准深色启动/容器底色为 Linear Stream `#0E1013` 并同步窗口外观，同时接入护眼暗光档位硬件背光调节（切后台自动恢复系统亮度）。\n3. iOS 更新引导切至 Apple TestFlight：过期提示与「设置 › 关于」新增 TestFlight 公测通道行，点击直达公开邀请链接 `https://testflight.apple.com/join/5by2KfBJ`。\n4. 移除移动端 Agents 顶部、设置「关于」及推送中的桌面端更新提示：电脑端更新统一交由桌面端自身完成静默下载与升级，移动端不再弹出无法直接执行的桌面端更新横幅。\n5. 回退全端 Stats 与 Host 看板微图表改版（撤销 v1.5.119 样式变更），恢复此前更简洁直观的统计与主机…",
+    "release_title": "17Vela v1.5.121",
+    "release_notes": "v1.5.121：\n1. 精简移动端 Agents 列表界面：移除 All / Active / Idle 分类筛选栏下方重复显示的主机名称分组头，主机名统一只在顶部栏展示，列表首屏更清爽。\n2. 修复 macOS DMG 公证打包时偶发挂起问题（提交公证前自动清理 DMG 扩展属性）。\n\nv1.5.120：\n1. iOS 端通知体验追齐 Android：支持「批准 / 驳回」可操作通知按钮与启动期决策队列回放（`page.flushQuickDecisions`）、区分任务完成与待处理提示音及打断等级、补齐前台触感提示（`page.alertCue`）并在「设置 › 通知」开放 5 秒系统通知自测与直达系统设置入口。\n2. iOS 文件传输与视觉护眼追齐 Android：新增实时取消下载（`page.cancelFile`）与流式单文件落盘（避免大文件整包常驻内存，补齐节流进度与速度），校准深色启动/容器底色为 Linear Stream `#0E1013` 并同步窗口外观，同时接入护眼暗光档位硬件背光调节（切后台自动恢复系统亮度）。\n3. iOS 更新引导切至 Apple TestFlight：过期提示与「设置 › 关于」新增 TestFlight 公测通道行，点击直达公开邀请链接 `https://testflight.apple.com/join/5by2KfBJ`。\n4. 移除移动端 Agents 顶部、设置「关于」及推送中的桌面端更新提示：电脑端更新统一交由桌面端自身完成静默下载与升级，移动端不再弹出无法直接执行的桌面端更新横幅。\n5. 回退全端 Stats 与 Host 看板微图表改版（撤销 v1.5.119 样式变更），恢复此前更简洁直观的统计与主机视图及 DESIGN.md 规范。\n6. 彻底清除 `bogon` 占位主机名泄漏：Companion 网关首行清洗 `herdr-core` 返回的 `result.core.name` 并优先回退 macOS `scutil` 真实主机名，同步在统计服务、TailPocket 与移动端全入口（含 Agents 分组头、顶栏、Host 与设置）防御性过滤占位主机名。\n\nv1.5.119：\n1. 全端 Stats 与 Host 看板视觉精修（Linear Stream 四主题原生微图表）：引入零依赖细刻度峰值条（Tick Spark）、5 行点阵活跃图（Dot Matrix）与头名高亮进度条，仅高亮峰值/最新/头名项，其余保持中性灰，扫读层次更清晰。\n2. 放大核心 KPI 数字对比度（桌面端 24px / 移动端 20–22px，全量启用 tabular-nums 等宽对齐）；Windows/Web Stats 总览补齐 4 列发丝线 KPI 条；Host 总览在采集 ≥2 组真实轮询样本后实时显示 CPU/RAM 走势微图，统一极简空态。\n3. 固化 DESIGN.md §4.9 焦点微图表规范与 §9.2 数据清单逐层审查验收清单（保留全部真实数据口径、testID 与交互）。",
+    "notes": "v1.5.121：\n1. 精简移动端 Agents 列表界面：移除 All / Active / Idle 分类筛选栏下方重复显示的主机名称分组头，主机名统一只在顶部栏展示，列表首屏更清爽。\n2. 修复 macOS DMG 公证打包时偶发挂起问题（提交公证前自动清理 DMG 扩展属性）。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.120/b191/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.121/b192/part-00.bin",
         "bytes": 8388608,
         "sha256": "e60c8004f6ec128f46fd5fb495c7945501c92a58c77732433dff4178a23ee14b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.120/b191/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.121/b192/part-01.bin",
         "bytes": 8388608,
         "sha256": "bfd3bb455eadb6a2efaa0eaf0e1f69a9c1ff307b529a4d5846027cb1f70dcd1e"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.120/b191/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.121/b192/part-02.bin",
         "bytes": 8388608,
-        "sha256": "424a2f7fa269b0d86ee02382c9facf2525f8446a4fa014197222a87b75761bcc"
+        "sha256": "bb1d3535d6738d0b83790ed52e6c4ac1bc62fe24cb3a34b53c0814762617b92b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.120/b191/part-03.bin",
-        "bytes": 3412355,
-        "sha256": "c57cddb5f882f6a57432ecc31affa5917a770fcba5a67dbcf6c5fa193e915997"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.121/b192/part-03.bin",
+        "bytes": 3412151,
+        "sha256": "5a3f22828ace3411605f92e4c5041fb502163afc7764e8d44d4083b374d2d031"
       }
     ]
   },
   "companion": {
-    "version": "1.5.120",
+    "version": "1.5.121",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-windows-amd64.exe"
@@ -59,48 +59,48 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.120-b191.apk",
-      "version": "1.5.120",
-      "version_code": 191,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/17Vela.apk.bin",
-      "bytes": 28578179,
-      "sha256": "b7866caf7954ff22af6b91482f43460d0f118b4ca27fd729fab1d7ef710b547b"
+      "filename": "17Vela-1.5.121-b192.apk",
+      "version": "1.5.121",
+      "version_code": 192,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/17Vela.apk.bin",
+      "bytes": 28577975,
+      "sha256": "8e5fd66f517237db6a0b213137ac7315f34da7f1cf3dbfe1da432f03346ee953"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.120",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/17Vela-Desktop.dmg",
+      "version": "1.5.121",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 36976481,
-      "sha256": "da1d0e727b5b6ae6fb036cc5e7bdb820af29d09a11232270280d88b45f0036c8",
+      "bytes": 36976491,
+      "sha256": "d5f482f83a5c4cba6402b8e7ad46ec70203272c6b9137591ee522518c70a4290",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.120",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.120/17Vela-Windows-Setup.exe",
+      "version": "1.5.121",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.121/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 17338840,
-      "sha256": "e1448ba4390b1c2721f33dbcb2eca407509fb87473b7f7a8aa4f3c24eed43bab",
+      "bytes": 17332784,
+      "sha256": "664c59a311f49bc95632f1d2455a5e68f239cfba95ffc3e8b7591cd0634e3a4d",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.120/b191/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.121/b192/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "079fb26987d9fa5a1a52aa92329f6750ec682873cfb49c54bfd4455aa21889a5"
+          "sha256": "2e32957fafefb718095bdd148c62f1136c19aaece9dd93c1430256abed1b2782"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.120/b191/win-part-01.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.121/b192/win-part-01.bin",
           "bytes": 8388608,
-          "sha256": "fcf01c39986202c7e73bd3757ab9982bbd08124480ee70e6531fcf772c64dc0b"
+          "sha256": "69a2509c19ca8da3efed488b34b6a8d853aee5f8d8b11dc8cc9aba5be3558032"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.120/b191/win-part-02.bin",
-          "bytes": 561624,
-          "sha256": "d052403b3d22fc2cbb182a17d1abf2225365c9dc1803f1e380f2e6ab99b9fc4c"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.121/b192/win-part-02.bin",
+          "bytes": 555568,
+          "sha256": "8ee364d73251fec6164b9907b4438f6513e1c30d2ea54c5b5bdac635383e9da8"
         }
       ]
     }

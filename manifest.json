@@ -1,56 +1,56 @@
 {
   "name": "17Vela",
-  "version": "1.5.116",
-  "version_code": 185,
-  "release_title": "17Vela v1.5.116",
-  "release_notes": "v1.5.116：\n1. 全端统一概念：移除「New Work / 新建工作 / 新任务 / 工作总览」概念与重复标签入口，所有发起任务入口统一为「新建 Agent / New Agent」。\n2. 移动端：`NewSheet`、目录选择器、待办「新建 Agent」、新手引导与首页 `+` FAB 统一使用「新建 Agent / New Agent」文案与「启动 Agent」动作。\n3. 双桌面端（macOS 原生 + Windows/Web）：移除顶栏「新建工作 / 新任务」标签与 `⌘⇧O / Ctrl+Shift+O` 总览页，空窗格启动页升级为「新建 Agent」并支持「高级选项」透传当前仓库/任务/引擎；Windows/Web 补齐 `⌘N / Ctrl+Shift+N`（非终端聚焦下支持 `Ctrl+N`）快捷创建。\n\nv1.5.115：\n1. 统一目录层级（全端 + Companion）：以 **Workspace** 为根目录（默认宿主机当前用户目录下的 `~/Vela`），子目录自上而下依次为：`Workspace 根目录`（`~/Vela`）→ `项目目录`（`~/Vela/projects`）→ `附件和交付物`（`~/Vela/files`）→ **`Worktree 目录`**（`~/Vela/worktrees`）。\n2. 移除移动端「高级目录设置」折叠，改为 Linear Stream 通栏直出 4 项目录配置；全端修改 Workspace 根目录时，未单独自定义的子目录自动实时跟随。\n3. Companion `/api/workspace/dirs` 与鉴权后 `/api/info` 新增 `worktreesDir`，纳入文件安全允许根目录、`capabilities` 缓存及 `gitops` Worktree 创建根目录（保留旧版 `ProjectsDir/_worktrees` 兼容回退）。\n\nv1.5.114：\n1. 移动端 Host → Overview 按 Linear Stream 原型彻底重构：\n   - 去除 Box-itis 浮层圆角卡片（Caffeinate 与全局 AGENTS.md 改为通栏发丝线行），移除底部 4 个冗余快捷命令（`git status` / `colab audit` / `Sleep host` / `Device Controls`）及隐藏设备控制抽屉。\n   - 顶部 3 列通栏 KPI（CPU / RAM / Disk）与 tab 底线齐平并补齐实时 3px 进度条（每 5s 自动刷新），Host 顶栏同步显示实时主机延迟胶囊。\n   - 将 AI 订阅额度与云端 GPU（Colab CU 余额、消耗速率、孤儿卡状态）升级为内联通栏进度条列表，低额度直接呈现免费模型跳转入口。\n   - 新增「主机状态与信息」通栏区块（在线可用状态/直连或中继/RTT 延迟点击重测、系统环境/核心/负载/版本、活跃智能体分类计数、可用内存与 Swap 摘要、Caffeinate 防休眠开关、全局 AGENTS.md 直达入口）与独立的「磁盘占用热点」比例条列表（支持点击目录钻取与文件复制路径）。",
-  "commit": "040645fc",
-  "updated_at": "2026-12-31 16:37:51 +0800",
+  "version": "1.5.117",
+  "version_code": 186,
+  "release_title": "17Vela v1.5.117",
+  "release_notes": "v1.5.117：\n1. 全端记忆每个 Agent 的 TUI 与 Chat 阅读行数（Android / iOS / macOS 原生 / Windows / Web）：退出、切换 Agent、切换 TUI/Chat 模式、退后台或重启应用时自动记录当前停留位置（LRU 200 条独立本地持久化，不触发多余重绘）。\n2. 再次进入同一 Agent 时直接恢复至上次停留的 TUI 或 Chat 行数：TUI 自动按需拉取足够回放历史并采用多行内容指纹锚点精准对齐（容忍新增输出与顶部裁剪，跳过底部幽灵快照闪现）；Chat 按 `turnId + 偏移`（回退 `scrollY`）精确恢复，同时修复 `display: none` 切换复位问题。\n3. 若退出时处于实时底部则重进保持跟随最新输出；任何手动滚动、触摸、输入、点击「最新」或搜索跳转立即取消挂起恢复，绝不抢占操作。\n\nv1.5.116：\n1. 全端统一概念：移除「New Work / 新建工作 / 新任务 / 工作总览」概念与重复标签入口，所有发起任务入口统一为「新建 Agent / New Agent」。\n2. 移动端：`NewSheet`、目录选择器、待办「新建 Agent」、新手引导与首页 `+` FAB 统一使用「新建 Agent / New Agent」文案与「启动 Agent」动作。\n3. 双桌面端（macOS 原生 + Windows/Web）：移除顶栏「新建工作 / 新任务」标签与 `⌘⇧O / Ctrl+Shift+O` 总览页，空窗格启动页升级为「新建 Agent」并支持「高级选项」透传当前仓库/任务/引擎；Windows/Web 补齐 `⌘N / Ctrl+Shift+N`（非终端聚焦下支持 `Ctrl+N`）快捷创建。\n\nv1.5.115：\n1. 统一目录层级（全端 + Companion）：以 **Workspace** 为根目录（默认宿主机当前用户目录下的 `~/Vela`），子目录自上而下依次为：`Workspace 根目录`（`~/Vela`）→ `项目目录`（`~/Vela/projects`）→ `附件和交付物`（`~/Vela/files`）→ **`Worktree 目录`**（`~/Vela/worktrees`）。\n2. 移除移动端「高级目录设置」折叠，改为 Linear Stream 通栏直出 4 项目录配置；全端修改 Workspace 根目录时，未单独自定义的子目录自动实时跟随。\n3. Companion `/api/workspace/dirs` 与鉴权后 `/api/info` 新增 `worktreesDir`，纳入文件安全允许根目录、`capabilities` 缓存及 `gitops` Worktree 创建根目录（保留旧版 `ProjectsDir/_worktrees` 兼容回退）。",
+  "commit": "bae5df79",
+  "updated_at": "2026-12-31 19:24:00 +0800",
   "apk": {
-    "filename": "17Vela-1.5.116-b185.apk",
+    "filename": "17Vela-1.5.117-b186.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28572945,
+    "bytes": 28576903,
     "mib": 27.25,
-    "sha256": "ce0290fa17e1a954b055f6cbdfff6fb0cea3e2329730161095aa07378313a4dd",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/17Vela.apk.bin",
+    "sha256": "a1a7935f3b92142d7c14db74801446ae6c3c91c342ff0c0552acf4df2039b171",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.116",
-    "release_notes": "v1.5.116：\n1. 全端统一概念：移除「New Work / 新建工作 / 新任务 / 工作总览」概念与重复标签入口，所有发起任务入口统一为「新建 Agent / New Agent」。\n2. 移动端：`NewSheet`、目录选择器、待办「新建 Agent」、新手引导与首页 `+` FAB 统一使用「新建 Agent / New Agent」文案与「启动 Agent」动作。\n3. 双桌面端（macOS 原生 + Windows/Web）：移除顶栏「新建工作 / 新任务」标签与 `⌘⇧O / Ctrl+Shift+O` 总览页，空窗格启动页升级为「新建 Agent」并支持「高级选项」透传当前仓库/任务/引擎；Windows/Web 补齐 `⌘N / Ctrl+Shift+N`（非终端聚焦下支持 `Ctrl+N`）快捷创建。\n\nv1.5.115：\n1. 统一目录层级（全端 + Companion）：以 **Workspace** 为根目录（默认宿主机当前用户目录下的 `~/Vela`），子目录自上而下依次为：`Workspace 根目录`（`~/Vela`）→ `项目目录`（`~/Vela/projects`）→ `附件和交付物`（`~/Vela/files`）→ **`Worktree 目录`**（`~/Vela/worktrees`）。\n2. 移除移动端「高级目录设置」折叠，改为 Linear Stream 通栏直出 4 项目录配置；全端修改 Workspace 根目录时，未单独自定义的子目录自动实时跟随。\n3. Companion `/api/workspace/dirs` 与鉴权后 `/api/info` 新增 `worktreesDir`，纳入文件安全允许根目录、`capabilities` 缓存及 `gitops` Worktree 创建根目录（保留旧版 `ProjectsDir/_worktrees` 兼容回退）。\n\nv1.5.114：\n1. 移动端 Host → Overview 按 Linear Stream 原型彻底重构：\n   - 去除 Box-itis 浮层圆角卡片（Caffeinate 与全局 AGENTS.md 改为通栏发丝线行），移除底部 4 个冗余快捷命令（`git status` / `colab audit` / `Sleep host` / `Device Controls`）及隐藏设备控制抽屉。\n   - 顶部 3 列通栏 KPI（CPU / RAM / Disk）与 tab 底线齐平并补齐实时 3px 进度条（每 5s 自动刷新），Host 顶栏同步显示实时主机延迟胶囊。\n   - 将 AI 订阅额度与云端 GPU（Colab CU 余额、消耗速率、孤儿卡状态）升级为内联通栏进度条列表，低额度直接呈现免费模型跳转入口。\n   - 新增「主机状态与信息」通栏区块（在线可用状态/直连或中继/RTT 延迟点击重测、系统环境/核心/负载/版本、活跃智能体分类计数、可用内存与 Swap 摘要、Caffeinate 防休眠开关、全局 AGENTS.md 直达入口）与独立的「磁盘占用热点」比例条列表（支持点击目录钻取与文件复制路径）。",
-    "notes": "v1.5.116：\n1. 全端统一概念：移除「New Work / 新建工作 / 新任务 / 工作总览」概念与重复标签入口，所有发起任务入口统一为「新建 Agent / New Agent」。\n2. 移动端：`NewSheet`、目录选择器、待办「新建 Agent」、新手引导与首页 `+` FAB 统一使用「新建 Agent / New Agent」文案与「启动 Agent」动作。\n3. 双桌面端（macOS 原生 + Windows/Web）：移除顶栏「新建工作 / 新任务」标签与 `⌘⇧O / Ctrl+Shift+O` 总览页，空窗格启动页升级为「新建 Agent」并支持「高级选项」透传当前仓库/任务/引擎；Windows/Web 补齐 `⌘N / Ctrl+Shift+N`（非终端聚焦下支持 `Ctrl+N`）快捷创建。",
+    "release_title": "17Vela v1.5.117",
+    "release_notes": "v1.5.117：\n1. 全端记忆每个 Agent 的 TUI 与 Chat 阅读行数（Android / iOS / macOS 原生 / Windows / Web）：退出、切换 Agent、切换 TUI/Chat 模式、退后台或重启应用时自动记录当前停留位置（LRU 200 条独立本地持久化，不触发多余重绘）。\n2. 再次进入同一 Agent 时直接恢复至上次停留的 TUI 或 Chat 行数：TUI 自动按需拉取足够回放历史并采用多行内容指纹锚点精准对齐（容忍新增输出与顶部裁剪，跳过底部幽灵快照闪现）；Chat 按 `turnId + 偏移`（回退 `scrollY`）精确恢复，同时修复 `display: none` 切换复位问题。\n3. 若退出时处于实时底部则重进保持跟随最新输出；任何手动滚动、触摸、输入、点击「最新」或搜索跳转立即取消挂起恢复，绝不抢占操作。\n\nv1.5.116：\n1. 全端统一概念：移除「New Work / 新建工作 / 新任务 / 工作总览」概念与重复标签入口，所有发起任务入口统一为「新建 Agent / New Agent」。\n2. 移动端：`NewSheet`、目录选择器、待办「新建 Agent」、新手引导与首页 `+` FAB 统一使用「新建 Agent / New Agent」文案与「启动 Agent」动作。\n3. 双桌面端（macOS 原生 + Windows/Web）：移除顶栏「新建工作 / 新任务」标签与 `⌘⇧O / Ctrl+Shift+O` 总览页，空窗格启动页升级为「新建 Agent」并支持「高级选项」透传当前仓库/任务/引擎；Windows/Web 补齐 `⌘N / Ctrl+Shift+N`（非终端聚焦下支持 `Ctrl+N`）快捷创建。\n\nv1.5.115：\n1. 统一目录层级（全端 + Companion）：以 **Workspace** 为根目录（默认宿主机当前用户目录下的 `~/Vela`），子目录自上而下依次为：`Workspace 根目录`（`~/Vela`）→ `项目目录`（`~/Vela/projects`）→ `附件和交付物`（`~/Vela/files`）→ **`Worktree 目录`**（`~/Vela/worktrees`）。\n2. 移除移动端「高级目录设置」折叠，改为 Linear Stream 通栏直出 4 项目录配置；全端修改 Workspace 根目录时，未单独自定义的子目录自动实时跟随。\n3. Companion `/api/workspace/dirs` 与鉴权后 `/api/info` 新增 `worktreesDir`，纳入文件安全允许根目录、`capabilities` 缓存及 `gitops` Worktree 创建根目录（保留旧版 `ProjectsDir/_worktrees` 兼容回退）。",
+    "notes": "v1.5.117：\n1. 全端记忆每个 Agent 的 TUI 与 Chat 阅读行数（Android / iOS / macOS 原生 / Windows / Web）：退出、切换 Agent、切换 TUI/Chat 模式、退后台或重启应用时自动记录当前停留位置（LRU 200 条独立本地持久化，不触发多余重绘）。\n2. 再次进入同一 Agent 时直接恢复至上次停留的 TUI 或 Chat 行数：TUI 自动按需拉取足够回放历史并采用多行内容指纹锚点精准对齐（容忍新增输出与顶部裁剪，跳过底部幽灵快照闪现）；Chat 按 `turnId + 偏移`（回退 `scrollY`）精确恢复，同时修复 `display: none` 切换复位问题。\n3. 若退出时处于实时底部则重进保持跟随最新输出；任何手动滚动、触摸、输入、点击「最新」或搜索跳转立即取消挂起恢复，绝不抢占操作。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.116/b185/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.117/b186/part-00.bin",
         "bytes": 8388608,
         "sha256": "e60c8004f6ec128f46fd5fb495c7945501c92a58c77732433dff4178a23ee14b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.116/b185/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.117/b186/part-01.bin",
         "bytes": 8388608,
         "sha256": "bfd3bb455eadb6a2efaa0eaf0e1f69a9c1ff307b529a4d5846027cb1f70dcd1e"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.116/b185/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.117/b186/part-02.bin",
         "bytes": 8388608,
-        "sha256": "8074262d15624a85df157c8ee2b43b5ec0248c8407430934ecfb004d5d584b8c"
+        "sha256": "93ff49e30ea86f3bc53b244e144cfec181d6a8b34cab3c5508f4da6e787c6225"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.116/b185/part-03.bin",
-        "bytes": 3407121,
-        "sha256": "c8dc25c1113a5517cf9a594493848a17a44f41c36e8aee592704573d19aec211"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.117/b186/part-03.bin",
+        "bytes": 3411079,
+        "sha256": "e0a107fd36113eb1a6f43fc0f27588e9f346f82d9763aa97239b82c4290bac84"
       }
     ]
   },
   "companion": {
-    "version": "1.5.116",
+    "version": "1.5.117",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-windows-amd64.exe"
@@ -59,48 +59,48 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.116-b185.apk",
-      "version": "1.5.116",
-      "version_code": 185,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/17Vela.apk.bin",
-      "bytes": 28572945,
-      "sha256": "ce0290fa17e1a954b055f6cbdfff6fb0cea3e2329730161095aa07378313a4dd"
+      "filename": "17Vela-1.5.117-b186.apk",
+      "version": "1.5.117",
+      "version_code": 186,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/17Vela.apk.bin",
+      "bytes": 28576903,
+      "sha256": "a1a7935f3b92142d7c14db74801446ae6c3c91c342ff0c0552acf4df2039b171"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.116",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/17Vela-Desktop.dmg",
+      "version": "1.5.117",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 36808541,
-      "sha256": "f66b76af069fd808cc40becca71b34b2d29b74a182075c4ff9ef0cce810d9a60",
+      "bytes": 36773304,
+      "sha256": "4e4c569acaf43f126b0bc1c405ecc3b4c07119ffe6e5bbda4623ca514ab02ef4",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.116",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.116/17Vela-Windows-Setup.exe",
+      "version": "1.5.117",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.117/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 17297224,
-      "sha256": "16f772577e972a8cea6cf063623c241579c69e38123e93d665914ce1029e367f",
+      "bytes": 17298672,
+      "sha256": "af0fbf45d644d5583c0ea365f73448db92549feffaf28d094fcae372ce89f82d",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.116/b185/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.117/b186/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "13e4b4b50330eac8ffcd459ab7a6c3962283e1c667e616e96626ccc6e928d33b"
+          "sha256": "d90c39a6216da4e727bd692731a4f8b656736d82a6c05a51d607a927e643844f"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.116/b185/win-part-01.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.117/b186/win-part-01.bin",
           "bytes": 8388608,
-          "sha256": "0d2a01c6d2b43e8034a923ae10ed05e662c2d8854361b3816d0d2ff1b7ed6558"
+          "sha256": "02137455ac9ee0423a0a03e313e516fa47fe2cac494724f18d36e3d35ce38272"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.116/b185/win-part-02.bin",
-          "bytes": 520008,
-          "sha256": "317794df7c4336e2f6483feb7ae0dff0b033ec6f0fda06c379282f760f2703e4"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.117/b186/win-part-02.bin",
+          "bytes": 521456,
+          "sha256": "b49dda07a7a7465b3b6a55cc5cce9a90e8423f119a962cc0c5f2a65bacd8e003"
         }
       ]
     }

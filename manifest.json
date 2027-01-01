@@ -1,56 +1,56 @@
 {
   "name": "17Vela",
-  "version": "1.5.123",
-  "version_code": 194,
-  "release_title": "17Vela v1.5.123",
-  "release_notes": "v1.5.123：\n1. 全端（Android / iOS / macOS / Windows）项目列表统一升级为两行清晰层级：首行完整展示项目名称（取消单行截断并释放悬停按钮静默占位），次行以小字等宽字体左对齐展示当前 Git 分支（含 `main`/`master`，折叠与展开常驻，非 Git 目录保持简洁单行）。\n2. 修复移动端项目列表在项目名与仓库目录不一致或会话跨仓 `cd` 时重复拼接或泄漏无关仓库名的问题，独立 Worktree 空间自动溯源显示主项目名称与 `wt · <branch>` 分支副标题。\n\nv1.5.122：\n1. 全端四主题 WCAG AA 对比度校准与语义填充/文字色分离（`vela-graphite`、`frost`、`warm-slate`、`midnight` 及 8 组与状态色隔离的非语义项目色相），显著提升浅色与暗色下的文字通透度与可读性。\n2. 新增 17Vela 专属视觉母题：确定性 7 柱项目标识 `PulseprintMark` 与比例上下文节拍波 `ContextBudgetWave`（覆盖移动端、macOS 与 Windows 侧边栏/首页、状态栏及健康提醒条）。\n3. 审计轨迹、交付物与提示词历史全面升级为康奈尔编辑排版（左栏纵线 + 几何符号/字重/斜体替代冗余胶囊与套框），并新增桌面端原子 UI 组件库、四主题画廊与 `axe-core`/对比度自动护栏。\n\nv1.5.121：\n1. 精简移动端 Agents 列表界面：移除 All / Active / Idle 分类筛选栏下方重复显示的主机名称分组头，主机名统一只在顶部栏展示，列表首屏更清爽。\n2. 修复 macOS DMG 公证打包时偶发挂起问题（提交公证前自动清理 DMG 扩展属性）。",
-  "commit": "dca90a69",
-  "updated_at": "2027-01-01 09:55:51 +0800",
+  "version": "1.5.124",
+  "version_code": 195,
+  "release_title": "17Vela v1.5.124",
+  "release_notes": "v1.5.124：\n1. 全端（Android / iOS / macOS / Windows）新增单机智能分支 / Worktree 隔离策略：同一宿主机上启动特性分支时，若主仓空闲且干净则直接在主仓切换（不新建多余目录），若主仓存在活跃会话或未提交改动则自动隔离至独立 Worktree，并提供一键覆写切换（「改用独立 Worktree」/「改为切主仓」）。\n2. 关联 Worktree 生命周期闭环升级：Companion 仅在多 Worktree 仓库探测工作区洁净与合入状态，各端对已合入且干净的关联 Worktree 提供一键安全清理（移除目录并执行 `git branch -d` 删除已合入分支，安全保留未合入分支与受保护主分支）。\n\nv1.5.123：\n1. 全端（Android / iOS / macOS / Windows）项目列表统一升级为两行清晰层级：首行完整展示项目名称（取消单行截断并释放悬停按钮静默占位），次行以小字等宽字体左对齐展示当前 Git 分支（含 `main`/`master`，折叠与展开常驻，非 Git 目录保持简洁单行）。\n2. 修复移动端项目列表在项目名与仓库目录不一致或会话跨仓 `cd` 时重复拼接或泄漏无关仓库名的问题，独立 Worktree 空间自动溯源显示主项目名称与 `wt · <branch>` 分支副标题。\n\nv1.5.122：\n1. 全端四主题 WCAG AA 对比度校准与语义填充/文字色分离（`vela-graphite`、`frost`、`warm-slate`、`midnight` 及 8 组与状态色隔离的非语义项目色相），显著提升浅色与暗色下的文字通透度与可读性。\n2. 新增 17Vela 专属视觉母题：确定性 7 柱项目标识 `PulseprintMark` 与比例上下文节拍波 `ContextBudgetWave`（覆盖移动端、macOS 与 Windows 侧边栏/首页、状态栏及健康提醒条）。\n3. 审计轨迹、交付物与提示词历史全面升级为康奈尔编辑排版（左栏纵线 + 几何符号/字重/斜体替代冗余胶囊与套框），并新增桌面端原子 UI 组件库、四主题画廊与 `axe-core`/对比度自动护栏。",
+  "commit": "518a7a99",
+  "updated_at": "2027-01-01 11:14:31 +0800",
   "apk": {
-    "filename": "17Vela-1.5.123-b194.apk",
+    "filename": "17Vela-1.5.124-b195.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28581040,
+    "bytes": 28583584,
     "mib": 27.26,
-    "sha256": "8ee082ed7c0ab4241a0f914c396db6f35980c2c5bbfe08560fbd4efedd9028ea",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/17Vela.apk.bin",
+    "sha256": "867fedb35d7bce2111b5f18ee68fb5b371287aa149ed1007875ae35f1c1bc310",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.123",
-    "release_notes": "v1.5.123：\n1. 全端（Android / iOS / macOS / Windows）项目列表统一升级为两行清晰层级：首行完整展示项目名称（取消单行截断并释放悬停按钮静默占位），次行以小字等宽字体左对齐展示当前 Git 分支（含 `main`/`master`，折叠与展开常驻，非 Git 目录保持简洁单行）。\n2. 修复移动端项目列表在项目名与仓库目录不一致或会话跨仓 `cd` 时重复拼接或泄漏无关仓库名的问题，独立 Worktree 空间自动溯源显示主项目名称与 `wt · <branch>` 分支副标题。\n\nv1.5.122：\n1. 全端四主题 WCAG AA 对比度校准与语义填充/文字色分离（`vela-graphite`、`frost`、`warm-slate`、`midnight` 及 8 组与状态色隔离的非语义项目色相），显著提升浅色与暗色下的文字通透度与可读性。\n2. 新增 17Vela 专属视觉母题：确定性 7 柱项目标识 `PulseprintMark` 与比例上下文节拍波 `ContextBudgetWave`（覆盖移动端、macOS 与 Windows 侧边栏/首页、状态栏及健康提醒条）。\n3. 审计轨迹、交付物与提示词历史全面升级为康奈尔编辑排版（左栏纵线 + 几何符号/字重/斜体替代冗余胶囊与套框），并新增桌面端原子 UI 组件库、四主题画廊与 `axe-core`/对比度自动护栏。\n\nv1.5.121：\n1. 精简移动端 Agents 列表界面：移除 All / Active / Idle 分类筛选栏下方重复显示的主机名称分组头，主机名统一只在顶部栏展示，列表首屏更清爽。\n2. 修复 macOS DMG 公证打包时偶发挂起问题（提交公证前自动清理 DMG 扩展属性）。",
-    "notes": "v1.5.123：\n1. 全端（Android / iOS / macOS / Windows）项目列表统一升级为两行清晰层级：首行完整展示项目名称（取消单行截断并释放悬停按钮静默占位），次行以小字等宽字体左对齐展示当前 Git 分支（含 `main`/`master`，折叠与展开常驻，非 Git 目录保持简洁单行）。\n2. 修复移动端项目列表在项目名与仓库目录不一致或会话跨仓 `cd` 时重复拼接或泄漏无关仓库名的问题，独立 Worktree 空间自动溯源显示主项目名称与 `wt · <branch>` 分支副标题。",
+    "release_title": "17Vela v1.5.124",
+    "release_notes": "v1.5.124：\n1. 全端（Android / iOS / macOS / Windows）新增单机智能分支 / Worktree 隔离策略：同一宿主机上启动特性分支时，若主仓空闲且干净则直接在主仓切换（不新建多余目录），若主仓存在活跃会话或未提交改动则自动隔离至独立 Worktree，并提供一键覆写切换（「改用独立 Worktree」/「改为切主仓」）。\n2. 关联 Worktree 生命周期闭环升级：Companion 仅在多 Worktree 仓库探测工作区洁净与合入状态，各端对已合入且干净的关联 Worktree 提供一键安全清理（移除目录并执行 `git branch -d` 删除已合入分支，安全保留未合入分支与受保护主分支）。\n\nv1.5.123：\n1. 全端（Android / iOS / macOS / Windows）项目列表统一升级为两行清晰层级：首行完整展示项目名称（取消单行截断并释放悬停按钮静默占位），次行以小字等宽字体左对齐展示当前 Git 分支（含 `main`/`master`，折叠与展开常驻，非 Git 目录保持简洁单行）。\n2. 修复移动端项目列表在项目名与仓库目录不一致或会话跨仓 `cd` 时重复拼接或泄漏无关仓库名的问题，独立 Worktree 空间自动溯源显示主项目名称与 `wt · <branch>` 分支副标题。\n\nv1.5.122：\n1. 全端四主题 WCAG AA 对比度校准与语义填充/文字色分离（`vela-graphite`、`frost`、`warm-slate`、`midnight` 及 8 组与状态色隔离的非语义项目色相），显著提升浅色与暗色下的文字通透度与可读性。\n2. 新增 17Vela 专属视觉母题：确定性 7 柱项目标识 `PulseprintMark` 与比例上下文节拍波 `ContextBudgetWave`（覆盖移动端、macOS 与 Windows 侧边栏/首页、状态栏及健康提醒条）。\n3. 审计轨迹、交付物与提示词历史全面升级为康奈尔编辑排版（左栏纵线 + 几何符号/字重/斜体替代冗余胶囊与套框），并新增桌面端原子 UI 组件库、四主题画廊与 `axe-core`/对比度自动护栏。",
+    "notes": "v1.5.124：\n1. 全端（Android / iOS / macOS / Windows）新增单机智能分支 / Worktree 隔离策略：同一宿主机上启动特性分支时，若主仓空闲且干净则直接在主仓切换（不新建多余目录），若主仓存在活跃会话或未提交改动则自动隔离至独立 Worktree，并提供一键覆写切换（「改用独立 Worktree」/「改为切主仓」）。\n2. 关联 Worktree 生命周期闭环升级：Companion 仅在多 Worktree 仓库探测工作区洁净与合入状态，各端对已合入且干净的关联 Worktree 提供一键安全清理（移除目录并执行 `git branch -d` 删除已合入分支，安全保留未合入分支与受保护主分支）。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.123/b194/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.124/b195/part-00.bin",
         "bytes": 8388608,
         "sha256": "e60c8004f6ec128f46fd5fb495c7945501c92a58c77732433dff4178a23ee14b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.123/b194/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.124/b195/part-01.bin",
         "bytes": 8388608,
         "sha256": "bfd3bb455eadb6a2efaa0eaf0e1f69a9c1ff307b529a4d5846027cb1f70dcd1e"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.123/b194/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.124/b195/part-02.bin",
         "bytes": 8388608,
-        "sha256": "ae860208b2075e63c8b86fa2ba0f39e166d001a44563e922a9eaf3e3d33bff3d"
+        "sha256": "e718928cc15dc4fa83109e833cd15f06e84b58f618f446371e24d64f913ada4d"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.123/b194/part-03.bin",
-        "bytes": 3415216,
-        "sha256": "a15e0137c7638a1ce66a2dbc6b193465a4c4ac2c26804b17b36a56a9e94b1694"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.124/b195/part-03.bin",
+        "bytes": 3417760,
+        "sha256": "3d69b9880b89740e7f287079513897741f31fd61171959774018309c628468ce"
       }
     ]
   },
   "companion": {
-    "version": "1.5.123",
+    "version": "1.5.124",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-windows-amd64.exe"
@@ -59,48 +59,48 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.123-b194.apk",
-      "version": "1.5.123",
-      "version_code": 194,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/17Vela.apk.bin",
-      "bytes": 28581040,
-      "sha256": "8ee082ed7c0ab4241a0f914c396db6f35980c2c5bbfe08560fbd4efedd9028ea"
+      "filename": "17Vela-1.5.124-b195.apk",
+      "version": "1.5.124",
+      "version_code": 195,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/17Vela.apk.bin",
+      "bytes": 28583584,
+      "sha256": "867fedb35d7bce2111b5f18ee68fb5b371287aa149ed1007875ae35f1c1bc310"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.123",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/17Vela-Desktop.dmg",
+      "version": "1.5.124",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 36915059,
-      "sha256": "566eddde2108b782d39fc1d9536129e66de7716e8b0ad9ae6750598fea8e3019",
+      "bytes": 37020729,
+      "sha256": "a6270b949f5d8a03491a2b2e736eec45ea8efaf7020b4df15a16e297bb82812c",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.123",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.123/17Vela-Windows-Setup.exe",
+      "version": "1.5.124",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.124/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 17353032,
-      "sha256": "97bf55e49c76ff44927dd362ee79ba7d8a11bda3bf4bbad2bc434d6486d5713b",
+      "bytes": 17354072,
+      "sha256": "a18839f60b52f771536216369279043e4f0a1b933d151011cb00010b91c994c0",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.123/b194/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.124/b195/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "8d3f95d74f3faf4c08658f8fb0a035e1bbe1941872e67200f0de4ad9210931e5"
+          "sha256": "fb20124c3a022d0098c6d59b30c33f061efd2e4b14b37f58c394e8882eb0bd87"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.123/b194/win-part-01.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.124/b195/win-part-01.bin",
           "bytes": 8388608,
-          "sha256": "63891a152d6884b2c730ea18382e8cf8ae9ed8046ee6583a2c980b3a4c2a0248"
+          "sha256": "f645d53454c85b651315415ba9bf9119f108c2ca19b338101f465ab56b7130ad"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.123/b194/win-part-02.bin",
-          "bytes": 575816,
-          "sha256": "4f052834013b1516157bc4517ab31e3cb780cd8e38fb2d28f7aa25c6be9c4275"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.124/b195/win-part-02.bin",
+          "bytes": 576856,
+          "sha256": "5985b95b900085aae0efbdbb13ae5139c8249d229ca86ca92059d9e451341f96"
         }
       ]
     }

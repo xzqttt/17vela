@@ -1,56 +1,56 @@
 {
   "name": "17Vela",
-  "version": "1.5.131",
-  "version_code": 202,
-  "release_title": "17Vela v1.5.131",
-  "release_notes": "v1.5.131：\n1. 休眠（Sleeping）任务改为按正常项目与正常 Agent 列表展示（Android / iOS / macOS / Windows）：归并至所属项目或独立休眠项目组，全端新增 Sleeping 筛选 Tab，支持与折叠/全部折叠、搜索及排序联动。\n2. 修复全端 Agent 最后更新时间记录不准问题：全链路接入 herdr-core 的 status_ms，消除重连/重复状态/标题旋转动画误刷及唤醒时间被 PTY created_ms 覆盖；按主机隔离移动端缓存并隔离 OpenCode 共享 DB 时间，自动治愈旧版重启污染时间。\n3. 修复 Agent 列表展示准确性：移动端补齐 Antigravity status.title、修正项目折叠计数与完成状态点并扩大底部留白消除 FAB 遮挡；全端单分支项目去重分支名，Desktop 补齐 Blocked 筛选，自动过滤旧版仅 shell 采样的 <20 MB 异常内存值。\n\nv1.5.130：\n1. 修复自适应休眠策略与内存统计：内存宽松及未承压时不再按空闲超时清空全部任务，仅在内存压力或超上限时按需回收并保护未读完成任务；改为统计完整 Agent 子进程树 RSS（≥ 1024 MB 自动按 GB 显示）并修复活跃计数漏算。\n2. 全端（Android / iOS / macOS / Windows）Agents 列表顶部搜索按钮左侧新增一键全部收起/展开按钮，移动端无活跃任务但存在项目时保持筛选栏常显。\n3. 修复休眠唤醒（Tap to wake）在原 worktree 目录已清理时错误退回 ~ 主目录的问题，改为优先按有效目录与主仓路径精准恢复。\n4. 移动端顶栏升级为「极简低语」双行融合布局（维持 48px 高度不变）：将主机延迟与 CPU / 内存 / 硬盘占用合并至主机名下方，超阈值自动高亮，点击可展开非重排硬件与网络详情浮层。\n\nv1.5.129：\n1. Agents 列表中，项目名称左侧换成了带双眼的文件夹。两侧短柱和颜色随项目变化，方便辨认不同项目。单个 Agent 的状态和引擎图标保持原样。",
-  "commit": "7f29f93c",
-  "updated_at": "2027-01-02 19:02:30 +0800",
+  "version": "1.5.132",
+  "version_code": 203,
+  "release_title": "17Vela v1.5.132",
+  "release_notes": "v1.5.132：\n1. macOS System LaunchDaemon / LaunchAgent 守护进程支持免 sudo 同 PID 原地热重启（自动解析新安装二进制），并在 Host → Services 列表置顶展示 com.17flare.vela.companion.system，原子更新 .app 后无需 root 即可一键切到新版。\n\nv1.5.131：\n1. 休眠（Sleeping）任务改为按正常项目与正常 Agent 列表展示（Android / iOS / macOS / Windows）：归并至所属项目或独立休眠项目组，全端新增 Sleeping 筛选 Tab，支持与折叠/全部折叠、搜索及排序联动。\n2. 修复全端 Agent 最后更新时间记录不准问题：全链路接入 herdr-core 的 status_ms，消除重连/重复状态/标题旋转动画误刷及唤醒时间被 PTY created_ms 覆盖；按主机隔离移动端缓存并隔离 OpenCode 共享 DB 时间，自动治愈旧版重启污染时间。\n3. 修复 Agent 列表展示准确性：移动端补齐 Antigravity status.title、修正项目折叠计数与完成状态点并扩大底部留白消除 FAB 遮挡；全端单分支项目去重分支名，Desktop 补齐 Blocked 筛选，自动过滤旧版仅 shell 采样的 <20 MB 异常内存值。\n\nv1.5.130：\n1. 修复自适应休眠策略与内存统计：内存宽松及未承压时不再按空闲超时清空全部任务，仅在内存压力或超上限时按需回收并保护未读完成任务；改为统计完整 Agent 子进程树 RSS（≥ 1024 MB 自动按 GB 显示）并修复活跃计数漏算。\n2. 全端（Android / iOS / macOS / Windows）Agents 列表顶部搜索按钮左侧新增一键全部收起/展开按钮，移动端无活跃任务但存在项目时保持筛选栏常显。\n3. 修复休眠唤醒（Tap to wake）在原 worktree 目录已清理时错误退回 ~ 主目录的问题，改为优先按有效目录与主仓路径精准恢复。\n4. 移动端顶栏升级为「极简低语」双行融合布局（维持 48px 高度不变）：将主机延迟与 CPU / 内存 / 硬盘占用合并至主机名下方，超阈值自动高亮，点击可展开非重排硬件与网络详情浮层。",
+  "commit": "4f083ac3",
+  "updated_at": "2027-01-02 20:40:20 +0800",
   "apk": {
-    "filename": "17Vela-1.5.131-b202.apk",
+    "filename": "17Vela-1.5.132-b203.apk",
     "asset_name": "17Vela.apk",
-    "bytes": 28601069,
+    "bytes": 28601072,
     "mib": 27.28,
-    "sha256": "207c83c2e99ba18b2a78f0d7dba1a6f6f092984374b712ba719434dc903ee482",
-    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/17Vela.apk.bin",
+    "sha256": "0813081ea9f6be9cb9080252bb50c87c807b8d4e235888d566fca4de432775e8",
+    "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/17Vela.apk.bin",
     "github_url": "",
-    "release_title": "17Vela v1.5.131",
-    "release_notes": "v1.5.131：\n1. 休眠（Sleeping）任务改为按正常项目与正常 Agent 列表展示（Android / iOS / macOS / Windows）：归并至所属项目或独立休眠项目组，全端新增 Sleeping 筛选 Tab，支持与折叠/全部折叠、搜索及排序联动。\n2. 修复全端 Agent 最后更新时间记录不准问题：全链路接入 herdr-core 的 status_ms，消除重连/重复状态/标题旋转动画误刷及唤醒时间被 PTY created_ms 覆盖；按主机隔离移动端缓存并隔离 OpenCode 共享 DB 时间，自动治愈旧版重启污染时间。\n3. 修复 Agent 列表展示准确性：移动端补齐 Antigravity status.title、修正项目折叠计数与完成状态点并扩大底部留白消除 FAB 遮挡；全端单分支项目去重分支名，Desktop 补齐 Blocked 筛选，自动过滤旧版仅 shell 采样的 <20 MB 异常内存值。\n\nv1.5.130：\n1. 修复自适应休眠策略与内存统计：内存宽松及未承压时不再按空闲超时清空全部任务，仅在内存压力或超上限时按需回收并保护未读完成任务；改为统计完整 Agent 子进程树 RSS（≥ 1024 MB 自动按 GB 显示）并修复活跃计数漏算。\n2. 全端（Android / iOS / macOS / Windows）Agents 列表顶部搜索按钮左侧新增一键全部收起/展开按钮，移动端无活跃任务但存在项目时保持筛选栏常显。\n3. 修复休眠唤醒（Tap to wake）在原 worktree 目录已清理时错误退回 ~ 主目录的问题，改为优先按有效目录与主仓路径精准恢复。\n4. 移动端顶栏升级为「极简低语」双行融合布局（维持 48px 高度不变）：将主机延迟与 CPU / 内存 / 硬盘占用合并至主机名下方，超阈值自动高亮，点击可展开非重排硬件与网络详情浮层。\n\nv1.5.129：\n1. Agents 列表中，项目名称左侧换成了带双眼的文件夹。两侧短柱和颜色随项目变化，方便辨认不同项目。单个 Agent 的状态和引擎图标保持原样。",
-    "notes": "v1.5.131：\n1. 休眠（Sleeping）任务改为按正常项目与正常 Agent 列表展示（Android / iOS / macOS / Windows）：归并至所属项目或独立休眠项目组，全端新增 Sleeping 筛选 Tab，支持与折叠/全部折叠、搜索及排序联动。\n2. 修复全端 Agent 最后更新时间记录不准问题：全链路接入 herdr-core 的 status_ms，消除重连/重复状态/标题旋转动画误刷及唤醒时间被 PTY created_ms 覆盖；按主机隔离移动端缓存并隔离 OpenCode 共享 DB 时间，自动治愈旧版重启污染时间。\n3. 修复 Agent 列表展示准确性：移动端补齐 Antigravity status.title、修正项目折叠计数与完成状态点并扩大底部留白消除 FAB 遮挡；全端单分支项目去重分支名，Desktop 补齐 Blocked 筛选，自动过滤旧版仅 shell 采样的 <20 MB 异常内存值。",
+    "release_title": "17Vela v1.5.132",
+    "release_notes": "v1.5.132：\n1. macOS System LaunchDaemon / LaunchAgent 守护进程支持免 sudo 同 PID 原地热重启（自动解析新安装二进制），并在 Host → Services 列表置顶展示 com.17flare.vela.companion.system，原子更新 .app 后无需 root 即可一键切到新版。\n\nv1.5.131：\n1. 休眠（Sleeping）任务改为按正常项目与正常 Agent 列表展示（Android / iOS / macOS / Windows）：归并至所属项目或独立休眠项目组，全端新增 Sleeping 筛选 Tab，支持与折叠/全部折叠、搜索及排序联动。\n2. 修复全端 Agent 最后更新时间记录不准问题：全链路接入 herdr-core 的 status_ms，消除重连/重复状态/标题旋转动画误刷及唤醒时间被 PTY created_ms 覆盖；按主机隔离移动端缓存并隔离 OpenCode 共享 DB 时间，自动治愈旧版重启污染时间。\n3. 修复 Agent 列表展示准确性：移动端补齐 Antigravity status.title、修正项目折叠计数与完成状态点并扩大底部留白消除 FAB 遮挡；全端单分支项目去重分支名，Desktop 补齐 Blocked 筛选，自动过滤旧版仅 shell 采样的 <20 MB 异常内存值。\n\nv1.5.130：\n1. 修复自适应休眠策略与内存统计：内存宽松及未承压时不再按空闲超时清空全部任务，仅在内存压力或超上限时按需回收并保护未读完成任务；改为统计完整 Agent 子进程树 RSS（≥ 1024 MB 自动按 GB 显示）并修复活跃计数漏算。\n2. 全端（Android / iOS / macOS / Windows）Agents 列表顶部搜索按钮左侧新增一键全部收起/展开按钮，移动端无活跃任务但存在项目时保持筛选栏常显。\n3. 修复休眠唤醒（Tap to wake）在原 worktree 目录已清理时错误退回 ~ 主目录的问题，改为优先按有效目录与主仓路径精准恢复。\n4. 移动端顶栏升级为「极简低语」双行融合布局（维持 48px 高度不变）：将主机延迟与 CPU / 内存 / 硬盘占用合并至主机名下方，超阈值自动高亮，点击可展开非重排硬件与网络详情浮层。",
+    "notes": "v1.5.132：\n1. macOS System LaunchDaemon / LaunchAgent 守护进程支持免 sudo 同 PID 原地热重启（自动解析新安装二进制），并在 Host → Services 列表置顶展示 com.17flare.vela.companion.system，原子更新 .app 后无需 root 即可一键切到新版。",
     "chunks": [
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.131/b202/part-00.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.132/b203/part-00.bin",
         "bytes": 8388608,
         "sha256": "e60c8004f6ec128f46fd5fb495c7945501c92a58c77732433dff4178a23ee14b"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.131/b202/part-01.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.132/b203/part-01.bin",
         "bytes": 8388608,
         "sha256": "838fe9362350194e38f98c87f022a6b66b7f31531e02e96e6185d0d2f46e835f"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.131/b202/part-02.bin",
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.132/b203/part-02.bin",
         "bytes": 8388608,
-        "sha256": "10999b9f4681d621eabaa46091f6cd739b9f19cb7fd7bdb18a35f28aa9b47e60"
+        "sha256": "262a71dccb065f3942f7414910f3f45d2116ef0b662e62a4dd16429f0113bbbe"
       },
       {
-        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.131/b202/part-03.bin",
-        "bytes": 3435245,
-        "sha256": "83aca1a6696f409694fa3199d728b49fd12eab6729f602a044e02397b50be782"
+        "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.132/b203/part-03.bin",
+        "bytes": 3435248,
+        "sha256": "8705f2aeadbd44aca1f52ac0a87301018010f707c21cbffbf67b78560c536682"
       }
     ]
   },
   "companion": {
-    "version": "1.5.131",
+    "version": "1.5.132",
     "latest_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json",
     "latest_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/latest.json.sig",
-    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/latest.json",
-    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/latest.json.sig",
+    "versioned_manifest": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/latest.json",
+    "versioned_sig": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/latest.json.sig",
     "latest_apk": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela.apk.bin",
     "assets": [
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/17vela-macos-arm64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/17vela-macos-amd64",
-      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/17vela-windows-amd64.exe",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/17vela-macos-arm64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/17vela-macos-amd64",
+      "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/17vela-windows-amd64.exe",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-arm64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-macos-amd64",
       "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17vela-windows-amd64.exe"
@@ -59,48 +59,48 @@
   },
   "platforms": {
     "android": {
-      "filename": "17Vela-1.5.131-b202.apk",
-      "version": "1.5.131",
-      "version_code": 202,
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/17Vela.apk.bin",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/17Vela.apk.bin",
-      "bytes": 28601069,
-      "sha256": "207c83c2e99ba18b2a78f0d7dba1a6f6f092984374b712ba719434dc903ee482"
+      "filename": "17Vela-1.5.132-b203.apk",
+      "version": "1.5.132",
+      "version_code": 203,
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/17Vela.apk.bin",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/17Vela.apk.bin",
+      "bytes": 28601072,
+      "sha256": "0813081ea9f6be9cb9080252bb50c87c807b8d4e235888d566fca4de432775e8"
     },
     "macos": {
       "filename": "17Vela-Desktop.dmg",
-      "version": "1.5.131",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/17Vela-Desktop.dmg",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/17Vela-Desktop.dmg",
+      "version": "1.5.132",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/17Vela-Desktop.dmg",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/17Vela-Desktop.dmg",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Desktop.dmg",
-      "bytes": 37298003,
-      "sha256": "14f6417278cc6ab009004286722e28898b02f30bc60923cae3e91cea88fd7643",
+      "bytes": 37303087,
+      "sha256": "2acfe5af54dd1d00998f94f0ac1b38010e478659e4e4d711276576ba0d9c4dc2",
       "arch": "arm64"
     },
     "windows": {
       "filename": "17Vela-Windows-Setup.exe",
-      "version": "1.5.131",
-      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/17Vela-Windows-Setup.exe",
-      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.131/17Vela-Windows-Setup.exe",
+      "version": "1.5.132",
+      "url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/17Vela-Windows-Setup.exe",
+      "tos_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/download/v1.5.132/17Vela-Windows-Setup.exe",
       "latest_url": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/latest/download/17Vela-Windows-Setup.exe",
-      "bytes": 17423240,
-      "sha256": "12cf422b1c65b16864704144d6ade3c7ff2bc0c16e48cf95666b266b6d15d118",
+      "bytes": 17424672,
+      "sha256": "aa2d61f5ffe843d9d56f2d018c8afe53ed25336c5b0642836ed26664fe3497a1",
       "arch": "x64",
       "chunks": [
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.131/b202/win-part-00.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.132/b203/win-part-00.bin",
           "bytes": 8388608,
-          "sha256": "2c0b1a4311c14e6030fecab92b8bd24673d737ec82ea26a5beb7d306dac65d14"
+          "sha256": "8ac6459ee00835d158dee6f14f0154216555859bd711f7b8977fb8c1afd270a3"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.131/b202/win-part-01.bin",
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.132/b203/win-part-01.bin",
           "bytes": 8388608,
-          "sha256": "7bea8cae84799484ae08ac04641a6a38eae22e0d2930b7a58cecf7216cbdbf4f"
+          "sha256": "5562eeca176a5759fe37999ffe1f13735d3c76f3e6f6158b21ebcb97aa3f68ea"
         },
         {
-          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.131/b202/win-part-02.bin",
-          "bytes": 646024,
-          "sha256": "44eb06f907f770cb14ebb7f76402e2d533bc1827c40241b28fd56098cd5b56cc"
+          "path": "https://ark-auto-2102112654-cn-beijing-default.tos-cn-beijing.volces.com/17vela/releases/v1.5.132/b203/win-part-02.bin",
+          "bytes": 647456,
+          "sha256": "62c8c67a47ad75023dc688a3c8c79110667d0f501ba7375b24d83139e0539447"
         }
       ]
     }
